@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-11-30",
+  "checked_at": "2026-11-30T08:15:00+03:00",
+  "sources": {
+    "jobs": [
+      "Remotive",
+      "RemoteOK",
+      "Himalayas",
+      "Jobicy",
+      "WeWorkRemotely",
+      "WorkingNomads",
+      "RemotiveAfrica",
+      "Arc",
+      "Greenhouse",
+      "Ashby",
+      "Lever",
+      "Workable",
+      "LinkedIn",
+      "Jobgether",
+      "micro1",
+      "Fuzu (signed-in browser pass)",
+      "MyJobMag personalised feed (signed-in browser pass)",
+      "Wellfound (signed-in browser pass)",
+      "MyJobMag and LinkedIn (via Local Search Bot)"
+    ],
+    "news": [
+      "AI Layoffs",
+      "Business Daily",
+      "Moeru AI Blog",
+      "TechCabal",
+      "TechCrunch",
+      "Techweez",
+      "The Decoder",
+      "The Motley Fool",
+      "The Washington Post (via Arkansas Democrat-Gazette)"
+    ]
+  },
+  "search_health": {
+    "window_days": 7,
+    "pulled": 3415,
+    "kept_after_filters": 40,
+    "fresh_shortlisted": 8,
+    "generated_by": "job-search-plus/live/remote_live.py",
+    "sources": [
+      {
+        "name": "Remotive",
+        "ok": true,
+        "pulled": 128,
+        "fresh": 16,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemoteOK",
+        "ok": true,
+        "pulled": 100,
+        "fresh": 100,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Himalayas",
+        "ok": true,
+        "pulled": 306,
+        "fresh": 114,
+        "kept": 16,
+        "error": null
+      },
+      {
+        "name": "Jobicy",
+        "ok": true,
+        "pulled": 50,
+        "fresh": 27,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "WeWorkRemotely",
+        "ok": true,
+        "pulled": 363,
+        "fresh": 174,
+        "kept": 11,
+        "error": null
+      },
+      {
+        "name": "WorkingNomads",
+        "ok": true,
+        "pulled": 36,
+        "fresh": 5,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemotiveAfrica",
+        "ok": true,
+        "pulled": 28,
+        "fresh": 4,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Arc",
+        "ok": true,
+        "pulled": 159,
+        "fresh": 10,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Greenhouse",
+        "ok": true,
+        "pulled": 995,
+        "fresh": 54,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Ashby",
+        "ok": true,
+        "pulled": 519,
+        "fresh": 43,
+        "kept": 3,
+        "error": null
+      },
+      {
+        "name": "Lever",
+        "ok": true,
+        "pulled": 17,
+        "fresh": 2,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Workable",
+        "ok": true,
+        "pulled": 10,
+        "fresh": 10,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "LinkedIn",
+        "ok": true,
+        "pulled": 70,
+        "fresh": 70,
+        "kept": 7,
+        "error": null
+      },
+      {
+        "name": "Jobgether",
+        "ok": true,
+        "pulled": 567,
+        "fresh": 178,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "micro1",
+        "ok": true,
+        "pulled": 67,
+        "fresh": 9,
+        "kept": 2,
+        "error": null
+      },
+      {
+        "name": "Wellfound (signed-in browser pass)",
+        "ok": true,
+        "pulled": 38,
+        "fresh": 2,
+        "kept": 2,
+        "error": "Cloudflare check on /jobs cleared; read page 1 of 55 of the remote software engineer list"
+      },
+      {
+        "name": "Fuzu (signed-in browser pass)",
+        "ok": true,
+        "pulled": 30,
+        "fresh": 9,
+        "kept": 9,
+        "error": "About 692 listings; read about 30 titles from keyword searches"
+      },
+      {
+        "name": "MyJobMag personalised feed (signed-in browser pass)",
+        "ok": true,
+        "pulled": 25,
+        "fresh": 1,
+        "kept": 1,
+        "error": "Read page 1 of 5"
+      }
+    ]
+  },
+  "counts": {
+    "pulled": 3415,
+    "pulled_is_approximate": false,
+    "filtered_out": {
+      "older_than_window": 2511,
+      "older_than_30_days": 88,
+      "senior_title": 248,
+      "not_target_role": 292,
+      "location_or_timezone": 190
+    },
+    "filtered_out_is_approximate": false,
+    "shortlisted": 8,
+    "dropped": 2,
+    "reviewed_closely": 10,
+    "dropped_by_reason": {
+      "stale": 1,
+      "requirement": 1
+    },
+    "stories": 9
+  },
+  "method": {
+    "filtering_summary": "The live search pulled 3,415 postings; 2,511 were older than 7 days, 88 were reposts of listings over 30 days old, 248 were senior or excluded titles, 292 were not target roles, 190 failed Kenya eligibility, 36 were already applied to and 10 were duplicates. Jobgether returned 567 roles and 178 fresh, none kept. micro1 returned 67 roles and 9 fresh; the micro1 Forward Deployed Engineer on Himalayas needs U.S. citizenship and TS/SCI clearance, so it was dropped. Browser passes (signed in, 30 Nov): Wellfound hit a Cloudflare check on /jobs that cleared, page 1 of the remote software engineer list read (2 kept, not opened); Fuzu keyword searches read about 30 titles (Canonical remote roles open to Kenya); MyJobMag personalised page 1 of 5 read (1 weak fit). Wellfound, Fuzu and MyJobMag pass was not exhaustive."
+  },
+  "jobs": [
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/rise-data-labs/jobs/bengali-language-ai-training-specialist",
+      "title": "Bengali Language AI Training Specialist",
+      "company": "Rise Data Labs",
+      "location_as_stated": "Worldwide",
+      "posted": "2026-11-30",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 1,
+      "id": "j-8a5b8668914a"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/rise-data-labs/jobs/ai-training-specialist-stem-focus",
+      "title": "AI Training Specialist - STEM Focus",
+      "company": "Rise Data Labs",
+      "location_as_stated": "Worldwide",
+      "posted": "2026-11-30",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 2,
+      "id": "j-cee7703c9b88"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/mercor/jobs/data-analyst-insights-specialist",
+      "title": "Data Analyst - Insights Specialist",
+      "company": "Mercor",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Canada, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "posted": "2026-11-30",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 3,
+      "id": "j-18a84f75fdd5"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/bjak/jobs/ai-security-engineer-9794154810",
+      "title": "AI Security Engineer",
+      "company": "Bjak",
+      "location_as_stated": "Worldwide",
+      "posted": "2026-11-29",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 4,
+      "id": "j-5a89e90df2da"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/energi/jobs/full-stack-developer",
+      "title": "Full Stack Developer",
+      "company": "Energi",
+      "location_as_stated": "Afghanistan, Albania, Algeria, American Samoa, Andorra, Angola, Antarctica, Armenia, Australia, Austria, Azerbaijan, Bahrain, Bangladesh, Belarus, Belgium, Benin, Bhutan, Bosnia and Herzegovina, Botswana, Bouvet Island, British Indian Ocean Territory, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Canada, Central African Republic, Chad, China, Christmas Island, Cocos (Keeling) Islands, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Fiji, Finland, France, French Guiana, French Polynesia, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guam, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hong Kong, Hungary, Iceland, India, Indonesia, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Japan, Jersey, Jordan, Kazakhstan, Kenya, Kiribati, Kosovo, Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Macao, Madagascar, Malawi, Malaysia, Maldives, Mali, Malta, Marshall Islands, Martinique, Mauritania, Mauritius, Mayotte, Micronesia, Federated States of, Moldova, Monaco, Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Namibia, Nauru, Nepal, Netherlands, New Caledonia, New Zealand, Niger, Nigeria, Niue, Norfolk Island, North Macedonia, Northern Mariana Islands, Norway, Oman, Pakistan, Palau, Palestine, State of, Papua New Guinea, Philippines, Pitcairn, Poland, Portugal, Qatar, Romania, Russian Federation, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, Samoa, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Sint Maarten (Dutch part), Slovakia, Slovenia, Solomon Islands, Somalia, South Africa, South Korea, South Sudan, Spain, Sri Lanka, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Taiwan, Tajikistan, Tanzania, Thailand, Timor-Leste, Togo, Tokelau, Tonga, Tunisia, Turkey, Turkmenistan, Tuvalu, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, United States Minor Outlying Islands, Uzbekistan, Vanuatu, Vietnam, Wallis and Futuna, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "posted": "2026-11-28",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 5,
+      "id": "j-731119f1cecc"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://weworkremotely.com/remote-jobs/pinterest-solutions-engineer-ads-product-innovation",
+      "title": "Solutions Engineer - Ads Product & Innovation",
+      "company": "Pinterest",
+      "location_as_stated": "Anywhere in the World",
+      "posted": "2026-11-28",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "We Work Remotely (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. We Work Remotely's \"Anywhere in the World\" label is often wrong, so open the posting before trusting it.",
+      "unchecked": true,
+      "rank": 6,
+      "id": "j-38dd72c3fd30"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://weworkremotely.com/remote-jobs/smartsheet-software-engineer-ii-ai-experience-remote-eligible",
+      "title": "Software Engineer II, AI Experience (Remote Eligible)",
+      "company": "Smartsheet",
+      "location_as_stated": "Anywhere in the World",
+      "posted": "2026-11-28",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "We Work Remotely (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. We Work Remotely's \"Anywhere in the World\" label is often wrong, so open the posting before trusting it.",
+      "unchecked": true,
+      "rank": 7,
+      "id": "j-172b5f643535"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://www.linkedin.com/jobs/view/full-stack-software-engineer-mapping-at-zipline-4495834856",
+      "title": "Full Stack Software Engineer - Mapping",
+      "company": "Zipline",
+      "location_as_stated": "Remote — Kenya",
+      "posted": "2026-11-27",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
+      "gaps": "Unchecked. The employer page was not opened, so location and seniority are unconfirmed. The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 8,
+      "id": "j-868c44084947"
+    }
+  ],
+  "dropped": [
+    {
+      "url": "https://himalayas.app/companies/micro1/jobs/forward-deployed-engineer",
+      "title": "Forward Deployed Engineer",
+      "company": "micro1",
+      "location_as_stated": "Himalayas: open to all countries; posting text: hybrid Greater Washington D.C., 3-4 days onsite",
+      "reason": "Needs U.S. citizenship and an active TS/SCI clearance, and on-site in Washington D.C.",
+      "reason_code": "requirement",
+      "found_via": "Himalayas (live search)",
+      "posted": "2026-11-29",
+      "verified": "Himalayas posting page fetched, 2026-11-30",
+      "id": "j-2b72d11f5407"
+    },
+    {
+      "url": "https://himalayas.app/companies/werq-ai/jobs/fullstack-engineer",
+      "title": "Fullstack Engineer",
+      "company": "WerQ AI",
+      "location_as_stated": "Himalayas: open to all countries",
+      "reason": "Posting text is from early 2025 (pre April 2025 launch) and Himalayas dates it 2025-02-27; stale bumped listing.",
+      "reason_code": "stale",
+      "found_via": "Himalayas (live search)",
+      "posted": "2025-02-27",
+      "verified": "Himalayas posting page fetched, 2026-11-30",
+      "id": "j-af18cca15147"
+    }
+  ],
+  "news": {
+    "groups": [
+      {
+        "id": "ai",
+        "stories": [
+          {
+            "title": "Moeru AI releases Verre-26B-A3B-Preview, an open-weight chat post-train of Inkling 2 Mini",
+            "summary": "Post-trained on Thinking Machines Lab's Inkling-2-Mini (26.4B total, 3.4B active), it keeps the 20.2 GB footprint, 1M context window and vision tower, and ships as full weights, GGUF and a LoRA adapter; the blog post shows side-by-side chat samples but no benchmark table.",
+            "why": "A small open model he could run locally with llama.cpp or vLLM, though without published benchmarks it is one to test rather than trust.",
+            "source": "Moeru AI Blog",
+            "date": "2026-11-29",
+            "url": "https://blog.moeru.ai/introducing-verre/",
+            "id": "s-42e44bf9a1f3"
+          }
+        ],
+        "name": "AI and LLMs"
+      },
+      {
+        "id": "startups",
+        "stories": [
+          {
+            "title": "SpaceX's AI unit, which includes xAI and Grok, out-earned Starlink in Q3",
+            "summary": "The superintelligence segment grew revenue 830% year over year to $7.6 billion, 52% of SpaceX's $14.6 billion total; nine-month capital expenditures were $48.1 billion, leaving free cash flow negative by $35 billion.",
+            "why": "Shows how much of the xAI/Grok business now runs on renting out compute, relevant to his interest in SpaceX and space-software employers.",
+            "source": "The Motley Fool",
+            "date": "2026-11-29",
+            "url": "https://www.fool.com/investing/2026/11/29/spacex-s-ai-unit-brought-in-more-revenue-than-starlink-last-quarter/",
+            "id": "s-f77827601227"
+          },
+          {
+            "title": "Robotics AI startup Embo raises $110 million seed round led by Andreessen Horowitz",
+            "summary": "Khosla Ventures, DST Global and Nvidia also joined; the company is building a unified world-model AI that pretrains on internet video, practises motor skills in simulation and fine-tunes on humanoid robot fleet data.",
+            "why": "A very large seed for an AI-for-robots lab that will likely be hiring.",
+            "source": "The Decoder",
+            "date": "2026-11-28",
+            "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
+            "id": "s-964c87b5f052"
+          },
+          {
+            "title": "Indian vibe-coding startup Rocket shuts down after investors cancel its funding round",
+            "summary": "Rocket will close on December 31; it had raised $25.2 million to date per Tracxn and said it had only a couple of months of runway left when the round was cancelled.",
+            "why": "A reminder of how fragile AI app-builder startups are when evaluating early-stage employers.",
+            "source": "TechCrunch",
+            "date": "2026-11-29",
+            "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+            "id": "s-bd47087ce50d"
+          }
+        ],
+        "name": "Startups and funding"
+      },
+      {
+        "id": "hiring",
+        "stories": [
+          {
+            "title": "Young US graduates' underemployment hits 42.5%, highest since 2020",
+            "summary": "The New York Fed figure for graduates aged 22 to 27 is for September; Anthropic said junior workers were about 9% of recent hires in its technical departments, down from more than 25% in early 2025.",
+            "why": "Backs up the view that entry-level engineering hiring is tight, so proof of shipped work matters more than a degree alone.",
+            "source": "The Washington Post (via Arkansas Democrat-Gazette)",
+            "date": "2026-11-29",
+            "url": "https://www.nwaonline.com/news/2026/nov/29/young-college-graduates-facing-underemployment-in/",
+            "id": "s-ee2c0bc2cef8"
+          },
+          {
+            "title": "Layoffs tracker: 13 job cuts recorded in the week to November 30, two linked to AI",
+            "summary": "The largest were SAP at about 10,000 roles (press figure), Swiggy at about 340 and Seatrium at about 220; US states also posted 9 WARN notices covering 685 jobs.",
+            "why": "A quick read on where the current cuts are, with most not tied to AI.",
+            "source": "AI Layoffs",
+            "date": "2026-11-29",
+            "url": "https://ailayoffs.org/layoffs-this-week",
+            "id": "s-90da14a5f6a1"
+          }
+        ],
+        "name": "Hiring market"
+      },
+      {
+        "id": "kenya",
+        "stories": [
+          {
+            "title": "Alleged eCitizen breach: hackers begin leaking data linked to 32 million Kenyans",
+            "summary": "The files reportedly cover 32,128,394 people, as reported by Nation; the group ByteToBreach claims 740GB stolen, while the government has launched an investigation but has not confirmed the scale or authenticity.",
+            "why": "Leaked ID data raises fraud and SIM-swap risk for Kenyan fintechs, which is relevant to KYC and verification work.",
+            "source": "Techweez",
+            "date": "2026-11-28",
+            "url": "https://techweez.com/2026/11/28/ecitizen-breach-32-million-records-leaked/",
+            "id": "s-b92f3b9c017e"
+          },
+          {
+            "title": "Kenya and the EU conclude technical talks on a mutual data adequacy arrangement",
+            "summary": "If adopted, Kenya would be the first African country with a mutual personal data adequacy decision with the EU; it is not yet operational and both sides still need to start formal adoption processes.",
+            "why": "Could make it easier for Kenyan software and fintech firms to win European clients.",
+            "source": "Business Daily",
+            "date": "2026-11-29",
+            "url": "https://www.businessdailyafrica.com/bd/corporate/technology/kenyan-firms-target-european-market-as-data-regulations-ease-5688870",
+            "id": "s-0fbf4f759148"
+          },
+          {
+            "title": "Vodacom wants to build AI data centres in Kenya but has not named a site, partner or budget",
+            "summary": "CEO Shameel Joosub said Kenya, Egypt and South Africa are its bigger markets and it will bring in partners; Kenya would be the second market for GPUs as a service, starting with a small number of GPUs for its own operations.",
+            "why": "Signals possible AI infrastructure demand in Kenya through Vodacom and its 55% stake in Safaricom.",
+            "source": "TechCabal",
+            "date": "2026-11-29",
+            "url": "https://techcabal.com/2026/11/29/the-next-wave-vodacom-wants-to-build-kenyas-ai-infrastructure/",
+            "id": "s-b00225c7e9cf"
+          }
+        ],
+        "name": "Kenya fintech"
+      }
+    ]
+  },
+  "feed_jobs": [
+    {
+      "title": "Python Software Engineer, Commercial Systems",
+      "company": "Canonical",
+      "location": "Remote, open to Kenya",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/jobs/python-software-engineer-commercial-systems-canonical-00415b91",
+      "posted": "2026-11-29",
+      "salary_as_shown": "Not shown",
+      "fit_note": "Python engineering role; posting not checked on Canonical's own site.",
+      "already_applied": false,
+      "deadline": "2026-12-06",
+      "seen_before": null
+    },
+    {
+      "title": "Cloud Field Engineer",
+      "company": "Canonical",
+      "location": "Remote, open to Kenya",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/jobs/cloud-field-engineer-canonical-92365974",
+      "posted": "2026-11-26",
+      "salary_as_shown": "Not shown",
+      "fit_note": "Customer-facing solutions-type engineering role; posting not checked on Canonical's own site.",
+      "already_applied": false,
+      "deadline": "2026-12-03",
+      "seen_before": null
+    },
+    {
+      "title": "MLOps Field Engineer",
+      "company": "Canonical",
+      "location": "Remote, open to Kenya",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/jobs/mlops-field-engineer-canonical-e90c2ade",
+      "posted": "Not shown",
+      "salary_as_shown": "Not shown",
+      "fit_note": "Customer-facing AI/ML engineering role; posted date and deadline not captured.",
+      "already_applied": false,
+      "seen_before": null
+    }
+  ],
+  "feed_health": {
+    "MyJobMag personalised": {
+      "pulled": 25,
+      "pulled_is_approximate": false,
+      "kept": 1,
+      "signed_in": true,
+      "error": "Read page 1 of 5 only."
+    },
+    "Fuzu": {
+      "pulled": 30,
+      "pulled_is_approximate": true,
+      "kept": 6,
+      "signed_in": true,
+      "error": "About 692 listings; keyword searches show 10 per query, about 30 titles read."
+    }
+  },
+  "local_jobs": {
+    "status": "ok",
+    "date": "2026-11-30",
+    "generated_at": "2026-11-30T07:09:37+03:00",
+    "sources_checked": [
+      "MyJobMag",
+      "LinkedIn"
+    ],
+    "errors": [
+      {
+        "source": "LinkedIn",
+        "message": "HTTP 429 on 11 of 27 keywords (software engineer, python engineer, AI engineer, full stack developer, technical support engineer, solutions engineer, technical consultant, sales engineer, machine learning, systems analyst, developer); other"
+      }
+    ],
+    "jobs": [
+      {
+        "title": "Reconciliation Analyst",
+        "company": "Verto",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/reconciliation-analyst-verto",
+        "posted": "2026-11-26",
+        "fit_note": "Fintech reconciliation analyst (2 yrs, hybrid); fits his fintech data and SQL/Python background"
+      },
+      {
+        "title": "Digital Products Officer (Finance)",
+        "company": "Summit Recruitment and Search",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/digital-products-officer-finance-summit-recruitment-and-search",
+        "posted": "2026-11-26",
+        "fit_note": "Digital products role in finance; fits his fintech product and API experience"
+      },
+      {
+        "title": "Digital Policy and AI Consultant",
+        "company": "UNEP",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/digital-policy-and-ai-consultant-united-nations-environment-programme-unep",
+        "posted": "2026-11-27",
+        "fit_note": "AI consultancy (about 2 yrs); fits his LLM integration work"
+      },
+      {
+        "title": "ServiceNow Developer",
+        "company": "International Rescue Committee",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/servicenow-developer-international-rescue-committee-1",
+        "posted": "2026-11-27",
+        "fit_note": "ServiceNow developer (about 3 yrs, a stretch); fits his workflow automation and API experience"
+      },
+      {
+        "title": "Solutions Engineer — Physical Security Projects",
+        "company": "BTN Solutions",
+        "location": "Nairobi, Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/solutions-engineer-%E2%80%94-physical-security-projects-at-btn-solutions-4496083499",
+        "posted": "2026-11-29",
+        "fit_note": "Solutions engineering role; fits his tech sales/solutions interest, though security-hardware focused"
+      }
+    ],
+    "mjm_personalised": {
+      "ok": true,
+      "count": 75,
+      "method": "cdp-cookies:9226",
+      "error": null
+    }
+  },
+  "feed_excluded": [
+    {
+      "title": "Application Support Engineer",
+      "company": "Network International",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/application-support-engineer-network-international-2",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
+      "company": "Canonical",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/jobs/python-and-kubernetes-software-engineer-data-workflows-ai-ml-analytics-canonical",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Python Engineer",
+      "company": "Canonical",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/jobs/python-engineer-canonical-9c3507fd",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Junior Ubuntu Software Engineer",
+      "company": "Canonical",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/jobs/junior-ubuntu-software-engineer-canonical-bf023d25",
+      "reason": "shown in an earlier briefing"
+    }
+  ]
+}
