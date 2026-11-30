@@ -500,3 +500,31 @@ run `remote_live.py` -> signed-in browser pass of MyJobMag personalised + Fuzu (
 review and verify leads, gather news -> write `build/inputs/YYYY-MM-DD.py`
 and run it -> `publish_run.py YYYY-MM-DD --no-push` -> `publish_run.py YYYY-MM-DD` -> report to Ben.
 Never include X Money in any section.
+
+
+## Kenya-based roles, prose and expired roles (added 2026-11-30)
+
+On 30 Nov 2026 the 11:00 rerun found four hand-checked Nairobi roles (Zeraki AI Engineer, Neptune Software
+Database Software Engineer, PentaPay Full Stack Developer and ML Engineer) and wrote them into
+`method.filtering_summary` as roles "this page has no section for", because `jobs` was the remote list,
+`local_jobs` is the teammate's file only and `feed_jobs` accepts only MyJobMag personalised and Fuzu. The same
+run kept Riana Infotech's Junior Software Developer in `feed_jobs` on Fuzu's 7 Dec date although Riana's own
+post closed it on 12 Nov. Rules from now on:
+
+- **Kenya-based roles you find yourself** (careers watchlist, BrighterMonday, LinkedIn, company sites) go in
+  `jobs` with `local: True`, plus `hand_checked: "Hand-checked D Mon"` once opened, or `unchecked: True`.
+  Several roles on one careers URL get a `role_anchor` each. Never put a role in prose instead of a card.
+- `publish_run.py` adds today's new Kenya board roles from `job-search-plus/out/latest.json` (render.py)
+  as unchecked `local` cards, so run `render.py` before publishing.
+- **The build fails** if `method.*`, `search_health` / `feed_health` notes, or the `--check-message FILE`
+  text names a role ("Company Title") that is not a card, a dropped row, a feed row or an earlier role, or
+  if a role in today's local-jobs file ended up nowhere. Write the chat message to a file and pass it with
+  `--check-message` on the dry run.
+- **Deadlines.** From 1 Dec 2026 every hand-checked `local` job and every `feed_jobs` row needs
+  `employer_deadline`: the closing date on the employer's own page (YYYY-MM-DD) or `"Not shown"`. A job
+  board's date is not enough. `publish_run.py` moves roles whose earliest closing date has passed, Kenya
+  and feed roles whose earliest posted date is 30+ days old, and roles also dropped as closed, off the page
+  (jobs to `dropped`, feed rows to `feed_excluded` as `closed` / `older than 30 days`); validation rejects
+  any that remain.
+- Applications logged on or after a run's own date no longer hide that run's cards on a rebuild.
+- Tests: `python3 -m unittest discover -s build/tests -v` from the repo root.

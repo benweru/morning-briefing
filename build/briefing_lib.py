@@ -263,6 +263,7 @@ def validate_run(run, filename_date=None):
     if n == 0:
         E.append('news: at least one story is required')
     E += validate_feed(run)
+    E += validate_listing_rules(run)   # 2026-11-30: no expired / closed roles on the page
     if not 6 <= len(run['jobs']) <= 10:
         W.append(f'{len(run["jobs"])} shortlisted jobs (runbook target is 6-10)')
     if not 8 <= n <= 12:
@@ -497,6 +498,11 @@ def already_surfaced(repo, today):
         for row in csv.reader(open(APPLIED_LOG_PATH, encoding='utf-8')):
             if not row or row[0] == 'date':
                 continue
+            # 2026-11-30: an application logged on or after the run's own day came from that day's briefing
+            # (e.g. Neptune and PentaPay, applied on 30 Nov after the 30 Nov page listed them). Counting it
+            # would delete those cards whenever the day's page is rebuilt.
+            if re.match(r'\d{4}-\d{2}-\d{2}$', row[0]) and row[0] >= today:
+                continue
             for cell in row:
                 if cell.startswith('http'):
                     seen.add(_url_key(cell))
@@ -706,7 +712,7 @@ def attach_unchecked_new(run, live_path=None, seen=None):
     pre = run.get('jobs') or []
     kept_rows = []
     for row in pre:
-        if row.get('unchecked'):
+        if row.get('unchecked') and not row.get('local'):   # local=True rows come from Kenya board leads (2026-11-30)
             k = fit_of.get(_url_key(row.get('url')))
             if (not k or (k.get('fit_score') or 0) <= 0 or not UNCHECKED_TITLE_OK.search(row.get('title') or '')
                     or UNCHECKED_TITLE_BAD.search(row.get('title') or '')
@@ -1088,7 +1094,8 @@ def local_count(run):
 # briefing (reason 'shown in an earlier briefing'); seen_before is kept only on older runs. Runs without
 # feed_jobs render nothing.
 FEED_SOURCES = ('MyJobMag personalised', 'Fuzu')
-FEED_REASONS = ('already applied', 'already in Kenya jobs', 'duplicate', 'shown in an earlier briefing', 'not eligible', 'repost of an earlier role')
+FEED_REASONS = ('already applied', 'already in Kenya jobs', 'duplicate', 'shown in an earlier briefing', 'not eligible',
+                'repost of an earlier role', 'closed', 'older than 30 days')   # last two added 2026-11-30 (drop_expired)
 
 
 def _feed_urls(j):
@@ -1269,6 +1276,426 @@ def validate_feed(run):
         if x.get('reason') not in FEED_REASONS:
             E.append(f'feed_excluded {x.get("title")}: reason must be one of {FEED_REASONS}')
     return E
+
+# ---------------------------------------------------------------- closed / expired roles (added 2026-11-30)
+# On 30 Nov 2026 Riana Infotech's Junior Software Developer stayed in "From your feeds" although Riana's own
+# careers post gave a 12 Nov deadline: Fuzu had relisted it with a 7 Dec closing date and nothing compared
+# the dates. drop_expired() now runs on today's run and validate_run() rejects any role left on the page
+# whose earliest stated closing date has passed, or (Kenya-based and feed roles) whose earliest stated
+# posting date is more than 30 days old, or that the same run also lists in dropped as closed/stale.
+CHECKS_FROM = '2026-11-30'          # runs dated before this keep validating exactly as they did
+EMPLOYER_DEADLINE_FROM = '2026-12-01'
+STALE_DAYS = 30
+_MONTHS = {m: i for i, m in enumerate(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
+_MON = r'(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?'
+_DATE_RES = [
+    (re.compile(r'\b(\d{4})-(\d{2})-(\d{2})\b'), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(r'\b(\d{1,2})(?:st|nd|rd|th)?\s+' + _MON + r',?\s+(\d{4})\b', re.I),
+     lambda m: (int(m[3]), _MONTHS[m[2].lower()[:3]], int(m[1]))),
+    (re.compile(r'\b' + _MON + r'\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b', re.I),
+     lambda m: (int(m[3]), _MONTHS[m[1].lower()[:3]], int(m[2]))),
+]
+_CLOSE_WORDS = re.compile(r'(?:\bcloses?\b|\bclosing\b(?: date)?|\bdeadline\b|\bapply by\b|applications? close|'
+                          r'valid ?through|\bexpires?\b|\bexpiry\b|\bends?\b on)', re.I)
+_CLOSE_TEXT_FIELDS = ('posted', 'verified', 'gaps', 'fit', 'fit_note', 'location_as_stated', 'reason')
+
+
+def parse_dates(text):
+    """Every calendar date written in `text` (2026-11-12, 12 Nov 2026, 12th November, 2026, November 12, 2026)."""
+    out = []
+    for rx, conv in _DATE_RES:
+        for m in rx.finditer(text or ''):
+            try:
+                out.append(dt.date(*conv(m)))
+            except (ValueError, KeyError):
+                pass
+    return out
+
+
+def closing_dates(j):
+    """Closing dates stated for a role: the deadline / employer_deadline fields, also_on deadlines, and any
+    date written within 40 characters after "closes", "deadline", "apply by"... in its text fields."""
+    out = []
+    for k in ('deadline', 'employer_deadline'):
+        out += parse_dates(str(j.get(k) or ''))
+    for a in j.get('also_on') or []:
+        if isinstance(a, dict):
+            out += parse_dates(str(a.get('deadline') or ''))
+    for k in _CLOSE_TEXT_FIELDS:
+        t = j.get(k)
+        if not isinstance(t, str):
+            continue
+        for m in _CLOSE_WORDS.finditer(t):
+            out += parse_dates(t[m.end():m.end() + 40])
+    return out
+
+
+def expiry_reason(j, run_date, check_age=True):
+    """('closed'|'stale', why) when a role should not be on the page dated `run_date`, else None.
+    closed: its earliest stated closing date is before the run date (the employer's earlier deadline wins
+    over a job board's later one). stale (only with check_age): the earliest date written in `posted` is
+    more than STALE_DAYS before the run, e.g. "Fuzu 2026-11-30 (Zoho req opened 2026-10-28)"."""
+    if not isinstance(j, dict) or not DATE_RE.match(str(run_date or '')):
+        return None
+    rd = to_date(run_date)
+    cl = closing_dates(j)
+    if cl and min(cl) < rd:
+        return 'closed', f'closing date {min(cl).isoformat()} has passed'
+    if check_age:
+        od = [d for d in parse_dates(str(j.get('posted') or '')) if d <= rd]
+        if od and (rd - min(od)).days > STALE_DAYS:
+            return 'stale', f'first posted {min(od).isoformat()}, more than {STALE_DAYS} days before this briefing'
+    return None
+
+
+def _job_age_checked(j):
+    """Age is checked for Kenya-based shortlist rows; evergreen remote rows are always-open reqs by design."""
+    return bool(j.get('local')) and j.get('tier') != 'evergreen'
+
+
+def _dropped_closed_keys(run):
+    urls, cts = set(), set()
+    for d in run.get('dropped') or []:
+        if isinstance(d, dict) and d.get('reason_code') in ('closed', 'stale'):
+            if d.get('url'):
+                urls.add(_url_key(d['url']))
+            k = _ct_key(d.get('company'), d.get('title'))
+            if k:
+                cts.add(k)
+    return urls, cts
+
+
+def _in_closed(j, keys):
+    urls, cts = keys
+    if any(_url_key(u) in urls for u in _feed_urls(j)):
+        return True
+    return _ct_loose(_ct_key(j.get('company'), j.get('title')), cts)
+
+
+def expired_entries(run):
+    """[(section, entry, kind, why)] for roles still shown that are expired or that dropped lists as closed."""
+    date = run.get('run_date')
+    closed = _dropped_closed_keys(run)
+    out = []
+    lj = run.get('local_jobs') or {}
+    rows = [('jobs', j, _job_age_checked(j)) for j in run.get('jobs') or []]
+    rows += [('local_jobs', j, True) for j in ((lj.get('jobs') or []) if lj.get('status') == 'ok' else [])]
+    rows += [('feed_jobs', j, True) for j in (run.get('feed_jobs') if isinstance(run.get('feed_jobs'), list) else [])]
+    for sec, j, age in rows:
+        if not isinstance(j, dict):
+            continue
+        r = expiry_reason(j, date, check_age=age)
+        if r:
+            out.append((sec, j, r[0], r[1]))
+        elif _in_closed(j, closed):
+            out.append((sec, j, 'closed', 'the same run lists it in dropped as closed'))
+    return out
+
+
+def drop_expired(run):
+    """Move expired roles off the page (today's run): jobs and Kenya jobs to dropped (reason_code closed/stale),
+    feed roles to feed_excluded ('closed' / 'older than 30 days'). Returns {"jobs": n, "kenya": n, "feed": n}."""
+    out = {'jobs': 0, 'kenya': 0, 'feed': 0}
+    hits = expired_entries(run)
+    if not hits:
+        return out
+    gone = {id(j) for _, j, _, _ in hits}
+    have_drop = {_url_key(d.get('url')) for d in run.get('dropped') or [] if isinstance(d, dict) and d.get('url')}
+    for sec, j, kind, why in hits:
+        if sec in ('jobs', 'local_jobs'):
+            out['jobs' if sec == 'jobs' else 'kenya'] += 1
+            if j.get('url') and _url_key(j['url']) in have_drop:
+                continue
+            if j.get('url'):
+                have_drop.add(_url_key(j['url']))
+            d = dict(url=j.get('url') or '', title=j.get('title') or '', company=j.get('company') or '',
+                     location_as_stated=j.get('location_as_stated') or j.get('location') or 'Kenya',
+                     reason=f'{"Closed" if kind == "closed" else "Stale"}: {why}.', reason_code=kind,
+                     found_via=j.get('found_via') or f"Kenya jobs ({j.get('source') or 'local search'})",
+                     verified=j.get('verified') or f'Dates as stated on the listing, {run.get("run_date")}')
+            if j.get('posted'):
+                d['posted'] = j['posted']
+            run.setdefault('dropped', []).append(d)
+        else:
+            out['feed'] += 1
+            run.setdefault('feed_excluded', []).append(
+                {k: j[k] for k in ('title', 'company', 'source', 'url') if j.get(k)}
+                | {'reason': 'closed' if kind == 'closed' else 'older than 30 days'})
+    run['jobs'] = [j for j in run.get('jobs') or [] if id(j) not in gone]
+    for i, j in enumerate(sorted(run['jobs'], key=lambda j: j.get('rank') if isinstance(j.get('rank'), int) else 10**6), 1):
+        j['rank'] = i
+    lj = run.get('local_jobs') or {}
+    if lj.get('status') == 'ok':
+        lj['jobs'] = [j for j in lj.get('jobs') or [] if id(j) not in gone]
+    if isinstance(run.get('feed_jobs'), list):
+        run['feed_jobs'] = [j for j in run['feed_jobs'] if id(j) not in gone]
+    return out
+
+
+def validate_listing_rules(run):
+    """Errors for runs dated CHECKS_FROM or later: expired roles still shown, malformed local/hand_checked
+    fields and, from EMPLOYER_DEADLINE_FROM, Kenya-based and feed roles without an employer_deadline."""
+    E = []
+    date = str(run.get('run_date') or '')
+    if date < CHECKS_FROM:
+        return E
+    for sec, j, kind, why in expired_entries(run):
+        E.append(f'{sec} {j.get("company", "?")} "{j.get("title", "?")}": {why}; it must not be shown '
+                 f'(publish_run.py moves it to dropped / feed_excluded for today\'s run)')
+    for i, j in enumerate(run.get('jobs') or []):
+        w = f'jobs[{i}] {j.get("title", "?")}'
+        if 'local' in j and not isinstance(j['local'], bool):
+            E.append(f'{w}: local must be true or false')
+        if 'hand_checked' in j and not _text(j['hand_checked']):
+            E.append(f'{w}: hand_checked must be a short label such as "Hand-checked 30 Nov"')
+        if j.get('unchecked') and j.get('hand_checked'):
+            E.append(f'{w}: cannot be both unchecked and hand_checked')
+    if date >= EMPLOYER_DEADLINE_FROM:
+        need = [('jobs', j) for j in run.get('jobs') or [] if j.get('local') and not j.get('unchecked')]
+        need += [('feed_jobs', j) for j in (run.get('feed_jobs') if isinstance(run.get('feed_jobs'), list) else [])]
+        for sec, j in need:
+            v = _text(j.get('employer_deadline'))
+            if not v or not (DATE_RE.match(v) or v.lower().startswith(('not shown', 'none'))):
+                E.append(f'{sec} {j.get("company", "?")} "{j.get("title", "?")}": employer_deadline is required '
+                         '(YYYY-MM-DD from the employer\'s own page, or "Not shown"); a job board\'s closing date is not enough')
+    return E
+
+
+# ---------------------------------------------------------------- every named role is a card (added 2026-11-30)
+# On 30 Nov 2026 the rerun wrote three hand-checked Nairobi roles (Zeraki, Neptune Software, PentaPay x2) into
+# method.filtering_summary as "roles ... that this page has no section for" instead of job cards. These checks
+# make that a build failure: a role named in the run's prose (or in the chat message) must be a card, a dropped
+# row, a feed row / left-out note, or a role already surfaced or applied to before.
+ROLE_NOUN = re.compile(r'(?:engineer|developer|analyst|scientist|officer|specialist|manager|intern|internship|designer|'
+                       r'architect|consultant|administrator|associate|representative|evaluator|tester|trainee|'
+                       r'programmer|technician|executive|coordinator|lead)s?$', re.I)
+_CONNECT = {'and', 'of', '&', 'for', '-', '/', 'in'}
+_GENERIC = set('''the a an this that these those our your his her their its senior junior mid level entry graduate grad
+principal staff head chief lead associate assistant trainee intern internship software engineer engineers developer developers
+full stack fullstack frontend front backend back end web mobile ai ml machine learning data database databases analyst analysts
+scientist cloud devops platform systems system it ict qa test tester quality product solutions solution sales support
+technical field forward deployed python java javascript typescript react node django fastapi flutter go golang rust
+remote nairobi kenya kenyan hybrid onsite on site contract full time part i ii iii iv one two three
+and of for in & - / roles role jobs job position positions opening openings vacancy vacancies
+product agent agents evaluation evaluator evaluators safety applied independent ui ux etl electron js test
+scientists consultant consultants specialist specialists officer officers manager managers tester testers designer
+architect administrator representative technician executive coordinator programmer analytics bi automation
+integration integrations security network infrastructure research llm nlp computer vision mlops
+africa african tagged emea worldwide global international'''.split())
+
+
+def _tok(s):
+    return {re.sub(r"[’']s$", '', w) for w in re.findall(r"[a-z0-9][a-z0-9+#’']*", (s or '').lower())}
+
+
+def role_mentions(text):
+    """Capitalised phrases in `text` that end in a role noun, e.g. 'Zeraki AI Engineer',
+    'PentaPay Full Stack Developer and ML Engineer'."""
+    toks = re.findall(r"[A-Za-z0-9][\w+#’'.&/-]*|[^\sA-Za-z0-9]", text or '')
+    out, cur = [], []
+
+    def flush():
+        idx = [i for i, t in enumerate(cur) if ROLE_NOUN.search(t.rstrip('.,;:'))]
+        if idx:
+            out.append(' '.join(cur[:idx[-1] + 1]).rstrip('.,;:'))
+        cur.clear()
+    for t in toks:
+        word = t.rstrip('.,;:')
+        if word and (word[0].isupper() or (word[0].isdigit() and cur)):
+            cur.append(t)
+            if t != word:          # trailing punctuation ends the phrase
+                flush()
+        elif cur and t.lower() in _CONNECT:
+            cur.append(t)
+        else:
+            flush()
+    flush()
+    return out
+
+
+def _known_roles(run, seen=None):
+    """(company, title) pairs a mention may refer to: everything in this run plus earlier history."""
+    lj = run.get('local_jobs') or {}
+    rows = list(run.get('jobs') or []) + list(run.get('dropped') or []) + list(lj.get('jobs') or [])
+    rows += list(run.get('feed_jobs') or []) + list(run.get('feed_excluded') or [])
+    pairs = [(j.get('company') or '', j.get('title') or '') for j in rows if isinstance(j, dict)]
+    if seen is not None:
+        pairs += [(c, t) for (_, _, c, t, *_rest) in getattr(seen, 'history', [])]
+        pairs += [k for k in getattr(seen, 'ct', ()) if isinstance(k, tuple) and len(k) == 2]
+    return pairs
+
+
+def _co_tokens(c):
+    """(distinctive company words, company joined) e.g. 'Neptune Software Ltd' -> ({'neptune'}, 'neptunesoftware')."""
+    c = re.sub(r'\([^)]*\)', ' ', (c or '').lower())
+    c = _CO_SUFFIX.sub(' ', c)
+    return _tok(c) - _GENERIC - {''}, re.sub(r'[^a-z0-9]', '', c)
+
+
+def _mention_tokens(m):
+    words = re.findall(r"[a-z0-9][a-z0-9+#]*", re.sub(r"[’']s\b", '', m.lower()))
+    toks = set(words)
+    for n in (2, 3):
+        toks |= {''.join(words[i:i + n]) for i in range(len(words) - n + 1)}
+    return toks, ''.join(words)
+
+
+def unlisted_mentions(text, run, seen=None):
+    """Role mentions in `text` that name an employer and match no card, dropped row, feed row or earlier role."""
+    known = []
+    for c, t in _known_roles(run, seen):
+        cw, cj = _co_tokens(c)
+        tt = _tok(t)
+        if (cw or len(cj) >= 3) and tt:
+            known.append((cw, cj, tt, re.sub(r'[^a-z0-9]', '', (t or '').lower())))
+    bad = []
+    for m in role_mentions(text):
+        mt, joined = _mention_tokens(m)
+        if not (set(re.findall(r"[a-z0-9][a-z0-9+#]*", re.sub(r"[’']s\b", '', m.lower()))) - _GENERIC):
+            continue                      # no employer-like word ('Python Engineer', 'Senior Data Analyst')
+        # the employer must be named (two of its distinctive words, its only one, or its joined name) and the title must match
+        ok = any(((cw and len(cw & mt) >= min(2, len(cw))) or (len(cj) >= 3 and cj in joined))
+                 and (tt <= mt or len(tt & mt) >= 2 or (len(tj) >= 6 and tj in joined))
+                 for cw, cj, tt, tj in known)
+        if not ok:
+            bad.append(m)
+    return bad
+
+
+def run_prose(run):
+    """(where, text) for every free-text field of a run that could name roles outside the cards."""
+    out = []
+    for k, v in (run.get('method') or {}).items():
+        if isinstance(v, str):
+            out.append((f'method.{k}', v))
+    for s in (run.get('search_health') or {}).get('sources') or []:
+        if isinstance(s, dict) and isinstance(s.get('error'), str):
+            out.append((f'search_health {s.get("name")}', s['error']))
+    for src, h in (run.get('feed_health') or {}).items():
+        if isinstance(h, dict) and isinstance(h.get('error'), str):
+            out.append((f'feed_health {src}', h['error']))
+    for k in ('note', 'notes'):
+        if isinstance(run.get(k), str):
+            out.append((k, run[k]))
+    return out
+
+
+def validate_mentions(run, seen=None, extra_texts=()):
+    """Errors: a role named in the run's prose or in `extra_texts` (e.g. the chat message) that isn't a card."""
+    if str(run.get('run_date') or '') < CHECKS_FROM:
+        return []
+    E = []
+    for where, text in list(run_prose(run)) + [(w, t) for w, t in extra_texts]:
+        for m in unlisted_mentions(text, run, seen):
+            E.append(f'{where} names "{m}", which is not a job card. Add it to jobs (Kenya-based: local=True, '
+                     'hand_checked or unchecked=True) or to dropped with a reason, then remove it from the prose')
+    return E
+
+
+def input_coverage(run, inputs, seen=None):
+    """Errors for input roles (e.g. today's local-jobs file) that ended up nowhere: not a card, not dropped,
+    not in feed_excluded and not already surfaced/applied. `inputs` is a list of dicts with url/company/title."""
+    if str(run.get('run_date') or '') < CHECKS_FROM:
+        return []
+    lj = run.get('local_jobs') or {}
+    rows = list(run.get('jobs') or []) + list(run.get('dropped') or []) + list(lj.get('jobs') or [])
+    rows += list(run.get('feed_jobs') or []) + list(run.get('feed_excluded') or [])
+    urls = {_url_key(u) for j in rows if isinstance(j, dict) for u in _feed_urls(j)}
+    cts = {k for k in (_ct_key(j.get('company'), j.get('title')) for j in rows if isinstance(j, dict)) if k}
+    E = []
+    for j in inputs:
+        if not isinstance(j, dict) or not (j.get('url') or j.get('title')):
+            continue
+        k = _url_key(j['url']) if j.get('url') else None
+        ct = _ct_key(j.get('company'), j.get('title'))
+        if (k and k in urls) or _ct_loose(ct, cts):
+            continue
+        if seen is not None and ((k and k in seen) or _ct_match(ct, getattr(seen, 'ct', ()))):
+            continue
+        E.append(f'input role {j.get("company", "?")} "{j.get("title", "?")}" ({j.get("url", "no url")}) is not on the page '
+                 'and not in dropped / feed_excluded')
+    return E
+
+
+def local_jobs_inputs(path, today):
+    """Jobs from the teammate's local-jobs file when it is dated `today`, else []."""
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(data, dict) or data.get('date') != today or data.get('example'):
+        return []
+    return [j for j in data.get('jobs') or [] if isinstance(j, dict)]
+
+
+# ---------------------------------------------------------------- Kenya board leads (added 2026-11-30)
+# job-search-plus/render.py (BrighterMonday, careers watchlist and other Kenya boards) writes out/latest.json.
+# Until 30 Nov 2026 nothing carried its Kenya rows onto the page, so roles it found (Zeraki, Neptune Software,
+# PentaPay that day) only reached Ben if the run author copied them in by hand, and on 30 Nov they ended up
+# in prose. attach_kenya_board_leads() lists every such role that is new to Ben as a Kenya-based card
+# (local=True), marked unchecked unless the run already has a hand-checked card for it.
+KENYA_LEADS_PATH = '/workspace/job-search-plus/out/latest.json'
+
+
+def kenya_board_leads(path, date):
+    """Kenya rows from render.py's board_jobs section when the file was generated on `date` (EAT), else None."""
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    try:
+        gen = dt.datetime.fromisoformat(data.get('generated_at')).astimezone(EAT).date().isoformat()
+    except (TypeError, ValueError):
+        return None
+    if gen != date:
+        return None
+    items = ((data.get('sections') or {}).get('board_jobs') or {}).get('items') or []
+    return [i for i in items if isinstance(i, dict) and i.get('url') and i.get('title')
+            and (i.get('region') == 'Kenya' or 'kenya' in str(i.get('location') or '').lower())]
+
+
+def attach_kenya_board_leads(run, path=None, seen=None):
+    """Add today's new Kenya board roles as unchecked Kenya-based cards. Returns a short note."""
+    date = run.get('run_date')
+    leads = kenya_board_leads(path or KENYA_LEADS_PATH, date)
+    if leads is None:
+        return f'Kenya board leads: no render.py output from {date} at {path or KENYA_LEADS_PATH}'
+    have_urls, have_ct = _job_keys(run)
+    for j in run.get('feed_jobs') or []:
+        if isinstance(j, dict):
+            have_urls |= {_url_key(u) for u in _feed_urls(j)}
+            k = _ct_key(j.get('company'), j.get('title'))
+            if k:
+                have_ct.add(k)
+    added = 0
+    for i in leads:
+        title, company = i['title'], i.get('company') or ''
+        if not company and ' \u2014 ' in title:          # careers watchlist rows are "Title \u2014 Company"
+            title, company = title.rsplit(' \u2014 ', 1)
+        key, ct = _url_key(i['url']), _ct_key(company, title)
+        if key in have_urls or _ct_loose(ct, have_ct):
+            continue
+        if seen is not None and (key in seen or _ct_match(ct, getattr(seen, 'ct', ()))):
+            continue
+        if ineligible_reason(title) or UNCHECKED_TITLE_BAD.search(title):
+            continue
+        run.setdefault('jobs', []).append(dict(
+            tier='stretch', local=True, unchecked=True, url=i['url'], title=title,
+            company=company or 'Not shown on the listing',
+            location_as_stated=i.get('location') or 'Kenya (board listing)',
+            posted=i.get('published_eat') or 'Not stated', salary_as_shown='Not shown',
+            experience_asked='Not read (unchecked)', found_via=f'{i.get("source") or "Kenya board"} (render.py collectors)',
+            verified="Not hand-checked; taken from today's Kenya board collectors only.",
+            fit='Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.',
+            gaps='Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.',
+            rank=len(run.get('jobs') or []) + 1))
+        have_urls.add(key)
+        if ct:
+            have_ct.add(ct)
+        added += 1
+    return f'Kenya board leads: {len(leads)} in render.py output, added {added} as unchecked Kenya-based cards'
+
 
 # ---------------------------------------------------------------- diff
 
@@ -1950,7 +2377,8 @@ def _feed_html(run):
         groups = []
         for reason, label in (('already applied', 'already applied'), ('already in Kenya jobs', 'already in the Kenya jobs above'), ('duplicate', 'duplicates'),
                               ('shown in an earlier briefing', 'shown in an earlier briefing'), ('not eligible', 'not eligible'),
-                              ('repost of an earlier role', 'reposts of earlier roles')):
+                              ('repost of an earlier role', 'reposts of earlier roles'),
+                              ('closed', 'closed or past the employer\u2019s deadline'), ('older than 30 days', 'first posted over 30 days ago')):
             names = [e(f'{x.get("company", "")} {x.get("title", "")}'.strip()) for x in ex if x.get('reason') == reason]
             if names:
                 groups.append(f'{join_and(names)} ({label})')
@@ -2193,8 +2621,25 @@ def chat_summary(run, prev, live_url):
     date = to_date(run['run_date'])
     diff = f'{len(d["new_ids"])} new, {len(d["gone"])} no longer listed' if d['prev_date'] else 'first briefing'
     kind = 'role' if any(j.get('local') for j in run['jobs']) else 'remote role'
-    lines = [f'Morning briefing, {long_date(date)}: {plural(len(run["jobs"]), kind)} open to Kenya '
-             f'({diff}) and {plural(run["counts"]["stories"], "tech story", "tech stories")}.']
+    lines = []
+    # 2026-11-30: scan failures go first (Ben's rule: flagged at the top, never buried)
+    probs = [f'{x.get("name")} ({_text(x.get("error")) or "failed"})' for x in (run.get('search_health') or {}).get('sources') or []
+             if isinstance(x, dict) and x.get('ok') is False]
+    probs += [f'{src} ({"not signed in" if h.get("signed_in") is False else _text(h.get("error"))})'
+              for src, h in (run.get('feed_health') or {}).items()
+              if isinstance(h, dict) and (h.get('signed_in') is False)]
+    if probs:
+        lines.append('Source problems: ' + '; '.join(probs) + '.')
+    lines.append(f'Morning briefing, {long_date(date)}: {plural(len(run["jobs"]), kind)} open to Kenya '
+                 f'({diff}) and {plural(run["counts"]["stories"], "tech story", "tech stories")}.')
+    top = [f'{j["company"]} {j["title"]}' for j in run['jobs'][:2]]
+    if top:
+        lines.append('Top: ' + join_and(top) + '.')
+    local = [j for j in run['jobs'] if j.get('local')]
+    if local:
+        n_un = sum(1 for j in local if j.get('unchecked'))
+        lines.append(f'Kenya-based in the list: {join_and([j["company"] + " " + j["title"] for j in local])}'
+                     + (f' ({n_un} unchecked).' if n_un else '.'))
     lj = run.get('local_jobs')
     if lj and lj.get('status') == 'ok':
         srcs = join_and(lj['sources_checked']) or 'the local search'

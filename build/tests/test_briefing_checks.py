@@ -1,0 +1,185 @@
+"""Checks added 2026-11-30: every named role is a card, expired roles leave the page, Kenya board leads.
+
+Run:  python3 -m unittest discover -s build/tests -v   (from the repo root; stdlib only)
+"""
+import copy, datetime as dt, glob, json, os, sys, tempfile, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
+import briefing_lib as bl  # noqa: E402
+
+PROSE_30_NOV = ("Every role on this page, and every one in Dropped, was opened by hand. Nairobi roles verified on employer "
+                "pages that this page has no section for: Zeraki AI Engineer (zeraki.app/jobs/ai-engineer-1, KSh 120K-180K, "
+                "1-2 years incl. internships, Python and LLM APIs), Neptune Software Database Software Engineer "
+                "(BrighterMonday, Oracle/PostgreSQL, posted about 23 Nov), and PentaPay Full Stack Developer and ML Engineer "
+                "(pentapay.africa/careers, no years or dates shown). Wellfound was not rerun (browser-only).")
+
+
+def job(title, company, url, **kw):
+    d = dict(rank=1, tier='top', url=url, title=title, company=company, location_as_stated='Nairobi', posted='2026-11-28',
+             salary_as_shown='Not shown', experience_asked='Not stated', found_via='test', verified='test',
+             fit='fit', gaps='gaps')
+    d.update(kw)
+    return d
+
+
+def base_run(**kw):
+    r = {'schema_version': 1, 'run_date': '2026-11-30', 'checked_at': '2026-11-30T11:45:00+03:00',
+         'sources': {'jobs': ['x'], 'news': ['y']}, 'counts': {'pulled': 1, 'stories': 1},
+         'method': {'filtering_summary': 'ok'}, 'jobs': [], 'dropped': [],
+         'news': {'groups': [{'id': 'ai', 'stories': [dict(title='t', summary='s', why='w', source='S', date='2026-11-29',
+                                                          url='https://example.com/a')]}]}}
+    r.update(kw)
+    return r
+
+
+RIANA = dict(title='Junior Software Developer', company='Riana Infotech (RIANA Group)', location='Nairobi', source='Fuzu',
+             url='https://riana.zohorecruit.com/jobs/Careers/676824000002014001/JUNIOR-SOFTWARE-DEVELOPER',
+             posted='Fuzu 2026-11-30 (Zoho req opened 2026-10-28)', deadline='2026-12-07', fit_note='x', already_applied=False)
+
+
+class MentionTests(unittest.TestCase):
+    def test_extracts_role_phrases(self):
+        self.assertEqual(bl.role_mentions(PROSE_30_NOV), ['Zeraki AI Engineer', 'Neptune Software Database Software Engineer',
+                                                          'PentaPay Full Stack Developer and ML Engineer'])
+
+    def test_prose_roles_without_cards_fail(self):
+        run = base_run(method={'filtering_summary': PROSE_30_NOV})
+        errs = bl.validate_mentions(run)
+        self.assertEqual(len(errs), 3, errs)
+        self.assertIn('Zeraki AI Engineer', errs[0])
+
+    def test_prose_roles_with_cards_pass(self):
+        run = base_run(method={'filtering_summary': PROSE_30_NOV}, jobs=[
+            job('AI Engineer', 'Zeraki', 'https://www.zeraki.app/jobs/ai-engineer-1', local=True),
+            job('Database Software Engineer', 'Neptune Software Ltd', 'https://www.brightermonday.co.ke/listings/x', local=True, rank=2),
+            job('Full Stack Developer', 'PentaPay', 'https://www.pentapay.africa/careers', role_anchor='fs', local=True, rank=3),
+            job('ML Engineer', 'PentaPay', 'https://www.pentapay.africa/careers', role_anchor='ml', local=True, rank=4)])
+        self.assertEqual(bl.validate_mentions(run), [])
+
+    def test_generic_titles_and_earlier_roles_pass(self):
+        seen = bl.SeenSet()
+        seen.history.append(('2026-10-14', 'surfaced', 'Canonical', 'Junior Ubuntu Software Engineer', ''))
+        text = ("Senior Software Engineer roles were filtered. Canonical's Junior Ubuntu Software Engineer is still open "
+                "but was shown in October. AI Agent Evaluator listings were US-only.")
+        self.assertEqual(bl.validate_mentions(base_run(method={'filtering_summary': text}), seen), [])
+
+    def test_chat_message_is_checked(self):
+        errs = bl.validate_mentions(base_run(), extra_texts=[('chat message', 'Also worth a look: Zeraki AI Engineer.')])
+        self.assertEqual(len(errs), 1)
+
+    def test_older_runs_are_not_checked(self):
+        self.assertEqual(bl.validate_mentions(base_run(run_date='2026-11-27', method={'filtering_summary': PROSE_30_NOV})), [])
+
+
+class ExpiryTests(unittest.TestCase):
+    def test_riana_relist_is_stale(self):
+        self.assertEqual(bl.expiry_reason(RIANA, '2026-11-30')[0], 'stale')
+
+    def test_employer_deadline_beats_board_deadline(self):
+        j = dict(RIANA, posted='2026-11-30', employer_deadline='12 Nov 2026')
+        self.assertEqual(bl.expiry_reason(j, '2026-11-30')[0], 'closed')
+
+    def test_deadline_in_text(self):
+        j = job('X', 'Y', 'https://e.com/1', posted='Relisted 2026-11-29, Fuzu closes 2026-11-20')
+        self.assertEqual(bl.expiry_reason(j, '2026-11-30', check_age=False)[0], 'closed')
+        j['posted'] = 'Relisted 2026-11-29, Fuzu closes 2026-12-06'
+        self.assertIsNone(bl.expiry_reason(j, '2026-11-30', check_age=False))
+
+    def test_evergreen_remote_rows_not_age_checked(self):
+        j = job('Python Software Engineer', 'Canonical', 'https://job-boards.greenhouse.io/canonical/jobs/1', tier='evergreen',
+                posted='Always-open Greenhouse req (first published 2024-11-15)')
+        run = base_run(jobs=[j])
+        self.assertEqual(bl.expired_entries(run), [])
+
+    def test_drop_expired_moves_rows(self):
+        run = base_run(jobs=[job('Old', 'Acme', 'https://e.com/old', local=True, posted='2026-10-01'),
+                             job('New', 'Acme', 'https://e.com/new', local=True, rank=2)],
+                       feed_jobs=[copy.deepcopy(RIANA)], feed_health={'Fuzu': {'signed_in': False}})
+        out = bl.drop_expired(run)
+        self.assertEqual(out, {'jobs': 1, 'kenya': 0, 'feed': 1})
+        self.assertEqual([j['title'] for j in run['jobs']], ['New'])
+        self.assertEqual(run['jobs'][0]['rank'], 1)
+        self.assertEqual(run['dropped'][0]['reason_code'], 'stale')
+        self.assertEqual(run['feed_jobs'], [])
+        self.assertEqual(run['feed_excluded'][0]['reason'], 'older than 30 days')
+        self.assertEqual(bl.validate_listing_rules(run), [])
+
+    def test_feed_row_also_dropped_as_closed_fails(self):
+        f = dict(RIANA, posted='2026-11-30')
+        run = base_run(feed_jobs=[f], feed_health={'Fuzu': {'signed_in': False}},
+                       dropped=[dict(url=RIANA['url'], title='Junior Software Developer', company='Riana Infotech Limited (RIANA Group)',
+                                     location_as_stated='Nairobi', reason='closed: deadline 12 Nov', reason_code='closed')])
+        self.assertTrue(bl.validate_listing_rules(run))
+
+    def test_employer_deadline_required_from_1_dec(self):
+        run = base_run(run_date='2026-12-01', jobs=[job('AI Engineer', 'Zeraki', 'https://z.app/1', local=True, posted='2026-11-30')])
+        self.assertTrue(any('employer_deadline' in e for e in bl.validate_listing_rules(run)))
+        run['jobs'][0]['employer_deadline'] = 'Not shown'
+        self.assertEqual(bl.validate_listing_rules(run), [])
+
+
+class InputAndLeadTests(unittest.TestCase):
+    def test_input_coverage(self):
+        run = base_run(local_jobs={'status': 'ok', 'jobs': [{'title': 'A', 'company': 'B', 'url': 'https://e.com/a'}]})
+        inputs = [{'title': 'A', 'company': 'B', 'url': 'https://e.com/a'}, {'title': 'Data Analyst', 'company': 'C', 'url': 'https://e.com/c'}]
+        errs = bl.input_coverage(run, inputs)
+        self.assertEqual(len(errs), 1)
+        self.assertIn('https://e.com/c', errs[0])
+
+    def test_kenya_board_leads_become_local_cards(self):
+        gen = dt.datetime(2026, 11, 30, 6, 50, tzinfo=bl.EAT).isoformat()
+        data = {'generated_at': gen, 'sections': {'board_jobs': {'items': [
+            {'title': 'AI Engineer \u2014 Zeraki', 'url': 'https://www.zeraki.app/jobs/ai-engineer-1', 'source': 'Careers-watchlist', 'region': 'Kenya'},
+            {'title': 'Database Software Engineer', 'company': 'Neptune Software', 'url': 'https://www.brightermonday.co.ke/listings/x',
+             'source': 'BrighterMonday', 'region': 'Kenya'},
+            {'title': 'Backend Engineer', 'company': 'Far', 'url': 'https://e.com/far', 'source': 'Remotive', 'region': 'US'}]}}}
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+            json.dump(data, f)
+        try:
+            run = base_run(jobs=[job('AI Engineer', 'Zeraki', 'https://www.zeraki.app/jobs/ai-engineer-1', local=True, hand_checked='Hand-checked 30 Nov')])
+            note = bl.attach_kenya_board_leads(run, f.name)
+            self.assertIn('added 1', note)
+            added = run['jobs'][-1]
+            self.assertEqual((added['company'], added['local'], added['unchecked'], added['rank']), ('Neptune Software', True, True, 2))
+            self.assertIn('no render.py output', bl.attach_kenya_board_leads(base_run(run_date='2026-12-01'), f.name))
+        finally:
+            os.unlink(f.name)
+
+    def test_applied_on_run_day_does_not_hide_that_days_cards(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = os.path.join(d, 'applied.csv')
+            with open(log, 'w') as f:
+                f.write('date,title,company,url,status\n2026-11-30,Database Software Engineer,Neptune Software,https://e.com/n,submitted\n'
+                        '2026-11-20,Old Role,Acme,https://e.com/o,submitted\n')
+            old = bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH
+            bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = log, os.path.join(d, 'none.txt')
+            try:
+                seen = bl.already_surfaced(d, '2026-11-30')
+                self.assertNotIn(bl._url_key('https://e.com/n'), seen)
+                self.assertIn(bl._url_key('https://e.com/o'), seen)
+                self.assertIn(bl._url_key('https://e.com/n'), bl.already_surfaced(d, '2026-12-01'))
+            finally:
+                bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = old
+
+
+class SummaryTests(unittest.TestCase):
+    def test_source_failures_lead_the_message(self):
+        run = bl.normalise_run(base_run(jobs=[job('AI Engineer', 'Zeraki', 'https://z.app/1', local=True)],
+                                        search_health={'sources': [{'name': 'Wellfound', 'ok': False, 'error': 'browser pass missing'}]}))
+        text = bl.chat_summary(run, None, 'https://example.com/')
+        self.assertTrue(text.startswith('Source problems: Wellfound'))
+        self.assertIn('Kenya-based in the list: Zeraki AI Engineer', text)
+
+
+class PublishedRunsTests(unittest.TestCase):
+    def test_every_published_run_still_validates(self):
+        for f in sorted(glob.glob(os.path.join(REPO, 'data', 'runs', '*.json'))):
+            r = bl.normalise_run(bl.load_run(f))
+            errs, _ = bl.validate_run(r, os.path.basename(f)[:10])
+            self.assertEqual(errs, [], f)
+
+
+if __name__ == '__main__':
+    unittest.main()

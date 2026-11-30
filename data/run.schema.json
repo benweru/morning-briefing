@@ -233,6 +233,22 @@
           "gaps": {
             "type": "string",
             "description": "What's missing or risky (one or two sentences)."
+          },
+          "local": {
+            "type": "boolean",
+            "description": "Kenya-based role (Nairobi or Kenya on-site/hybrid), shown in the main list. Added 2026-11-30."
+          },
+          "hand_checked": {
+            "type": "string",
+            "description": "Short label such as 'Hand-checked 30 Nov' shown on the card. Added 2026-11-30."
+          },
+          "role_anchor": {
+            "type": "string",
+            "description": "Distinguishes several roles that share one careers-page URL (id hashes url#anchor). Added 2026-11-30."
+          },
+          "employer_deadline": {
+            "type": "string",
+            "description": "Closing date from the employer's own page (YYYY-MM-DD) or 'Not shown'. Required from 2026-12-01 for local=True hand-checked roles and feed_jobs. Added 2026-11-30."
           }
         }
       }
@@ -560,6 +576,10 @@
           },
           "id": {
             "type": "string"
+          },
+          "employer_deadline": {
+            "type": "string",
+            "description": "Closing date from the employer's own page (YYYY-MM-DD) or 'Not shown'. Required from 2026-12-01 for local=True hand-checked roles and feed_jobs. Added 2026-11-30."
           }
         }
       }
@@ -636,7 +656,9 @@
               "duplicate",
               "shown in an earlier briefing",
               "not eligible",
-              "repost of an earlier role"
+              "repost of an earlier role",
+              "closed",
+              "older than 30 days"
             ]
           }
         }
