@@ -66,6 +66,15 @@ def job_id(url):
     return 'j-' + hashlib.sha1(normalise_url(url).encode()).hexdigest()[:12]
 
 
+def role_job_id(j):
+    """Job id for a run entry. Normally job_id(url). An entry may set `role_anchor` (2026-11-30) when one
+    careers page lists several openings with no per-role URL (e.g. PentaPay's Wix page): the id then also
+    hashes the anchor, so two roles sharing a URL don't collide. Entries without it keep their old ids."""
+    if j.get('role_anchor'):
+        return 'j-' + hashlib.sha1((normalise_url(j['url']) + '#' + str(j['role_anchor'])).encode()).hexdigest()[:12]
+    return job_id(j['url'])
+
+
 def story_id(url):
     return 's-' + hashlib.sha1(normalise_url(url).encode()).hexdigest()[:12]
 
@@ -158,7 +167,7 @@ def normalise_run(run):
     """Fill derived fields in place: ids from URLs, rank order, counts that can be computed."""
     for j in run.get('jobs', []) + run.get('dropped', []):
         if isinstance(j.get('url'), str) and j['url']:
-            j['id'] = job_id(j['url'])
+            j['id'] = role_job_id(j)
     run['jobs'] = sorted(run.get('jobs', []), key=lambda j: j.get('rank') if isinstance(j.get('rank'), int) else 10**6)
     for g in run.get('news', {}).get('groups', []):
         g['name'] = NEWS_GROUPS.get(g['id'], g.get('name', g['id']))
@@ -1735,6 +1744,8 @@ def _job_row(j, new_ids, prev_date):
     if j['id'] in new_ids:
         new = f'<span class="new-tag">New<span class="visually-hidden"> since the {day_month(to_date(prev_date))} briefing</span></span>'
     unchecked = ' <span class="quiet">Unchecked</span>' if j.get('unchecked') else ''
+    if j.get('hand_checked'):   # 2026-11-30: e.g. "Hand-checked 30 Nov"
+        unchecked += f' <span class="quiet">{e(j["hand_checked"])}</span>'
     return f'''
         <li class="job" data-tier="{j['tier']}" data-id="{j['id']}" data-search="{e(search)}">
           <div class="job-main">
@@ -2013,6 +2024,9 @@ def render_run_page(run, prev, root, archived):
     if n_feed is not None:
         local_fact += f' {n_feed} from your feeds,'
     dek = 'Remote roles open to Kenya, Nairobi roles, and today in tech.' if has_local else 'Remote roles open to Kenya, and today in tech.'
+    # 2026-11-30: jobs may include hand-checked Kenya-based roles (local=True); then the heading can't say "Remote".
+    has_local_jobs = any(j.get('local') for j in jobs)
+    jobs_heading = 'Roles open to Kenya: remote and Nairobi' if has_local_jobs else 'Remote roles open to Kenya'
 
     tiers_html = []
     for tid, tname, tdesc in TIERS:
@@ -2096,7 +2110,7 @@ def render_run_page(run, prev, root, archived):
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Part one: Jobs</p>
-        <h2 id="jobs-heading">Remote roles open to Kenya</h2>
+        <h2 id="jobs-heading">{jobs_heading}</h2>
         <p>Matched to Ben Maina\u2019s CV: {CV_FOCUS}. Each posting was checked on the employer\u2019s careers page or the board that hosts it on {checked}. Location rules and salaries are quoted as the source showed them.</p>
         <p class="run-diff">{_diff_line(d)}</p>
       </header>
@@ -2178,7 +2192,8 @@ def chat_summary(run, prev, live_url):
     d = diff_runs(run, prev)
     date = to_date(run['run_date'])
     diff = f'{len(d["new_ids"])} new, {len(d["gone"])} no longer listed' if d['prev_date'] else 'first briefing'
-    lines = [f'Morning briefing, {long_date(date)}: {plural(len(run["jobs"]), "remote role")} open to Kenya '
+    kind = 'role' if any(j.get('local') for j in run['jobs']) else 'remote role'
+    lines = [f'Morning briefing, {long_date(date)}: {plural(len(run["jobs"]), kind)} open to Kenya '
              f'({diff}) and {plural(run["counts"]["stories"], "tech story", "tech stories")}.']
     lj = run.get('local_jobs')
     if lj and lj.get('status') == 'ok':

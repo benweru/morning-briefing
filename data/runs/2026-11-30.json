@@ -42,7 +42,7 @@
     "window_days": 7,
     "pulled": 3422,
     "kept_after_filters": 38,
-    "fresh_shortlisted": 3,
+    "fresh_shortlisted": 7,
     "generated_by": "job-search-plus/live/remote_live.py (rerun ~10:58 EAT) + hand checks",
     "sources": [
       {
@@ -218,14 +218,14 @@
       "location_or_timezone": 192
     },
     "filtered_out_is_approximate": false,
-    "shortlisted": 3,
-    "dropped": 30,
-    "reviewed_closely": 33,
+    "shortlisted": 7,
+    "dropped": 31,
+    "reviewed_closely": 38,
     "dropped_by_reason": {
       "location": 9,
       "experience": 8,
       "stale": 1,
-      "closed": 2,
+      "closed": 3,
       "stack": 3,
       "requirement": 3,
       "other": 4
@@ -233,12 +233,31 @@
     "stories": 9
   },
   "method": {
-    "filtering_summary": "Rerun at about 11:00 EAT because the morning list was unchecked. The live search pulled 3,422 postings; 2,506 were older than 7 days, 91 were reposts over 30 days old, 254 senior or excluded titles, 293 not target roles, 192 failed Kenya eligibility, 37 already applied to. LinkedIn was retried on all 27 keywords (Nairobi and remote-in-Kenya, paced, with backoff): 54 requests, no 429s. Fuzu's IT category was read in full and MyJobMag's public IT and sales listings back to 22 Oct. Jobgether kept 0 because every fresh role is region-locked (Europe, US, Americas, Asia) or senior; the one Africa-eligible near-miss asks for 4+ years. We Work Remotely's 'Anywhere in the World' tag was wrong for every role checked (all US, UK, India, Poland or Mexico on the employer's page). Every role on this page, and every one in Dropped, was opened by hand. Nairobi roles verified on employer pages that this page has no section for: Zeraki AI Engineer (zeraki.app/jobs/ai-engineer-1, KSh 120K-180K, 1-2 years incl. internships, Python and LLM APIs), Neptune Software Database Software Engineer (BrighterMonday, Oracle/PostgreSQL, posted about 23 Nov), and PentaPay Full Stack Developer and ML Engineer (pentapay.africa/careers, no years or dates shown). Canonical's Junior Ubuntu Software Engineer and Python Engineer are still open but were shown in October briefings, so they are not repeated. Wellfound was not rerun (browser-only)."
+    "filtering_summary": "Rerun at about 11:00 EAT because the morning list was unchecked. The live search pulled 3,422 postings; 2,506 were older than 7 days, 91 were reposts over 30 days old, 254 senior or excluded titles, 293 not target roles, 192 failed Kenya eligibility, 37 already applied to. LinkedIn was retried on all 27 keywords (Nairobi and remote-in-Kenya, paced, with backoff): 54 requests, no 429s. Fuzu's IT category was read in full and MyJobMag's public IT and sales listings back to 22 Oct. Jobgether kept 0 because every fresh role is region-locked (Europe, US, Americas, Asia) or senior; the one Africa-eligible near-miss asks for 4+ years. We Work Remotely's 'Anywhere in the World' tag was wrong for every role checked (all US, UK, India, Poland or Mexico on the employer's page). Every role on this page, and every one in Dropped, was opened by hand. Canonical's Junior Ubuntu Software Engineer and Python Engineer are still open but were shown in October briefings, so they are not repeated. Wellfound was not rerun (browser-only)."
   },
   "jobs": [
     {
       "rank": 1,
-      "tier": "evergreen",
+      "tier": "top",
+      "local": true,
+      "hand_checked": "Hand-checked 30 Nov",
+      "url": "https://www.zeraki.app/jobs/ai-engineer-1",
+      "title": "AI Engineer",
+      "company": "Zeraki",
+      "location_as_stated": "Nairobi, Kenya (workspace listed as Nairobi); full time",
+      "posted": "Not shown on Zeraki's page; listed on aggregator sites around 13-29 Nov 2026. No closing date on Zeraki's page (an unofficial aggregator says 13 Dec, unconfirmed)",
+      "salary_as_shown": "KSh 120,000-180,000 gross",
+      "experience_asked": "1-2 years of software engineering experience, including internships; degree in CS or related field, or equivalent practical experience; solid Python or Java; SQL, REST APIs and Git",
+      "found_via": "Rerun 30 Nov (hand-checked) (careers watchlist, then Zeraki's own job page)",
+      "verified": "Open on Zeraki's careers site; apply goes to a Criteria Corp assessment, 2026-11-30",
+      "fit": "Junior AI role building internal agents, AI developer tools and AI product features in Python, which matches his LLM and integrations work.",
+      "gaps": "Zeraki's page shows no closing date; the role also asks for evaluation and data-privacy work he hasn't shown on his CV yet.",
+      "id": "j-e1f728eb68f4"
+    },
+    {
+      "rank": 2,
+      "tier": "top",
+      "hand_checked": "Hand-checked 30 Nov",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6401160",
       "title": "Python Software Engineer, Commercial Systems",
       "company": "Canonical",
@@ -253,8 +272,65 @@
       "id": "j-67d0ca531ace"
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "tier": "top",
+      "local": true,
+      "hand_checked": "Hand-checked 30 Nov",
+      "url": "https://www.brightermonday.co.ke/listings/database-software-engineer-2kqr66",
+      "title": "Database Software Engineer",
+      "company": "Neptune Software Ltd",
+      "location_as_stated": "Nairobi, Kenya (applicant location: Kenya); full time, 8 to 5",
+      "posted": "About 1 week before 30 Nov 2026 on BrighterMonday; no closing date stated",
+      "salary_as_shown": "Confidential (not listed)",
+      "experience_asked": "No years stated; deep SQL and DBMS proficiency (Oracle, PostgreSQL and others), ETL, Java/Python; bachelor's in CS, IS, Maths or related, or equivalent practical experience",
+      "found_via": "Rerun 30 Nov (hand-checked) (BrighterMonday)",
+      "verified": "Open on BrighterMonday with Easy Apply shown (jobseeker account needed), 2026-11-30",
+      "fit": "Database and ETL work for a financial-services business, using SQL and Python.",
+      "gaps": "Asks for deep Oracle/PostgreSQL proficiency and report design, more database depth than his CV shows.",
+      "id": "j-35216cbc0ef5"
+    },
+    {
+      "rank": 4,
+      "tier": "top",
+      "local": true,
+      "hand_checked": "Hand-checked 30 Nov",
+      "role_anchor": "full-stack-developer",
+      "url": "https://www.pentapay.africa/careers",
+      "title": "Full Stack Developer",
+      "company": "PentaPay",
+      "location_as_stated": "Nairobi; full time",
+      "posted": "Not shown; no closing date stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated (the careers page gives only a one-line blurb: build, test and scale core fintech features, front end to back end)",
+      "found_via": "Rerun 30 Nov (hand-checked) (careers watchlist)",
+      "verified": "Listed as open on PentaPay's careers page; apply via the \"Apply now\" button next to this opening, 2026-11-30",
+      "fit": "Full-stack fintech features for a B2B payments platform, close to his full-stack and payments work.",
+      "gaps": "No stack, years or dates published; the page has no per-role link, so use the button next to \"Full Stack Developer\".",
+      "id": "j-9db254743866"
+    },
+    {
+      "rank": 5,
+      "tier": "top",
+      "local": true,
+      "hand_checked": "Hand-checked 30 Nov",
+      "role_anchor": "ml-engineer",
+      "url": "https://www.pentapay.africa/careers",
+      "title": "ML Engineer",
+      "company": "PentaPay",
+      "location_as_stated": "Nairobi / Hybrid-Remote",
+      "posted": "Not shown; no closing date stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated (one-line blurb: design, train and deploy ML models powering the PentaScore credit-risk score)",
+      "found_via": "Rerun 30 Nov (hand-checked) (careers watchlist)",
+      "verified": "Listed as open on PentaPay's careers page; apply via the \"Apply now\" button next to this opening, 2026-11-30",
+      "fit": "Applied ML on credit-risk scoring for African fintech, using Python.",
+      "gaps": "No years, libraries or job type published; credit-risk modelling isn't on his CV yet. Same careers page as the Full Stack role; use the button next to \"ML Engineer\".",
+      "id": "j-24346aac50f5"
+    },
+    {
+      "rank": 6,
       "tier": "stretch",
+      "hand_checked": "Hand-checked 30 Nov",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6132532",
       "title": "Cloud Field Engineer",
       "company": "Canonical",
@@ -269,8 +345,9 @@
       "id": "j-7af4a6d8fe90"
     },
     {
-      "rank": 3,
+      "rank": 7,
       "tier": "stretch",
+      "hand_checked": "Hand-checked 30 Nov",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6783943",
       "title": "MLOps Field Engineer",
       "company": "Canonical",
@@ -617,6 +694,17 @@
       "posted": "2025-02-27",
       "verified": "Himalayas posting page fetched, 2026-11-30",
       "id": "j-af18cca15147"
+    },
+    {
+      "url": "https://riana.zohorecruit.com/jobs/Careers/676824000002014001/JUNIOR-SOFTWARE-DEVELOPER",
+      "title": "Junior Software Developer",
+      "company": "Riana Infotech Limited (RIANA Group)",
+      "location_as_stated": "Nairobi, Kenya, on-site; contract",
+      "reason": "closed: deadline 12 Nov",
+      "reason_code": "closed",
+      "found_via": "Rerun 30 Nov (hand-checked)",
+      "verified": "Riana's own careers post gives a 12 Nov 2026 deadline, 2026-11-30",
+      "id": "j-6962832d19d7"
     }
   ],
   "news": {
@@ -728,28 +816,14 @@
       }
     ]
   },
-  "feed_jobs": [
-    {
-      "title": "Junior Software Developer",
-      "company": "Riana Infotech (RIANA Group)",
-      "location": "Nairobi, on-site, contract",
-      "source": "Fuzu",
-      "url": "https://riana.zohorecruit.com/jobs/Careers/676824000002014001/JUNIOR-SOFTWARE-DEVELOPER",
-      "posted": "Fuzu 2026-11-30 (Zoho req opened 2026-10-28)",
-      "salary_as_shown": "KES 80,000",
-      "fit_note": "Hand-checked: React/Next.js plus Laravel and C#, MySQL/MongoDB; asks for two years, a stretch.",
-      "already_applied": false,
-      "deadline": "2026-12-07",
-      "seen_before": null
-    }
-  ],
+  "feed_jobs": [],
   "feed_health": {
     "Fuzu": {
       "pulled": 289,
       "pulled_is_approximate": false,
-      "kept": 1,
+      "kept": 0,
       "signed_in": false,
-      "error": "IT category read in full (306); Canonical roles moved to the remote list after checking on Greenhouse."
+      "error": "IT category read in full (306); Canonical roles moved to the main list after checking on Greenhouse; Riana dropped (deadline 12 Nov)."
     },
     "MyJobMag personalised": {
       "pulled": 75,

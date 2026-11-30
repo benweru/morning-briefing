@@ -45,7 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import briefing_lib as bl  # noqa: E402
 
-AUTHOR_NAME = 'Ben Waweru Maina'
+AUTHOR_NAME = os.environ.get('BRIEFING_AUTHOR_NAME') or 'Ben Waweru Maina'   # override for a one-off commit name
 AUTHOR_EMAIL = '138494503+benweru@users.noreply.github.com'
 GH_REPO = 'benweru/morning-briefing'
 LIVE = 'https://benweru.github.io/morning-briefing/'
