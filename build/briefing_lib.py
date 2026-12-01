@@ -2444,6 +2444,9 @@ def _health_html(h):
     if failed:
         parts.append('<strong>Failed sources:</strong> ' + e(join_and([f"{x['name']} ({x.get('error') or 'error'})" for x in failed])) + '.')
     cov = coverage_problems({'search_health': h})
+    cl = coverage_line({'search_health': h})
+    if cl:
+        parts.append(e(cl))
     if cov:
         parts.append('<strong>Source problems (partial coverage):</strong> ' + e('; '.join(cov)) + '.')
     if not fresh:
@@ -2689,11 +2692,20 @@ def chat_summary(run, prev, live_url):
     probs += coverage_problems(run)          # 2026-12-01: partial coverage is a source problem too
     if probs:
         lines.append('Source problems: ' + '; '.join(probs) + '.')
+    n_strong = sum(1 for j in run['jobs'] if j.get('fit_group') == 'strong')
+    n_maybe = sum(1 for j in run['jobs'] if j.get('fit_group') == 'maybe')
     lines.append(f'Morning briefing, {long_date(date)}: {plural(len(run["jobs"]), kind)} open to Kenya '
                  f'({diff}) and {plural(run["counts"]["stories"], "tech story", "tech stories")}.')
     top = [f'{j["company"]} {j["title"]}' for j in run['jobs'][:2]]
-    if top:
+    if n_strong or n_maybe:            # 2026-12-01 Strong fit / Maybe split
+        strong = [f'{j["company"]} {j["title"]}' for j in run['jobs'] if j.get('fit_group') == 'strong']
+        lines.append(f'Strong fit: {join_and(strong[:4]) if strong else "none today"}'
+                     + (f' and {len(strong) - 4} more' if len(strong) > 4 else '') + f'. Maybe (collapsed on the page): {n_maybe}.')
+    elif top:
         lines.append('Top: ' + join_and(top) + '.')
+    cl = coverage_line(run)
+    if cl:
+        lines.append(cl)
     local = [j for j in run['jobs'] if j.get('local')]
     if local:
         n_un = sum(1 for j in local if j.get('unchecked'))
@@ -3034,12 +3046,12 @@ def attach_coverage(run, live_path=None):
 # year of professional experience, recent CS graduate). Everything else that survives is Maybe (shown collapsed).
 # Internships and attachments open only to current students go to dropped (reason_code 'requirement').
 FIT_GROUP_FROM = '2026-12-01'
-STRONG_TITLE = re.compile(r'full[\s-]?stack|\bai\b|\bllm|machine learning|\bml\b|automation (engineer|developer)|python|django|fastapi|'
+STRONG_TITLE = re.compile(r'laravel|\bphp\b|full[\s-]?stack|\bai\b|\bllm|machine learning|\bml\b|automation (engineer|developer)|python|django|fastapi|'
                           r'react|next\.?js|node|typescript|javascript|software (engineer|developer)|web developer|backend|back-end|'
                           r'front[\s-]?end|forward[\s-]?deployed|solutions? engineer|application developer|developer\b', re.I)
 NOT_STRONG_TITLE = re.compile(r'\b(devops|cloud|sre|infrastructure|network|security|cyber|qa|test|support|technician|officer|'
-                              r'teacher|trainer|lecturer|analyst|administrator|kernel|linux|embedded|ubuntu|mlops)\b', re.I)
-SENIOR_TITLE = re.compile(r'senior|\bsr\.?\b|staff|principal|\blead\b|manager|head of|director|architect|\biii\b|\bii\b', re.I)
+                              r'teacher|trainer|lecturer|analyst|administrator|mlops|intern|internship)\b', re.I)
+SENIOR_TITLE = re.compile(r'senior|\bsr\.?\b|staff\b|principal|prinicipal|\blead\b|manager|head of|director|architect|\biii\b', re.I)
 STUDENT_TITLE = re.compile(r'\battachment\b|industrial attachment|student (intern|placement)|for (current|continuing) students', re.I)
 STUDENT_TEXT = re.compile(r'(currently|presently) (enrolled|pursuing|a student)|continuing students?|must be (a )?(current |registered )?'
                           r'students?|students? (currently )?(in|on|undertaking|seeking) (their |an? )?(industrial )?attachment|'
@@ -3071,22 +3083,23 @@ def _months_from_text(s):
     return v if m.group(2).lower().startswith('month') else v * 12
 
 
+PHP_BACKEND = re.compile(r'laravel|\bphp\b', re.I)
+STRONG_MAX_MONTHS = 24        # Ben: about 1.5 years (Kwara + Chumz); applies to roles asking up to 2 years
+
+
 def fit_group(j):
-    """'strong' or 'maybe' for one card (see the block comment above)."""
-    if j.get('fit_group') in ('strong', 'maybe') and j.get('fit_group_fixed'):
-        return j['fit_group']
-    if j.get('hand_checked', '').startswith('Hand-checked') and j.get('tier') == 'top':
-        return 'strong'                    # a person read it and filed it as Top fit
+    """'strong' or 'maybe' for one card. Strong: a dev / full-stack / AI-LLM / Python / React / backend / software
+    title with no senior, lead, principal or manager wording, and the posting asks for 2 years or less. A Laravel or
+    PHP backend developer role with no experience stated (and no senior wording) is also strong. 3+ years: maybe."""
     title = j.get('title') or ''
-    if not STRONG_TITLE.search(title) or NOT_STRONG_TITLE.search(title) or SENIOR_TITLE.search(title):
+    if SENIOR_TITLE.search(title) or not STRONG_TITLE.search(title) or NOT_STRONG_TITLE.search(title):
         return 'maybe'
     months = j.get('experience_months')
     if months is None:
         months = _months_from_text(j.get('experience_asked'))
-    junior_word = re.search(r'junior|\bjr\b|graduate|entry|associate|trainee|intern', title, re.I)
-    if months is not None:              # Ben: about 12 months of professional experience
-        return 'strong' if months <= 12 or (months <= 24 and junior_word) else 'maybe'
-    return 'strong' if junior_word else 'maybe'
+    if months is not None:
+        return 'strong' if months <= STRONG_MAX_MONTHS else 'maybe'
+    return 'strong' if PHP_BACKEND.search(title) else 'maybe'
 
 
 def split_fit(run):
@@ -3136,3 +3149,17 @@ def _fit_split_html(cards, d, heading_id):
           </ol>
         </details>"""
     return out
+
+
+
+def coverage_line(run):
+    """One line naming each source with a known total: 'LinkedIn 7 of 7 searches, ... all read to the end' (or partial)."""
+    rows = [c for c in (run.get('search_health') or {}).get('coverage') or [] if isinstance(c, dict) and c.get('total') is not None]
+    if not rows:
+        return ''
+    bits = [f"{c['source'].split(' (')[0]} {c['read']} of {c['total']} {c.get('unit', '').split(' read')[0]}" for c in rows]
+    others = len([c for c in (run.get('search_health') or {}).get('coverage') or [] if isinstance(c, dict)]) - len(rows)
+    tail = ' all read to the end' if all(c.get('complete') for c in rows) else ' (see source problems)'
+    extra = f'; {others} more API sources answered in full' if others and all(
+        c.get('complete') for c in run['search_health']['coverage'] if isinstance(c, dict) and c.get('total') is None) else ''
+    return 'Coverage: ' + ', '.join(bits) + (',' if tail.startswith(' all') else '') + tail + extra + '.'

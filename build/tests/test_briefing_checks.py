@@ -325,6 +325,31 @@ class FitSplitTest(unittest.TestCase):
         self.assertEqual([j['fit_group'] for j in r['jobs']], ['strong', 'strong', 'maybe', 'maybe'])
         self.assertEqual(sum('current students' in d['reason'] for d in r['dropped']), 2)
 
+
+    def test_two_year_rule_and_php_backend(self):
+        g = lambda **kw: bl.fit_group(job(kw.pop('title'), 'C', 'https://a/x', **kw))
+        self.assertEqual(g(title='SOFTWARE DEVELOPER / MULTIMEDIA SPECIALIST', experience_months=24.0), 'strong')   # no junior word
+        self.assertEqual(g(title='Analytics Engineer', experience_months=24.0), 'maybe')                         # not a dev title
+        self.assertEqual(g(title='AI and Automation Developer', experience_months=36.0), 'maybe')                # 3+ years
+        self.assertEqual(g(title='Laravel Backend Engineer', experience_asked='Not stated on the posting'), 'strong')
+        self.assertEqual(g(title='Senior Laravel Developer', experience_asked='Not stated on the posting'), 'maybe')
+        self.assertEqual(g(title='Python Developer', experience_asked='Not stated on the posting'), 'maybe')    # unknown years
+        self.assertEqual(g(title='Lead Full Stack Engineer', experience_months=12), 'maybe')
+        self.assertEqual(g(title='Full Stack Engineering Manager', experience_months=12), 'maybe')
+        self.assertEqual(g(title='Principal Python Engineer', experience_months=12), 'maybe')
+        self.assertEqual(g(title='Python Software Engineer - Ubuntu Hardware Certification Team', experience_months=1), 'strong')
+        self.assertEqual(g(title='Data Analyst-Intern', experience_months=1), 'maybe')
+
+    def test_coverage_line(self):
+        r = base_run(run_date='2026-12-01')
+        r['search_health'] = {'coverage': [dict(source='LinkedIn (Nairobi + remote in Kenya)', read=7, total=7,
+                                                unit='searches read to the last page', complete=True),
+                                           dict(source='Remotive', read=120, total=None, unit='postings', complete=True)]}
+        line = bl.coverage_line(r)
+        self.assertIn('LinkedIn 7 of 7 searches', line)
+        self.assertIn('all read to the end', line)
+        self.assertIn('Coverage:', bl.chat_summary(r, None, 'https://x'))
+
     def test_student_text_detection(self):
         self.assertTrue(bl.requirement_facts('ICT Intern', 'Applicants must be currently enrolled in a university.')['student_only'])
         self.assertIsNone(bl.requirement_facts('Graduate Intern', 'Open to graduates who completed their degree in 2025.')['student_only'])
