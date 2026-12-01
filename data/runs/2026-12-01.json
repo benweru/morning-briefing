@@ -401,11 +401,11 @@
     },
     {
       "tier": "top",
-      "local": true,
+      "local": false,
       "url": "https://www.brightermonday.co.ke/listings/linux-software-engineer-ubuntu-for-next-gen-silicon-qz724k",
       "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon",
       "company": "Canonical",
-      "location_as_stated": "Kenya",
+      "location_as_stated": "Kenya (remote-first employer, no Kenyan office named)",
       "posted": "2026-12-01",
       "salary_as_shown": "Not shown",
       "experience_asked": "0.1 years (from the posting)",
@@ -419,7 +419,8 @@
       "employer_deadline": "Not shown (board closing date 2026-12-31)",
       "page_open_until": "2026-12-31",
       "hand_checked": "Posting checked 1 Dec",
-      "fit_group": "strong"
+      "fit_group": "strong",
+      "kenya_reason": null
     },
     {
       "tier": "top",
@@ -443,11 +444,11 @@
     },
     {
       "tier": "top",
-      "local": true,
+      "local": false,
       "url": "https://www.brightermonday.co.ke/listings/python-software-engineer-ubuntu-hardware-certification-team-z8dpv8",
       "title": "Python Software Engineer - Ubuntu Hardware Certification Team",
       "company": "Canonical",
-      "location_as_stated": "Kenya",
+      "location_as_stated": "Kenya (remote-first employer, no Kenyan office named)",
       "posted": "2026-12-01",
       "salary_as_shown": "Not shown",
       "experience_asked": "0.1 years (from the posting)",
@@ -460,6 +461,7 @@
       "employer_deadline": "Not shown (board closing date 2026-12-31)",
       "page_open_until": "2026-12-31",
       "hand_checked": "Posting checked 1 Dec",
+      "kenya_reason": null,
       "fit_group": "strong",
       "id": "j-0d7032905ae5"
     },
@@ -997,7 +999,7 @@
     },
     {
       "tier": "stretch",
-      "local": true,
+      "local": false,
       "url": "https://www.fuzu.com/kenya/jobs/developer-relations-engineer-canonical-d866020e",
       "title": "Developer Relations Engineer",
       "company": "Canonical",
@@ -1014,11 +1016,12 @@
       "page_open_until": "2026-12-04",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-c437ac2a1bd5"
+      "id": "j-c437ac2a1bd5",
+      "kenya_reason": null
     },
     {
       "tier": "stretch",
-      "local": true,
+      "local": false,
       "url": "https://www.fuzu.com/kenya/jobs/cloud-support-engineer-canonical-d47d130a",
       "title": "Cloud Support Engineer",
       "company": "Canonical",
@@ -1035,7 +1038,8 @@
       "page_open_until": "2026-12-04",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-44fce2386cab"
+      "id": "j-44fce2386cab",
+      "kenya_reason": null
     }
   ],
   "dropped": [
@@ -1329,7 +1333,8 @@
         "source": "LinkedIn",
         "url": "https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550",
         "posted": "2026-11-30",
-        "fit_note": "AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)"
+        "fit_note": "AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)",
+        "verified": "posting page opened 2026-12-01 over plain HTTP"
       },
       {
         "title": "Fuel Card System Support Officer",
@@ -1338,7 +1343,10 @@
         "source": "LinkedIn",
         "url": "https://www.linkedin.com/jobs/view/fuel-card-system-support-officer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496255415",
         "posted": "2026-12-01",
-        "fit_note": "Entry-level system support role that fits his tech support background"
+        "fit_note": "Entry-level system support role that fits his tech support background",
+        "verified": "posting page opened 2026-12-01 over plain HTTP",
+        "experience_months": 12,
+        "experience_asked": "1 years (from the posting text)"
       },
       {
         "title": "Technical Specialist - East Kenya",
@@ -1347,7 +1355,10 @@
         "source": "LinkedIn",
         "url": "https://www.linkedin.com/jobs/view/technical-specialist-east-kenya-at-lenovo-4480207996",
         "posted": "2026-11-30",
-        "fit_note": "Technical specialist role; check seniority, may lean toward pre-sales or technical support"
+        "fit_note": "Technical specialist role; check seniority, may lean toward pre-sales or technical support",
+        "verified": "posting page opened 2026-12-01 over plain HTTP",
+        "experience_months": 120,
+        "experience_asked": "10 years (from the posting text)"
       }
     ],
     "mjm_personalised": {
