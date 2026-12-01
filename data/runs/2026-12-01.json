@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-01",
+  "checked_at": "2026-12-01T08:15:00+03:00",
+  "sources": {
+    "jobs": [
+      "Remotive",
+      "RemoteOK",
+      "Himalayas",
+      "Jobicy",
+      "WeWorkRemotely",
+      "WorkingNomads",
+      "RemotiveAfrica",
+      "Arc",
+      "Greenhouse",
+      "Ashby",
+      "Lever",
+      "Workable",
+      "LinkedIn",
+      "Jobgether",
+      "micro1",
+      "Fuzu (signed-in browser)",
+      "MyJobMag personalised (signed-in browser)",
+      "Wellfound (signed-in browser)",
+      "Canonical Greenhouse"
+    ],
+    "news": [
+      "Business Daily",
+      "CNBC",
+      "Disrupt Africa",
+      "Grok (xAI)",
+      "HR Dive",
+      "India Today",
+      "OpenAI",
+      "TechCabal",
+      "TechCrunch"
+    ]
+  },
+  "search_health": {
+    "window_days": 7,
+    "pulled": 3415,
+    "kept_after_filters": 39,
+    "fresh_shortlisted": 2,
+    "generated_by": "job-search-plus/live/remote_live.py + browser pass + hand checks",
+    "sources": [
+      {
+        "name": "Remotive",
+        "ok": true,
+        "pulled": 120,
+        "fresh": 16,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemoteOK",
+        "ok": true,
+        "pulled": 100,
+        "fresh": 100,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Himalayas",
+        "ok": true,
+        "pulled": 306,
+        "fresh": 121,
+        "kept": 18,
+        "error": null
+      },
+      {
+        "name": "Jobicy",
+        "ok": true,
+        "pulled": 50,
+        "fresh": 24,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "WeWorkRemotely",
+        "ok": true,
+        "pulled": 388,
+        "fresh": 184,
+        "kept": 7,
+        "error": null
+      },
+      {
+        "name": "WorkingNomads",
+        "ok": true,
+        "pulled": 36,
+        "fresh": 3,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemotiveAfrica",
+        "ok": true,
+        "pulled": 24,
+        "fresh": 4,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Arc",
+        "ok": true,
+        "pulled": 159,
+        "fresh": 6,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Greenhouse",
+        "ok": true,
+        "pulled": 993,
+        "fresh": 56,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Ashby",
+        "ok": true,
+        "pulled": 516,
+        "fresh": 50,
+        "kept": 3,
+        "error": null
+      },
+      {
+        "name": "Lever",
+        "ok": true,
+        "pulled": 16,
+        "fresh": 1,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Workable",
+        "ok": true,
+        "pulled": 10,
+        "fresh": 10,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "LinkedIn",
+        "ok": true,
+        "pulled": 70,
+        "fresh": 70,
+        "kept": 8,
+        "error": null
+      },
+      {
+        "name": "Jobgether",
+        "ok": true,
+        "pulled": 558,
+        "fresh": 178,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "micro1",
+        "ok": true,
+        "pulled": 69,
+        "fresh": 9,
+        "kept": 2,
+        "error": null
+      },
+      {
+        "name": "Fuzu (signed-in browser, keyword search software/developer/AI)",
+        "ok": true,
+        "pulled": 30,
+        "fresh": 12,
+        "kept": 1,
+        "error": "Keyword searches only (10 per search); the IT category and recommended filters did not load from the URL. Recommended list (605) showed nothing relevant."
+      },
+      {
+        "name": "MyJobMag personalised (signed-in browser)",
+        "ok": true,
+        "pulled": 75,
+        "fresh": 7,
+        "kept": 1,
+        "error": "Pages 1-3 read; page 3 only reached 13 Nov so pages 4-5 were not read"
+      },
+      {
+        "name": "Wellfound (signed-in browser, saved remote-worldwide search)",
+        "ok": true,
+        "pulled": 70,
+        "fresh": 30,
+        "kept": 0,
+        "error": "First ~70 of 892 results read; none fit after review (founding, lead, part-time, unpaid or intern roles)"
+      }
+    ]
+  },
+  "counts": {
+    "pulled": 3415,
+    "pulled_is_approximate": false,
+    "filtered_out": {
+      "older_than_window": 2495,
+      "older_than_30_days": 88,
+      "senior_title": 255,
+      "not_target_role": 311,
+      "location_or_timezone": 184
+    },
+    "filtered_out_is_approximate": false,
+    "shortlisted": 8,
+    "dropped": 10,
+    "reviewed_closely": 18,
+    "dropped_by_reason": {
+      "experience": 4,
+      "stack": 2,
+      "other": 4
+    },
+    "stories": 10
+  },
+  "method": {
+    "filtering_summary": "The live search pulled 3,415 postings; 2,495 were older than 7 days, 88 were reposts over 30 days old, 255 senior or excluded titles, 311 not target roles and 184 failed Kenya eligibility. The signed-in browser pass covered Fuzu, MyJobMag personalised and Wellfound. Two roles passed hand checks.",
+    "notes": "No new fitting micro1 role today: the two micro1 listings were a robotics simulation role and an education-assessment role."
+  },
+  "jobs": [
+    {
+      "rank": 1,
+      "tier": "stretch",
+      "hand_checked": "Hand-checked 1 Dec",
+      "url": "https://himalayas.app/companies/circuscompany/jobs/ai-orchestrator-ai-product-builder",
+      "title": "AI Orchestrator (AI Product Builder)",
+      "company": "circuscompany",
+      "location_as_stated": "Open to candidates from all countries (Himalayas); work location negotiable",
+      "posted": "2026-11-30 (Himalayas); apply before 2026-12-30",
+      "salary_as_shown": "$37K-$112K per year (Himalayas); compensation negotiable",
+      "experience_asked": "Mid-level per Himalayas; lead a team of AI agents across planning, design, marketing and development; send a resume, proof of skills and an AI project",
+      "employer_deadline": "2026-12-30",
+      "found_via": "live search (Himalayas)",
+      "verified": "Himalayas page read, which links the employer posting; applications by email only to hello@cscom.io, 2026-12-01",
+      "fit": "AI agent orchestration and building AI products, which lines up with his agentic workflow engine and automation work.",
+      "gaps": "1-year freelance contract (permanent negotiable), not a salaried job; needs an AI project submission and email application, and the scope covers design and marketing too.",
+      "id": "j-2ff13a9d1098"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://www.brightermonday.co.ke/listings/software-developer-multimedia-specialist-0k2mzd",
+      "title": "SOFTWARE DEVELOPER / MULTIMEDIA SPECIALIST",
+      "company": "Not shown on the listing",
+      "location_as_stated": "Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "BrighterMonday (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 2,
+      "id": "j-ede77c7c3fe6"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://www.brightermonday.co.ke/listings/linux-software-engineer-ubuntu-for-next-gen-silicon-qz724k",
+      "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon",
+      "company": "Not shown on the listing",
+      "location_as_stated": "Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "BrighterMonday (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 3,
+      "id": "j-d34aa1f8536e"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://www.brightermonday.co.ke/listings/python-software-engineer-ubuntu-hardware-certification-team-z8dpv8",
+      "title": "Python Software Engineer - Ubuntu Hardware Certification Team",
+      "company": "Not shown on the listing",
+      "location_as_stated": "Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "BrighterMonday (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 4,
+      "id": "j-0d7032905ae5"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://endeleafinance.com/careers/laravel-backend-engineer",
+      "title": "Laravel Backend Engineer — Endelea Finance",
+      "company": "Endelea Finance",
+      "location_as_stated": "Nairobi, Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Careers-watchlist (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 5,
+      "id": "j-0569e4c896c4"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://pesapal.careers-page.com/jobs/e6dbecb7-649a-4639-8234-efa3844f3f34",
+      "title": "IT Support Officer — Pesapal",
+      "company": "Pesapal",
+      "location_as_stated": "Nairobi, Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Careers-watchlist (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 6,
+      "id": "j-dad95be58e2c"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://www.brightermonday.co.ke/listings/data-analyst-9k85xj",
+      "title": "DATA ANALYST",
+      "company": "Not shown on the listing",
+      "location_as_stated": "Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "BrighterMonday (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 7,
+      "id": "j-ac7b98bb7439"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "unchecked": true,
+      "url": "https://www.brightermonday.co.ke/listings/data-analyst-intern-n9dwrz",
+      "title": "Data Analyst-Intern",
+      "company": "Not shown on the listing",
+      "location_as_stated": "Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "BrighterMonday (render.py collectors)",
+      "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
+      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
+      "gaps": "Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.",
+      "rank": 8,
+      "id": "j-0bb902e2fdc5"
+    }
+  ],
+  "dropped": [
+    {
+      "url": "https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550",
+      "title": "AI & Automation Engineer",
+      "company": "BURN",
+      "location_as_stated": "Nairobi, Kenya",
+      "reason": "Skills and experience section asks for at least 3 years; he has about 1 year.",
+      "reason_code": "experience",
+      "found_via": "local jobs file / live search (LinkedIn)",
+      "posted": "2026-11-30",
+      "verified": "LinkedIn posting read, 2026-12-01",
+      "id": "j-73ad096a93bd"
+    },
+    {
+      "url": "https://jobs.micro1.ai/post/49f8dcd8-ebf2-4608-a9c3-0b63b20e3df5",
+      "title": "Simulation Engineer, Physics Calibration & Sim-to-Real Validation",
+      "company": "micro1",
+      "location_as_stated": "Remote (global)",
+      "reason": "Robotics physics-simulation specialist role, off his Python/web/LLM profile (new on micro1 today; title and live-search filter only, posting is a script-loaded page).",
+      "reason_code": "stack",
+      "found_via": "live search (micro1)",
+      "posted": "2026-11-30",
+      "verified": "micro1 listing returned by live search; page loads by script, 2026-12-01",
+      "id": "j-363417eac888"
+    },
+    {
+      "url": "https://www.fuzu.com/kenya/jobs/junior-software-developer-adrian-group",
+      "title": "Junior Software Developer",
+      "company": "Adrian Group (RIANA Group)",
+      "location_as_stated": "Nairobi, on-site",
+      "reason": "RIANA Group, which he dropped on 30 Nov; role is on-site Laravel, React and C#.",
+      "reason_code": "other",
+      "found_via": "Fuzu (signed-in browser)",
+      "posted": "2026-11-30",
+      "verified": "Opened, 2026-12-01",
+      "id": "j-464318f2b841"
+    },
+    {
+      "url": "https://www.fuzu.com/kenya/jobs/python-and-kubernetes-software-engineer-data-workflows-ai-ml-analytics-canonical",
+      "title": "Python and Kubernetes Software Engineer, Data, Workflows, AI/ML & Analytics",
+      "company": "Canonical",
+      "location_as_stated": "Remote, Kenya (Fuzu)",
+      "reason": "Kubernetes-heavy senior-leaning data platform role.",
+      "reason_code": "experience",
+      "found_via": "Fuzu (signed-in browser)",
+      "posted": "2026-11-29",
+      "verified": "Fuzu listing read in the browser pass, 2026-12-01",
+      "id": "j-c84a69f89863"
+    },
+    {
+      "url": "https://www.fuzu.com/kenya/jobs/juju-software-engineer-go-canonical-2ac71b3d",
+      "title": "Juju Software Engineer (Go)",
+      "company": "Canonical",
+      "location_as_stated": "Remote, Kenya (Fuzu)",
+      "reason": "Go is not on his CV.",
+      "reason_code": "stack",
+      "found_via": "Fuzu (signed-in browser)",
+      "posted": "2026-11-28",
+      "verified": "Fuzu listing read in the browser pass, 2026-12-01",
+      "id": "j-b3f85385af57"
+    },
+    {
+      "url": "https://himalayas.app/companies/rise-data-labs/jobs/ai-training-python-coding-specialist",
+      "title": "AI Training Python Coding Specialist",
+      "company": "Rise Data Labs",
+      "location_as_stated": "Worldwide",
+      "reason": "Contract data annotation work, not an engineering role.",
+      "reason_code": "other",
+      "found_via": "live search",
+      "posted": "2026-11-30",
+      "verified": "Same employer and role family as the Python/Typescript posting, opened, 2026-12-01",
+      "id": "j-df274126bbfa"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5147895-software-developer-technical-problem-solving-clone",
+      "title": "Software Developer - Technical Problem Solving",
+      "company": "CloakHQ",
+      "location_as_stated": "Remote, worldwide",
+      "reason": "Browser-automation anti-detection work; read only in the browser results list, not verified further.",
+      "reason_code": "other",
+      "found_via": "Wellfound (signed-in browser)",
+      "posted": "2026-11-30",
+      "verified": "Seen in Wellfound results, 2026-12-01",
+      "id": "j-250ce30ba3c3"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5145466-founding-ai-engineer-teach-the-network-to-act",
+      "title": "Founding AI Engineer",
+      "company": "iAM",
+      "location_as_stated": "Remote, worldwide",
+      "reason": "Founding-level role, equity 1-2%; too senior.",
+      "reason_code": "experience",
+      "found_via": "Wellfound (signed-in browser)",
+      "posted": "2026-11-30",
+      "verified": "Seen in Wellfound results, 2026-12-01",
+      "id": "j-95996e34e12b"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5145459-lead-full-stack-engineer-advanced-ai",
+      "title": "Lead Full-Stack Engineer - Advanced AI",
+      "company": "AppGenie",
+      "location_as_stated": "Remote, worldwide",
+      "reason": "Lead title.",
+      "reason_code": "experience",
+      "found_via": "Wellfound (signed-in browser)",
+      "posted": "2026-11-29",
+      "verified": "Seen in Wellfound results, 2026-12-01",
+      "id": "j-ddbac81f3584"
+    },
+    {
+      "url": "https://wellfound.com/jobs/3349941-startup-full-stack-engineer-founding-member",
+      "title": "Startup - Full Stack Engineer (Founding Member)",
+      "company": "Metry AI",
+      "location_as_stated": "Several countries",
+      "reason": "Founding-member role, equity only (0.2-0.5%), no salary shown.",
+      "reason_code": "other",
+      "found_via": "Wellfound (signed-in browser)",
+      "posted": "2026-11-30",
+      "verified": "Seen in Wellfound results, 2026-12-01",
+      "id": "j-49fe7b980a76"
+    }
+  ],
+  "news": {
+    "groups": [
+      {
+        "id": "ai",
+        "name": "AI and LLMs",
+        "stories": [
+          {
+            "title": "Cursor is renamed Grok Build, with a rewritten Agents Window and a new terminal app",
+            "summary": "Cursor becomes the Grok Build desktop app; the Agents Window was rewritten to be 3x more responsive, and the Grok Build TUI now runs Cursor's agent harness with Anthropic, Google and open models. Adds multiplayer Projects, hosted Apps, an Agents SDK and computer use. @Build replaces @Cursor from December 7.",
+            "why": "The coding-agent tools you likely use are consolidating under Grok, and the Agents SDK and parallel agent workflows are directly usable for automation projects.",
+            "source": "Grok (xAI)",
+            "date": "2026-11-30",
+            "url": "https://grok.com/news/cursor-is-now-grok-build",
+            "id": "s-96c7242c5c73"
+          },
+          {
+            "title": "Anthropic delays pretraining of its next model to January; Amodei proposes AI legislation principles",
+            "summary": "Dario Amodei's essay sets out five principles for possible AI legislation and says Anthropic will delay the next model's pretraining until January. He suggests a 60 to 90 day 'speed limit' on using frontier models to improve successors, and Anthropic will trial a 14-day wait. Shares closed up nearly 16%, back above $100.",
+            "why": "Model release cadence from a major lab is slowing, so expect current Claude models to stay the integration target for agent work for a while.",
+            "source": "CNBC",
+            "date": "2026-11-30",
+            "url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+            "id": "s-bef9fb626dc4"
+          },
+          {
+            "title": "OpenAI proposes shared limits on how capable superintelligence gets relative to people",
+            "summary": "Altman and Brockman propose evolving limits on how smart superintelligence becomes relative to people, and safeguards before passing capability thresholds. OpenAI says perplexity plus other evaluations is the best basis, with the first threshold focused on monitorability, and says it paused training and evaluation of its most capable models in September.",
+            "why": "Safety gating and monitorability are becoming part of how frontier models ship, which shapes the guardrails and evals employers will expect in agent projects.",
+            "source": "OpenAI",
+            "date": "2026-11-30",
+            "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+            "id": "s-42e75c4eeacc"
+          }
+        ]
+      },
+      {
+        "id": "startups",
+        "name": "Startups and funding",
+        "stories": [
+          {
+            "title": "Egypt's Trella raises $22M pre-Series C and says it is profitable",
+            "summary": "The round was co-led by Beltone Venture Capital and Verod-Kepple Africa Ventures, with RAED Ventures and Maersk participating. Trella has raised about US$67 million in total, and loads in Egypt grew more than 40 per cent year-on-year through 2026. Funds go to expansion and its Bosla enterprise logistics software.",
+            "why": "A profitable African logistics-software business is hiring-relevant proof that B2B workflow software is attracting growth capital on the continent.",
+            "source": "Disrupt Africa",
+            "date": "2026-11-30",
+            "url": "https://disruptafrica.com/2026/11/30/egyptian-logistics-startup-trella-raises-22m-pre-series-c-funding-round/",
+            "id": "s-c7131d1138b8"
+          },
+          {
+            "title": "Nuvacore raises over $200M Series A at a valuation above $2.2B for AI-era CPUs",
+            "summary": "Coatue led the round for the chip startup, founded eight months ago by former Apple engineers; Arm is a strategic investor. The founders argue AI agents that search the web and execute code will push inference demand toward CPUs.",
+            "why": "Investors are betting agent workloads change the compute stack, a signal that agentic AI remains the funded growth area.",
+            "source": "TechCrunch",
+            "date": "2026-11-30",
+            "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+            "id": "s-6d5adede3e0c"
+          }
+        ]
+      },
+      {
+        "id": "hiring",
+        "name": "Hiring market",
+        "stories": [
+          {
+            "title": "ZipRecruiter survey: more employers expect AI to drive headcount growth and entry-level hiring",
+            "summary": "30% of employers expect AI to be the leading reason for headcount growth in 2027 versus 21% expecting it to reduce staffing; 67% expect headcount to rise. 36% expect entry-level workers to be a larger share of new hires (32% last year), and 41% will pay more for candidates with AI skills.",
+            "why": "A rare positive signal for junior hiring, and it backs putting AI skills front and centre on your CV.",
+            "source": "HR Dive",
+            "date": "2026-11-30",
+            "url": "https://www.hrdive.com/news/more-employers-say-ai-is-driving-not-reducing-job-growth/875893/",
+            "id": "s-efa5d26d6622"
+          },
+          {
+            "title": "Tech layoffs: SAP weighs 10,000 cuts as Google Cloud and Salesforce trim roles",
+            "summary": "1,29,488 tech employees across 296 companies had been laid off globally by September 7, 2026. SAP is reportedly weighing at least 10,000 cuts (about 9% of staff), which is unconfirmed; Google Cloud confirmed around 30 roles cut in India.",
+            "why": "Restructuring continues alongside AI investment, so remote roles at big tech remain competitive, and AI, cloud and automation skills are the safer lane.",
+            "source": "India Today",
+            "date": "2026-11-30",
+            "url": "https://www.indiatoday.in/jobs/deep-dive/story/129-lakh-tech-job-cuts-by-september-could-december-and-january-bring-another-wave-educ-3049483-2026-11-30",
+            "id": "s-e7440b068d58"
+          }
+        ]
+      },
+      {
+        "id": "kenya",
+        "name": "Kenya fintech",
+        "stories": [
+          {
+            "title": "Vodacom plans AI data centres in Kenya but has not named a site, partner or budget",
+            "summary": "Vodacom CEO Shameel Joosub said Egypt, Kenya and South Africa are its bigger markets and that it will bring in partners. Its CTO said Kenya would be the second market to offer GPUs as a service. Airtel's Nxtra is building a 44MW data centre at Tatu City, due in Q1 2027.",
+            "why": "Local GPU and cloud capacity could make AI hosting in Kenya cheaper and give Nairobi engineers AI infrastructure work.",
+            "source": "TechCabal",
+            "date": "2026-11-29",
+            "url": "https://techcabal.com/2026/11/29/the-next-wave-vodacom-wants-to-build-kenyas-ai-infrastructure-who-will-pay-for-it/",
+            "id": "s-111cfa18b429"
+          },
+          {
+            "title": "eCitizen hack: records of 32,128,394 Kenyans reportedly leaked",
+            "summary": "Files seen by Business Daily show ByteToBreach took records including fingerprints, ID and passport copies, KRA PINs and SHA health IDs. The hackers reportedly exploited a file-upload vulnerability and deployed a web shell. The Interior Ministry is investigating and says eCitizen services remain available.",
+            "why": "Biometric and KYC leaks raise fraud risk for wallets and lenders, so secure uploads and identity verification are in-demand skills for Kenyan fintech builders.",
+            "source": "Business Daily",
+            "date": "2026-11-29",
+            "url": "https://www.businessdailyafrica.com/bd/corporate/technology/ecitizen-hack-puts-32-million-kenyans-at-risk-of-extortion-5688792",
+            "id": "s-a0ad83946379"
+          },
+          {
+            "title": "Kenya and EU conclude data adequacy talks, easing data flows for Kenyan tech and BPO firms",
+            "summary": "Technical negotiations on a mutual personal data adequacy arrangement have concluded, which would remove standard contractual clauses for covered transfers. It is not yet operational; both sides must still complete formal adoption. Kenya would be the first African country with such a decision from the EU.",
+            "why": "Could widen EU contracts for Kenyan software, SaaS and fintech firms, which is good for remote and agency work.",
+            "source": "Business Daily",
+            "date": "2026-11-29",
+            "url": "https://www.businessdailyafrica.com/bd/corporate/technology/kenyan-firms-target-european-market-as-data-regulations-ease-5688870",
+            "id": "s-0fbf4f759148"
+          }
+        ]
+      }
+    ]
+  },
+  "feed_jobs": [],
+  "feed_health": {
+    "Fuzu": {
+      "pulled": 30,
+      "pulled_is_approximate": true,
+      "kept": 1,
+      "signed_in": true,
+      "error": "Keyword searches (software, developer, AI), 10 listings each. One Canonical role moved to the main list after checking Greenhouse."
+    },
+    "MyJobMag personalised": {
+      "pulled": 75,
+      "pulled_is_approximate": true,
+      "kept": 1,
+      "signed_in": true,
+      "error": "Pages 1-3 read; pages 4-5 not read. The one fitting fresh role is already in the applied log."
+    }
+  },
+  "local_jobs": {
+    "status": "ok",
+    "date": "2026-12-01",
+    "generated_at": "2026-12-01T07:20:00+03:00",
+    "sources_checked": [
+      "MyJobMag",
+      "LinkedIn"
+    ],
+    "errors": [
+      {
+        "source": "LinkedIn",
+        "message": "HTTP 429 on 5 of 27 keywords (backend engineer, solutions consultant, sales engineer, flutter developer, business analyst); others completed"
+      }
+    ],
+    "jobs": [
+      {
+        "title": "AI & Automation Engineer",
+        "company": "BURN",
+        "location": "Nairobi, Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550",
+        "posted": "2026-11-30",
+        "fit_note": "AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)"
+      },
+      {
+        "title": "Fuel Card System Support Officer",
+        "company": "Entry-level Jobs in Kenya - campusbiz.co.ke",
+        "location": "Nairobi, Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/fuel-card-system-support-officer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496255415",
+        "posted": "2026-12-01",
+        "fit_note": "Entry-level system support role that fits his tech support background"
+      },
+      {
+        "title": "Technical Specialist - East Kenya",
+        "company": "Lenovo",
+        "location": "Nairobi, Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/technical-specialist-east-kenya-at-lenovo-4480207996",
+        "posted": "2026-11-30",
+        "fit_note": "Technical specialist role; check seniority, may lean toward pre-sales or technical support"
+      }
+    ],
+    "mjm_personalised": {
+      "ok": true,
+      "count": 75,
+      "method": "cdp-cookies:9226",
+      "error": null
+    }
+  },
+  "feed_excluded": [
+    {
+      "title": "AI Automation & Operations Optimisation Specialist",
+      "company": "Talent Match Africa",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/ai-automation-and-operations-optimisation-specialist-talent-match-africa",
+      "reason": "already applied"
+    }
+  ]
+}
