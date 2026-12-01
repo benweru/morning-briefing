@@ -183,3 +183,126 @@ class PublishedRunsTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# ---------------------------------------------------------------- 2026-12-01 regressions: company, Kenya, coverage
+def _fake_fetch(table):
+    return lambda url, date, hint: dict(table.get(url) or {'status': 'failed', 'reason': 'HTTP 503 after retries'})
+
+
+class CompanyFromPostingTest(unittest.TestCase):
+    def _run(self, *jobs):
+        return base_run(run_date='2026-12-01', jobs=[dict(j) for j in jobs])
+
+    def test_company_read_from_posting_replaces_placeholder(self):
+        r = self._run(job('DATA ANALYST', '', 'https://www.brightermonday.co.ke/listings/a', local=True, unchecked=True,
+                          gaps='Unchecked. Open the posting to confirm it is still open.'))
+        note = bl.enrich_cards(r, fetch=_fake_fetch({'https://www.brightermonday.co.ke/listings/a': dict(
+            status='verified', company='Eezy Track Limited', company_source='JSON-LD JobPosting', title='DATA ANALYST',
+            location='Nairobi, Kenya', deadline='2026-12-31', posted='2026-11-28')}))
+        j = r['jobs'][0]
+        self.assertEqual(j['company'], 'Eezy Track Limited', note)
+        self.assertNotIn('unchecked', j)
+        self.assertTrue(j['hand_checked'].startswith('Posting checked'))
+        self.assertNotIn('Unchecked', j['gaps'])
+
+    def test_never_not_shown_on_the_listing(self):
+        r = self._run(job('Dev', 'Not shown on the listing', 'https://x.example/careers/dev', local=True, unchecked=True))
+        bl.enrich_cards(r, fetch=_fake_fetch({'https://x.example/careers/dev': dict(status='no_company', title='Dev')}))
+        self.assertEqual(r['jobs'][0]['company'], bl.NOT_NAMED)
+        r2 = self._run(job('Dev', '', 'https://y.example/dev', local=True, unchecked=True))
+        bl.enrich_cards(r2, fetch=_fake_fetch({}))
+        self.assertTrue(r2['jobs'][0]['unchecked'])
+        self.assertIn('HTTP 503', r2['jobs'][0]['company'] + r2['jobs'][0]['gaps'])
+        self.assertNotIn('not shown on the listing', r2['jobs'][0]['company'].lower())
+
+    def test_expired_posting_is_dropped(self):
+        r = self._run(job('Dev', 'Acme', 'https://acme.example/jobs/1', local=True, unchecked=True))
+        bl.enrich_cards(r, fetch=_fake_fetch({'https://acme.example/jobs/1': dict(status='expired', reason='deadline 2026-11-20 has passed')}))
+        self.assertEqual(r['jobs'], [])
+        self.assertIn('deadline 2026-11-20', r['dropped'][-1]['reason'])
+
+    def test_generated_rows_have_no_placeholder_company(self):
+        row = bl.unchecked_job_from_kept(dict(url='https://a.example/1', title='Python Developer', source='Himalayas'))
+        self.assertNotIn('not shown', row['company'].lower())
+
+    def test_enrich_parses_jsonld_graph_reference(self):
+        sys.path.insert(0, bl.JSP_LIVE)
+        import enrich
+        h = ('<script type="application/ld+json">{"@graph":[{"@type":"JobPosting","title":"DATA ANALYST",'
+             '"validThrough":"2026-12-27T00:00:00Z","datePosted":"2026-11-28","hiringOrganization":{"@id":"#org"},'
+             '"jobLocation":{"address":{"addressLocality":"Nairobi","addressCountry":"KE"}}},'
+             '{"@type":"Organization","@id":"#org","name":"Futuristic Ltd"}]}</script>')
+        info = enrich.from_jsonld(h)
+        self.assertEqual(info['company'], 'Futuristic Ltd')
+        self.assertEqual(info['deadline'], '2026-12-27')
+        self.assertIn('Nairobi', info['location'])
+
+
+class KenyaClassificationTest(unittest.TestCase):
+    EMP = {'pesapal', 'safaricom', 'safaricom plc', 'cellulant'}
+
+    def test_kenyan_employer_goes_to_kenya_section(self):
+        r = base_run(run_date='2026-12-01', jobs=[job('IT Support Officer', 'Pesapal', 'https://pesapal.careers-page.com/jobs/1',
+                                                      location_as_stated='Remote')])
+        bl.classify_kenya(r, employers=self.EMP)
+        self.assertTrue(r['jobs'][0]['local'])
+        self.assertEqual(r['jobs'][0]['kenya_reason'], 'Kenyan employer')
+
+    def test_kenyan_town_and_ke_domain(self):
+        self.assertEqual(bl.kenya_reason(dict(location_as_stated='Mombasa', company='X'), self.EMP), 'posting location is in Kenya')
+        self.assertEqual(bl.kenya_reason(dict(location_as_stated='Hybrid', company='X', url='https://jobs.zeraki.co.ke/a'), self.EMP),
+                         'employer site is a .ke domain')
+        self.assertIsNone(bl.kenya_reason(dict(location_as_stated='Hybrid', url='https://www.brightermonday.co.ke/x'), self.EMP))
+
+    def test_remote_open_to_kenya_stays_remote(self):
+        r = base_run(run_date='2026-12-01', jobs=[job('AI Engineer', 'circuscompany', 'https://himalayas.app/x',
+                                                      location_as_stated='Remote, open to all countries')])
+        bl.classify_kenya(r, employers=self.EMP)
+        self.assertFalse(r['jobs'][0].get('local'))
+
+    def test_config_list_loads(self):
+        emp = bl.kenya_employers()
+        if not emp:
+            self.skipTest('job-search-plus config not on this machine')
+        for name in ('pesapal', 'safaricom', 'cellulant', 'britam', 'craft silicon'):
+            self.assertTrue(bl.is_kenyan_employer(name, emp), name)
+
+    def test_kenya_cards_render_in_kenya_section(self):
+        r = base_run(run_date='2026-12-01', jobs=[job('IT Support Officer', 'Pesapal', 'https://p.example/1', local=True,
+                                                      hand_checked='Posting checked 1 Dec', employer_deadline='2026-12-31')])
+        r = bl.normalise_run(r)
+        page = bl.render_run_page(r, None, '', False)
+        kenya = page[page.index('id="kenya"'):]
+        self.assertIn('Pesapal', kenya)
+        jobs_part = page[page.index('id="jobs"'):page.index('id="kenya"')]
+        self.assertNotIn('IT Support Officer', jobs_part)
+
+
+class CoverageReportingTest(unittest.TestCase):
+    def test_partial_coverage_is_a_source_problem(self):
+        r = base_run(run_date='2026-12-01')
+        r['search_health'] = {'sources': [], 'coverage': [
+            dict(source='LinkedIn (Nairobi + remote in Kenya)', read=5, total=7, unit='searches read to the last page',
+                 complete=False, note='time budget'),
+            dict(source='Fuzu (public IT category, last week)', read=111, total=111, unit='listings', complete=True)]}
+        probs = bl.coverage_problems(r)
+        self.assertEqual(len(probs), 1)
+        self.assertIn('5 of 7', probs[0])
+        msg = bl.chat_summary(r, None, 'https://x')
+        self.assertTrue(msg.startswith('Source problems:'), msg)
+        self.assertIn('LinkedIn', msg.splitlines()[0])
+        self.assertIn('partial coverage', bl._health_html(r['search_health']))
+
+    def test_complete_coverage_is_quiet(self):
+        r = base_run(run_date='2026-12-01')
+        r['search_health'] = {'sources': [], 'coverage': [dict(source='MyJobMag', read=16, total=16, unit='x', complete=True)]}
+        self.assertEqual(bl.coverage_problems(r), [])
+
+    def test_attach_coverage_from_live_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'remote-live-2026-12-01.json')
+            json.dump({'coverage': [dict(source='MyJobMag (public listings)', read=15, total=16, unit='listings', complete=False)]}, open(p, 'w'))
+            r = base_run(run_date='2026-12-01')
+            note = bl.attach_coverage(r, p)
+            self.assertIn('1 partial', note)

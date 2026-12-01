@@ -528,3 +528,21 @@ post closed it on 12 Nov. Rules from now on:
   any that remain.
 - Applications logged on or after a run's own date no longer hide that run's cards on a rebuild.
 - Tests: `python3 -m unittest discover -s build/tests -v` from the repo root.
+
+## Posting checks, Kenya section and coverage (added 2026-12-01)
+
+- `publish_run.py` now calls `enrich_cards()` after the generated cards are attached. Each generated card's own
+  posting is opened (`/workspace/job-search-plus/live/enrich.py`, JSON-LD JobPosting first, then markup). A card is
+  marked `hand_checked: "Posting checked D Mon"` only when that page confirmed the company and the role is open;
+  closed postings go to dropped; `unchecked` stays only when the page could not be opened, with the reason in gaps.
+  The company is never "Not shown on the listing": it is the posting's company, or "Company not named in posting".
+  `BRIEFING_SKIP_ENRICH=1` skips network access (tests only).
+- `classify_kenya()` marks a role `local` when the posting location names Kenya or a Kenyan town, the employer site is
+  a `.ke` domain, or the employer is in `/workspace/job-search-plus/config/kenya_employers.txt`. From 1 Dec 2026
+  (`KENYA_CARDS_IN_SECTION_FROM`) local cards render in the **Kenya jobs** section, not among the remote roles.
+- `attach_coverage()` copies `coverage` from `remote-live-<date>.json` into `search_health.coverage`. Add the browser
+  pass rows (MyJobMag personalised, Wellfound) by hand in the same shape:
+  `{"source": "...", "read": N, "total": M, "unit": "pages"|"results", "complete": N == M, "note": "..."}`.
+  Any `complete: false` row is listed under "Source problems" at the top of the page and of the chat message.
+- Kenya board leads now also come from `job-search-plus/out/kenya-live-<date>.json` (LinkedIn Nairobi, MyJobMag and
+  Fuzu, every page read, every posting opened).

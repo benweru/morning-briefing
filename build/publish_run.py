@@ -120,6 +120,11 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
                 say(bl.attach_unchecked_new(r, seen=seen))
                 # 2026-11-30: Kenya board roles (BrighterMonday, careers watchlist) become Kenya-based cards
                 say(bl.attach_kenya_board_leads(r, seen=seen))
+                # 2026-12-01: open every generated card's posting (company, location, deadline, open/closed),
+                # then send Kenya-located roles and Kenyan employers to the Kenya section, and copy coverage
+                say(bl.enrich_cards(r))
+                say(bl.classify_kenya(r))
+                say(bl.attach_coverage(r))
             if 'feed_jobs' in r:
                 # From your feeds: drop roles already applied to, already in today's Kenya jobs, or shown in
                 # an earlier briefing (2026-11-26); merge duplicates.

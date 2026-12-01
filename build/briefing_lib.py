@@ -674,7 +674,7 @@ def unchecked_job_from_kept(j):
         tier='stretch',
         url=j['url'],
         title=j['title'],
-        company=j.get('company') or 'Not shown on the listing',
+        company=j.get('company') or '',          # 2026-12-01: enrich_cards() reads it from the posting
         location_as_stated=loc,
         posted=posted,
         salary_as_shown='Not shown',
@@ -1351,6 +1351,9 @@ def expiry_reason(j, run_date, check_age=True):
 
 def _job_age_checked(j):
     """Age is checked for Kenya-based shortlist rows; evergreen remote rows are always-open reqs by design."""
+    # 2026-12-01: a role whose own posting page, opened today, shows a future deadline is open, however old
+    if j.get('page_open_until'):
+        return False
     return bool(j.get('local')) and j.get('tier') != 'evergreen'
 
 
@@ -1655,12 +1658,31 @@ def kenya_board_leads(path, date):
             and (i.get('region') == 'Kenya' or 'kenya' in str(i.get('location') or '').lower())]
 
 
+KENYA_LIVE_PATH = '/workspace/job-search-plus/out/kenya-live-{}.json'
+
+
+def kenya_live_leads(date, path=None):
+    """Survivors of job-search-plus/live/kenya_live.py for `date` (LinkedIn Nairobi, MyJobMag, Fuzu; every page read,
+    every posting opened), shaped like render.py board rows. None when the file is missing."""
+    try:
+        data = json.load(open(path or KENYA_LIVE_PATH.format(date), encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    if data.get('date') != date:
+        return None
+    return [dict(title=j.get('title'), company=j.get('company') or '', url=j.get('url'), location=j.get('location') or 'Kenya',
+                 source=j.get('source'), published_eat=j.get('posted') or '', region='Kenya')
+            for j in data.get('jobs') or [] if j.get('url') and j.get('title')]
+
+
 def attach_kenya_board_leads(run, path=None, seen=None):
     """Add today's new Kenya board roles as unchecked Kenya-based cards. Returns a short note."""
     date = run.get('run_date')
     leads = kenya_board_leads(path or KENYA_LEADS_PATH, date)
-    if leads is None:
+    live = kenya_live_leads(date) if path is None else None     # 2026-12-01: full-coverage Kenya search
+    if leads is None and live is None:
         return f'Kenya board leads: no render.py output from {date} at {path or KENYA_LEADS_PATH}'
+    leads = (leads or []) + (live or [])
     have_urls, have_ct = _job_keys(run)
     for j in run.get('feed_jobs') or []:
         if isinstance(j, dict):
@@ -1682,10 +1704,11 @@ def attach_kenya_board_leads(run, path=None, seen=None):
             continue
         run.setdefault('jobs', []).append(dict(
             tier='stretch', local=True, unchecked=True, url=i['url'], title=title,
-            company=company or 'Not shown on the listing',
+            company=company or '',                # 2026-12-01: enrich_cards() reads it from the posting
             location_as_stated=i.get('location') or 'Kenya (board listing)',
             posted=i.get('published_eat') or 'Not stated', salary_as_shown='Not shown',
-            experience_asked='Not read (unchecked)', found_via=f'{i.get("source") or "Kenya board"} (render.py collectors)',
+            experience_asked='Not read (unchecked)',
+            found_via=f'{i.get("source") or "Kenya board"} ({"Kenya live search" if i in (live or []) else "render.py collectors"})',
             verified="Not hand-checked; taken from today's Kenya board collectors only.",
             fit='Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.',
             gaps='Unchecked. Open the posting to confirm it is still open, the deadline and the experience asked.',
@@ -1893,6 +1916,8 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .tier { margin-top: var(--s-6); }
 .tier-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-2) 0 var(--s-3) var(--s-3); border-left: 6px solid var(--tier); border-bottom: 2px solid var(--tier); }
 .tier-head h3 { font-size: var(--fs-lg); color: var(--tier); }
+.kenya-cards h3 { font-size: var(--fs-lg); }
+.kenya-cards { margin-top: 1.5rem; }
 .tier-head .count { font-family: var(--font-sans); font-size: var(--fs-base); font-weight: 400; color: var(--ink-muted); margin-left: var(--s-1); }
 .tier-head p { font-size: var(--fs-sm); color: var(--ink-muted); }
 .section-jobs .job { border-bottom-color: var(--rule-jobs); }
@@ -2416,9 +2441,26 @@ def _health_html(h):
              f"{h.get('kept_after_filters', 0)} fit after filters (posted in the last {h.get('window_days', 7)} days)."]
     if failed:
         parts.append('<strong>Failed sources:</strong> ' + e(join_and([f"{x['name']} ({x.get('error') or 'error'})" for x in failed])) + '.')
+    cov = coverage_problems({'search_health': h})
+    if cov:
+        parts.append('<strong>Source problems (partial coverage):</strong> ' + e('; '.join(cov)) + '.')
     if not fresh:
         parts.append('<strong>No fresh remote roles today</strong>; nothing old was carried over to fill the list.')
     return '\n    <p class="facts">' + ' '.join(parts) + '</p>'
+
+
+KENYA_CARDS_IN_SECTION_FROM = '2026-12-01'
+
+
+def _kenya_cards_html(cards, d):
+    rows = ''.join(_job_row(j, d['new_ids'], d['prev_date']) for j in cards)
+    return f'''
+      <section class="kenya-cards" aria-labelledby="kenya-cards-heading">
+        <h3 id="kenya-cards-heading">Kenya-based roles from the job boards and careers pages <span class="count">{len(cards)}</span></h3>
+        <p>Roles located in Kenya or posted by Kenyan employers. Each card was opened on its own posting page unless it says Unchecked.</p>
+        <ol class="jobs" role="list">{rows}
+        </ol>
+      </section>'''
 
 
 def render_run_page(run, prev, root, archived):
@@ -2434,17 +2476,24 @@ def render_run_page(run, prev, root, archived):
     archive_href = f'{root}archive/'
     latest_href = root or './'
     data_href = f'{root}data/runs/{run["run_date"]}.json'
+    # 2026-12-01: Kenya-based cards (local=True: Kenyan location or Kenyan employer) render in the Kenya jobs
+    # section, not among the remote roles (Ben: "PesaPal is a Kenyan company, why doesn't it appear under Kenyan jobs?").
+    kenya_cards = [j for j in jobs if j.get('local')] if str(run.get('run_date')) >= KENYA_CARDS_IN_SECTION_FROM else []
+    jobs = [j for j in jobs if j not in kenya_cards]
     counts = {t: sum(1 for j in jobs if j['tier'] == t) for t in TIER_IDS}
     lj = run.get('local_jobs')            # Kenya jobs snapshot; None on runs from before the section existed
     n_local = local_count(run)
     feeds = _feed_html(run)              # '' unless the run has feed_jobs (older runs unchanged)
+    if kenya_cards:
+        feeds = _kenya_cards_html(kenya_cards, d) + feeds
     n_feed = feed_count(run)
     has_local = bool(lj) or bool(feeds)
     news_part = 'three' if has_local else 'two'
     local_section = _local_html(lj, 'two', feeds) if has_local else ''
     local_nav = ''
     if has_local:
-        n_total = (n_local or 0) + (n_feed or 0) if (n_local is not None or n_feed is not None) else None
+        n_total = (n_local or 0) + (n_feed or 0) + len(kenya_cards) \
+            if (n_local is not None or n_feed is not None or kenya_cards) else None
         n_html = f'<span class="n">{n_total}</span>' if n_total is not None else ''
         local_nav = f'''
       <li><a href="#kenya" data-section="local"><span class="nav-full">Kenya jobs</span><span class="nav-short" aria-hidden="true">Kenya</span>{n_html}</a></li>'''
@@ -2453,7 +2502,7 @@ def render_run_page(run, prev, root, archived):
         local_fact += f' {n_feed} from your feeds,'
     dek = 'Remote roles open to Kenya, Nairobi roles, and today in tech.' if has_local else 'Remote roles open to Kenya, and today in tech.'
     # 2026-11-30: jobs may include hand-checked Kenya-based roles (local=True); then the heading can't say "Remote".
-    has_local_jobs = any(j.get('local') for j in jobs)
+    has_local_jobs = any(j.get('local') for j in jobs)   # after 2026-12-01 these live in the Kenya section
     jobs_heading = 'Roles open to Kenya: remote and Nairobi' if has_local_jobs else 'Remote roles open to Kenya'
 
     tiers_html = []
@@ -2519,7 +2568,7 @@ def render_run_page(run, prev, root, archived):
     <p class="dateline">{long_date(date)}</p>
     <h1>Ben\u2019s Morning Briefing</h1>
     <p class="dek">{dek}</p>
-    <p class="facts">{len(jobs)} shortlisted roles, {len(dropped)} reviewed and dropped,{local_fact} {n_news} stories. Jobs checked {checked}.</p>{health_note}{archived_note}
+    <p class="facts">{len(jobs) + len(kenya_cards)} shortlisted roles, {len(dropped)} reviewed and dropped,{local_fact} {n_news} stories. Jobs checked {checked}.</p>{health_note}{archived_note}
   </div>
 </header>
 
@@ -2628,6 +2677,7 @@ def chat_summary(run, prev, live_url):
     probs += [f'{src} ({"not signed in" if h.get("signed_in") is False else _text(h.get("error"))})'
               for src, h in (run.get('feed_health') or {}).items()
               if isinstance(h, dict) and (h.get('signed_in') is False)]
+    probs += coverage_problems(run)          # 2026-12-01: partial coverage is a source problem too
     if probs:
         lines.append('Source problems: ' + '; '.join(probs) + '.')
     lines.append(f'Morning briefing, {long_date(date)}: {plural(len(run["jobs"]), kind)} open to Kenya '
@@ -2638,7 +2688,10 @@ def chat_summary(run, prev, live_url):
     local = [j for j in run['jobs'] if j.get('local')]
     if local:
         n_un = sum(1 for j in local if j.get('unchecked'))
-        lines.append(f'Kenya-based in the list: {join_and([j["company"] + " " + j["title"] for j in local])}'
+        names = [j["company"] + " " + j["title"] for j in local]
+        if len(names) > 8:                     # 2026-12-01: full-coverage Kenya search can add dozens
+            names = names[:8] + [f'{len(local) - 8} more on the page']
+        lines.append(f'Kenya-based in the list: {join_and(names)}'
                      + (f' ({n_un} unchecked).' if n_un else '.'))
     lj = run.get('local_jobs')
     if lj and lj.get('status') == 'ok':
@@ -2748,3 +2801,213 @@ def render_archive(rows):
 </body>
 </html>
 '''
+
+
+# ---------------------------------------------------------------- posting enrichment + Kenya classification (2026-12-01)
+# Ben, 1 Dec 2026: "jobs without explicitly mentioning the company ... 'Unchecked' everywhere" and "PesaPal is a
+# Kenyan company, why doesn't it appear under Kenyan jobs?". Root causes: render.py's BrighterMonday collector never
+# reads the company, so attach_kenya_board_leads() fell back to 'Not shown on the listing'; generated cards were never
+# opened, so they all stayed 'Unchecked'; and local=True cards were drawn in the remote Jobs section, not Kenya jobs.
+# enrich_cards() opens every generated card's own posting (job-search-plus/live/enrich.py: JSON-LD JobPosting, then
+# page markup), takes the company, title, location and deadline from it, marks the card checked only when that page
+# confirmed the company and the role is open, drops expired roles, and keeps 'unchecked' only for real fetch failures
+# (with the reason). classify_kenya() sends Kenya-located roles and Kenyan employers to the Kenya section.
+JSP_LIVE = '/workspace/job-search-plus/live'
+KENYA_EMPLOYERS_PATH = '/workspace/job-search-plus/config/kenya_employers.txt'
+NOT_NAMED = 'Company not named in posting'
+LEGACY_NO_COMPANY = re.compile(r'^\s*not shown( on the listing)?\s*$', re.I)
+KENYA_PLACE = re.compile(r'\bkenya\b|\bnairobi\b|\bmombasa\b|\bkisumu\b|\bnakuru\b|\beldoret\b|\bthika\b|\bnyeri\b|'
+                         r'\bmachakos\b|\bkiambu\b|\bkilifi\b|\bmalindi\b|\bnanyuki\b|\bnaivasha\b|\bkitale\b|\bkakamega\b|'
+                         r'\bkericho\b|\bembu\b|\bmeru\b|\bgarissa\b|\blamu\b|\bathi river\b|\bruiru\b|\bwestlands\b|'
+                         r'\bupper ?hill\b|\bkilimani\b|\bkaren\b|\bnairobi county\b|^\s*ke\s*$|,\s*ke\s*$', re.I)
+
+
+def kenya_employers(path=None):
+    """Lower-cased employer names and aliases from config/kenya_employers.txt."""
+    names = set()
+    try:
+        for line in open(path or KENYA_EMPLOYERS_PATH, encoding='utf-8'):
+            line = line.split('#', 1)[0].strip()
+            names |= {re.sub(r'\s+', ' ', a.strip().lower()) for a in line.split('|') if a.strip()}
+    except OSError:
+        pass
+    return names
+
+
+def _norm_co(s):
+    s = re.sub(r'[^a-z0-9& ]', ' ', (s or '').lower())
+    s = re.sub(r'\b(ltd|limited|plc|inc|llc|group|kenya|co|company)\b', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def is_kenyan_employer(company, employers=None):
+    if not company:
+        return False
+    employers = employers if employers is not None else kenya_employers()
+    c, cn = re.sub(r'\s+', ' ', company.lower()).strip(), _norm_co(company)
+    return c in employers or (cn and cn in {_norm_co(x) for x in employers})
+
+
+def kenya_reason(job, employers=None):
+    """Why a role belongs in the Kenya section, or None. Kenya when the posting's location names Kenya or a Kenyan
+    town, the posting is on a .ke domain employer site, or the employer is on the Kenyan-employers list."""
+    loc = ' '.join(str(job.get(k) or '') for k in ('location_as_stated', 'location'))
+    if KENYA_PLACE.search(loc) and not re.search(r'\bremote\b', loc, re.I):
+        return 'posting location is in Kenya'
+    host = urlsplit(job.get('url') or '').netloc.lower()
+    if host.endswith('.ke') and not re.search(r'brightermonday|myjobmag|fuzu|campusbiz|opportunitiesforyoungkenyans', host):
+        return 'employer site is a .ke domain'
+    if is_kenyan_employer(job.get('company'), employers):
+        return 'Kenyan employer'
+    return None
+
+
+def classify_kenya(run, employers=None):
+    """Mark Kenya-located roles and Kenyan employers local=True so they render in the Kenya section. Remote roles
+    that are merely open to Kenya stay where they are. Returns a short note."""
+    employers = employers if employers is not None else kenya_employers()
+    moved = []
+    for j in run.get('jobs') or []:
+        if j.get('local'):
+            continue
+        why = kenya_reason(j, employers)
+        if why:
+            j['local'] = True
+            j['kenya_reason'] = why
+            moved.append(f'{j.get("company")} {j.get("title")} ({why})')
+    return f'Kenya classification: moved {len(moved)} role(s) to the Kenya section' + (': ' + '; '.join(moved) if moved else '')
+
+
+def _enricher():
+    import sys
+    if JSP_LIVE not in sys.path:
+        sys.path.insert(0, JSP_LIVE)
+    import enrich  # noqa: E402  (job-search-plus/live/enrich.py)
+    return enrich
+
+
+def _clean_company(c):
+    c = _text(c)
+    return '' if not c or LEGACY_NO_COMPANY.match(c) else c
+
+
+def enrich_cards(run, fetch=None, today=None):
+    """Open the posting page of every generated (unchecked) card. fetch(url, run_date, hint_company) returns the
+    dict described in job-search-plus/live/enrich.py; tests pass a fake. Set BRIEFING_SKIP_ENRICH=1 to skip
+    network access (cards then stay unchecked with that reason). Returns a short note."""
+    today = today or run.get('run_date') or today_eat()
+    jobs = run.get('jobs') or []
+    todo = [j for j in jobs if j.get('unchecked') or LEGACY_NO_COMPANY.match(j.get('company') or '')]
+    if not todo:
+        return 'posting checks: no generated cards to open'
+    if fetch is None:
+        if os.environ.get('BRIEFING_SKIP_ENRICH') == '1':
+            for j in todo:
+                if not _clean_company(j.get('company')):
+                    j['company'] = 'Company not read (posting not opened: BRIEFING_SKIP_ENRICH=1)'
+            return 'posting checks: skipped (BRIEFING_SKIP_ENRICH=1)'
+        en = _enricher()
+        cache = en._load_cache()
+        fetch = lambda u, d, h: en.enrich(u, d, hint_company=h, cache=cache)   # noqa: E731
+    else:
+        en = cache = None
+    label = f'Posting checked {to_date(today).day} {to_date(today).strftime("%b")}'
+    out = dict(verified=0, no_company=0, expired=0, failed=0)
+    keep, have_drop = [], {_url_key(d.get('url')) for d in run.get('dropped') or [] if d.get('url')}
+    for j in jobs:
+        if j not in todo:
+            keep.append(j)
+            continue
+        hint = _clean_company(j.get('company'))
+        r = fetch(j['url'], today, hint or None)
+        st = r.get('status')
+        out[st if st in out else 'failed'] += 1
+        page_co = _text(r.get('company'))
+        if st == 'expired':
+            if _url_key(j['url']) not in have_drop:
+                run.setdefault('dropped', []).append(dict(
+                    url=j['url'], title=r.get('title') or j.get('title') or '', company=page_co or hint or NOT_NAMED,
+                    location_as_stated=r.get('location') or j.get('location_as_stated') or 'Not stated',
+                    posted=r.get('posted') or j.get('posted'), reason=f'Closed: {r.get("reason")}.', reason_code='other',
+                    found_via=j.get('found_via') or 'live search', verified=f'Posting page opened {today}.'))
+                have_drop.add(_url_key(j['url']))
+            continue
+        if st in ('verified', 'no_company'):
+            j['company'] = page_co if st == 'verified' else NOT_NAMED
+            if r.get('title') and len(_text(r['title'])) >= 3:
+                j['title'] = _text(r['title'])
+            if r.get('location'):
+                j['location_as_stated'] = r['location']
+            if r.get('posted'):
+                j['posted'] = r['posted']
+            if r.get('experience'):
+                j['experience_asked'] = r['experience']
+            own_site = 'careers page' in (r.get('company_source') or '') or not re.search(
+                r'brightermonday|myjobmag|fuzu|linkedin|himalayas|remotive|weworkremotely|remoteok|jobicy|jobgether|'
+                r'workingnomads|campusbiz', urlsplit(j['url']).netloc, re.I)
+            dl = r.get('deadline')
+            j['employer_deadline'] = (dl if own_site else f'Not shown (board closing date {dl})') if dl else 'Not shown'
+            extra = []
+            if dl and dl >= str(today):
+                j['page_open_until'] = dl
+                if r.get('posted') and (to_date(today) - to_date(r['posted'])).days > STALE_DAYS:
+                    extra.append(f'First posted {r["posted"]}; the posting still accepts applications until {dl}.')
+            loc = r.get('location') or ''
+            if loc and not KENYA_PLACE.search(loc) and not re.search(r'remote', loc, re.I):
+                extra.append(f'The posting places this role in {loc}, not Kenya; check before applying.')
+            j.pop('unchecked', None)
+            j['hand_checked'] = label
+            src = r.get('company_source') or 'page'
+            j['verified'] = (f'Posting page opened {today} over plain HTTP; company, location and deadline read from it '
+                             f'({src}).' if st == 'verified' else
+                             f'Posting page opened {today}; it does not name the hiring company.')
+            rest = re.sub(r'^Unchecked\.[^.]*\.\s*', '', j.get('gaps') or '').strip()
+            if not rest:
+                rest = ('Seniority and duties not summarised automatically; read the posting before applying.'
+                        if r.get('experience') else 'Experience asked not read automatically; read the posting before applying.')
+            j['gaps'] = ' '.join(extra + [rest])
+        else:
+            reason = r.get('reason') or 'posting page could not be opened'
+            j['unchecked'] = True
+            if not hint:
+                j['company'] = f'Company not read ({reason})'
+            j['gaps'] = f'Unchecked: {reason}. ' + re.sub(r'^Unchecked[.:][^.]*\.\s*', '', j.get('gaps') or '')
+        keep.append(j)
+    run['jobs'] = keep
+    for i, j in enumerate(run['jobs'], 1):
+        j['rank'] = i
+    if en is not None:
+        en.save_cache(cache)
+    return ('posting checks: ' + ', '.join(f'{v} {k.replace("_", " ")}' for k, v in out.items())
+            + f' (of {len(todo)} generated cards)')
+
+
+# ---------------------------------------------------------------- coverage (2026-12-01)
+# Every mandatory source records what it read against the total the site showed. Any shortfall is a source problem
+# at the top of the page and of the chat message. search_health.coverage: [{source, read, total, unit, complete, note}]
+def coverage_problems(run):
+    probs = []
+    for c in (run.get('search_health') or {}).get('coverage') or []:
+        if not isinstance(c, dict) or c.get('complete') is True:
+            continue
+        rd, tot, unit = c.get('read'), c.get('total'), c.get('unit') or 'results'
+        frac = f'{rd} of {tot} {unit}' if tot is not None else f'{rd} {unit}, total unknown'
+        probs.append(f'{c.get("source")} partial ({frac}' + (f'; {c["note"]}' if c.get('note') else '') + ')')
+    return probs
+
+
+def attach_coverage(run, live_path=None):
+    """Copy the coverage block from today's remote-live file into search_health.coverage (keeps any hand entries,
+    such as the browser pass of MyJobMag personalised / Wellfound, already in the run)."""
+    date = run.get('run_date')
+    path = live_path or os.path.join(REMOTE_LIVE_DIR, f'remote-live-{date}.json')
+    try:
+        live = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return f'coverage: no live-search file at {path}'
+    rows = live.get('coverage') or []
+    h = run.setdefault('search_health', {})
+    have = {c.get('source') for c in h.get('coverage') or [] if isinstance(c, dict)}
+    h.setdefault('coverage', []).extend(c for c in rows if c.get('source') not in have)
+    probs = coverage_problems(run)
+    return f'coverage: {len(h["coverage"])} source rows, {len(probs)} partial' + (': ' + '; '.join(probs) if probs else '')

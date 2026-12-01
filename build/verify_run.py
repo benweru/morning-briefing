@@ -153,6 +153,7 @@ def verify(repo, date, shots=None):
                   localEmpty: [...document.querySelectorAll('#kenya .local-empty')].map(p => p.textContent),
                   localErrors: document.querySelectorAll('#kenya .local-error:not(.feed-error)').length,
                   feeds: !!document.getElementById('feeds'),
+                  kenyaCards: document.querySelectorAll('#kenya .kenya-cards .job').length,
                   feedJobs: document.querySelectorAll('#feeds .feed-job').length,
                   feedLinks: [...document.querySelectorAll('#feeds .feed-job a[href^="http"]')].map(a => a.getAttribute('href')),
                   feedErrors: document.querySelectorAll('#feeds .feed-error').length,
@@ -190,7 +191,11 @@ def verify(repo, date, shots=None):
                     l_urls = {bl._url_key(j['url']) for j in ((r.get('local_jobs') or {}).get('jobs') or []) if j.get('url')}
                     twice = [u for u in want_feed if bl._url_key(u) in l_urls]
                     check(not twice, f'{label}: feed roles also in Kenya jobs: {twice}')
-                tiers = ','.join(f'{t}:{n}' for t in bl.TIER_IDS if (n := sum(1 for j in r['jobs'] if j['tier'] == t)))
+                # 2026-12-01: Kenya-based cards render in the Kenya section, outside the tier lists
+                in_kenya = [j for j in r['jobs'] if j.get('local')] if str(r['run_date']) >= bl.KENYA_CARDS_IN_SECTION_FROM else []
+                check(got['kenyaCards'] == len(in_kenya), f'{label}: Kenya-based cards {got["kenyaCards"]} != {len(in_kenya)}')
+                tiers = ','.join(f'{t}:{n}' for t in bl.TIER_IDS
+                                 if (n := sum(1 for j in r['jobs'] if j['tier'] == t and j not in in_kenya)))
                 exp_groups = ','.join(g for g in bl.NEWS_GROUPS if g in {x['id'] for x in r['news']['groups']})
                 check(got['jobs'] == len(r['jobs']), f'{label}: {got["jobs"]} jobs, JSON has {len(r["jobs"])}')
                 check(got['tiers'] == tiers, f'{label}: tiers {got["tiers"]} != {tiers}')
