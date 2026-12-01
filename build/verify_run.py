@@ -165,6 +165,10 @@ def verify(repo, date, shots=None):
                   feedLinks: [...document.querySelectorAll('#feeds .feed-job a[href^="http"]')].map(a => a.getAttribute('href')),
                   feedErrors: document.querySelectorAll('#feeds .feed-error').length,
                   feedExcluded: document.querySelectorAll('#feeds .feed-excluded').length,
+                  reasons: [...document.querySelectorAll('.job, #kenya .local-job, #kenya .feed-job')].map(x => [
+                    (x.querySelector('.job-title, .local-title') || x).textContent.replace(/\s+/g, ' ').trim(),
+                    (x.querySelector('.note-fit, .local-fit:not(.local-gap)') || {textContent: ''}).textContent.replace(/^\s*Fit[.:]\s*/, '').trim(),
+                    (x.querySelector('.note-gap, .local-gap') || {textContent: ''}).textContent.replace(/^\s*Gaps[.:]\s*/, '').trim()]),
                 })''')
                 lj = r.get('local_jobs')
                 if lj is None:
@@ -203,6 +207,11 @@ def verify(repo, date, shots=None):
                 # 2026-12-01: Kenya-based cards render in the Kenya section, outside the tier lists
                 in_kenya = [j for j in r['jobs'] if j.get('local')] if str(r['run_date']) >= bl.KENYA_CARDS_IN_SECTION_FROM else []
                 check(got['kenyaCards'] == len(in_kenya), f'{label}: Kenya-based cards {got["kenyaCards"]} != {len(in_kenya)}')
+                # 2026-12-01: every entry has a concrete Fit and Gaps line read from its posting, never filter boilerplate
+                if str(r['run_date']) >= bl.FIT_REASONS_FROM:
+                    fr = bl._fr()
+                    bad = [f'{t} (fit: "{f[:50]}", gaps: "{g[:50]}")' for t, f, g in got['reasons'] if fr.is_generic(f) or fr.is_generic(g)]
+                    check(not bad, f'{label}: entries with empty or generic Fit/Gaps: {bad}')
                 tiers = ','.join(f'{t}:{n}' for t in bl.TIER_IDS
                                  if (n := sum(1 for j in r['jobs'] if j['tier'] == t and j not in in_kenya)))
                 exp_groups = ','.join(g for g in bl.NEWS_GROUPS if g in {x['id'] for x in r['news']['groups']})
@@ -256,7 +265,7 @@ def verify(repo, date, shots=None):
                 pg.wait_for_load_state()
                 check(pg.url == base + 'archive/' and 'Past briefings' in pg.title(), f'{label}: nav Past briefings went to {pg.url}')
                 return {'h2': got['h2'], 'h3': [x for x in got['h3'] if not x.startswith(('AI and', 'Startups', 'Hiring', 'Kenya fintech'))],
-                        'toggles': got['summaries'], 'filters': got['filters'], 'kenya_cards': got['kenyaCards'], 'jobs': got['jobs'], 'dropped': got['dropped'], 'stories': got['stories'], 'new': len(d['new_ids']),
+                        'toggles': got['summaries'], 'filters': got['filters'], 'kenya_cards': got['kenyaCards'], 'reasons_checked': len(got['reasons']), 'jobs': got['jobs'], 'dropped': got['dropped'], 'stories': got['stories'], 'new': len(d['new_ids']),
                         'gone': len(d['gone']), 'diff_line': got['diff'], 'links': len(got['hrefs']),
                         'kenya': None if lj is None else (got['localJobs'] if lj.get('status') == 'ok' else 'not run'),
                         'feeds': None if fj is None else got['feedJobs']}

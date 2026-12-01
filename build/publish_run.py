@@ -55,7 +55,7 @@ AUTHOR_NAME = os.environ.get('BRIEFING_AUTHOR_NAME') or 'Ben Waweru Maina'   # o
 AUTHOR_EMAIL = '138494503+benweru@users.noreply.github.com'
 GH_REPO = 'benweru/morning-briefing'
 LIVE = 'https://benweru.github.io/morning-briefing/'
-BUILD_FILES = ['briefing_lib.py', 'verify_run.py', 'publish_run.py', 'backfill_2026_10_07.py', 'RUNBOOK.md', 'JOB_SEARCH_PLUS_RUNBOOK.md']
+BUILD_FILES = ['briefing_lib.py', 'fit_reasons.py', 'ben_profile.json', 'verify_run.py', 'publish_run.py', 'backfill_2026_10_07.py', 'RUNBOOK.md', 'JOB_SEARCH_PLUS_RUNBOOK.md']
 
 
 def say(msg):
@@ -137,6 +137,10 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
                 say(bl.fix_filtered_out(r))
                 # 2026-11-30: roles whose deadline passed, older than 30 days (Kenya/feed), or dropped as closed
                 say(f'expired roles moved off the page: {bl.drop_expired(r)}')
+                # 2026-12-01: no role shown in an earlier briefing comes back (any section) unless reposted;
+                # then Fit / Gaps for every entry from its posting's stated requirements
+                say(bl.apply_ledger(r, bl.already_surfaced(repo, d)))
+                say(bl.explain_fit(r))
         r = bl.normalise_run(r)
         errs, warns = bl.validate_run(r, d)
         errs += schema_errors(repo, r)
@@ -153,6 +157,8 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
             for w in warns:
                 say(f'warning: {w}')
             bl.write_run(r, bl.run_path(repo, d))   # store derived ids/counts
+            if d == bl.today_eat():
+                say(f'shown-roles ledger: {bl.write_ledger(repo, d)} roles in {bl.LEDGER_REL}')
         runs[d] = r
     prev = lambda d: runs.get(bl.previous_date(dates, d))
     latest = dates[-1]

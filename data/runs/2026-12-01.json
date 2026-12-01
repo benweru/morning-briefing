@@ -40,7 +40,7 @@
     "window_days": 7,
     "pulled": 3415,
     "kept_after_filters": 39,
-    "fresh_shortlisted": 3,
+    "fresh_shortlisted": 9,
     "generated_by": "job-search-plus/live/remote_live.py + browser pass + hand checks",
     "sources": [
       {
@@ -361,9 +361,9 @@
       "location_or_timezone": 194
     },
     "filtered_out_is_approximate": false,
-    "shortlisted": 31,
+    "shortlisted": 32,
     "dropped": 11,
-    "reviewed_closely": 42,
+    "reviewed_closely": 43,
     "dropped_by_reason": {
       "experience": 4,
       "stack": 2,
@@ -389,15 +389,18 @@
       "experience_asked": "2 years (from the posting)",
       "found_via": "BrighterMonday (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants PostgreSQL, React, HTML/CSS and fintech / payments: matches Kwara and the wallet double-entry ledger; Chumz attachment; frontend work at Chumz. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 2 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Java (no professional Java), PHP/Laravel (no professional PHP or Laravel) and Node.js (not on your CV).",
       "rank": 1,
       "id": "j-ede77c7c3fe6",
       "experience_months": 24.0,
       "employer_deadline": "Not shown (board closing date 2027-02-01)",
       "page_open_until": "2027-02-01",
       "hand_checked": "Posting checked 1 Dec",
-      "fit_group": "strong"
+      "fit_group": "strong",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "top",
@@ -411,8 +414,8 @@
       "experience_asked": "0.1 years (from the posting)",
       "found_via": "BrighterMonday (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants Python, Docker, networking (CCNA) and REST APIs: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; Docker on your CV.",
+      "gaps": "Wants Kubernetes (you have Docker only), C/C++ (no C or C++) and embedded / hardware (no hardware or embedded work).",
       "rank": 2,
       "id": "j-d34aa1f8536e",
       "experience_months": 1.0,
@@ -420,7 +423,10 @@
       "page_open_until": "2026-12-31",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "strong",
-      "kenya_reason": null
+      "kenya_reason": null,
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "top",
@@ -434,13 +440,16 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "Careers-watchlist (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (employer's own careers page (careers watchlist)).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants PostgreSQL, fintech / payments, M-PESA and testing / UAT: matches Kwara and the wallet double-entry ledger; Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA. Nice to have: SQL (matches PostgreSQL at Kwara and in the wallet ledger).",
+      "gaps": "Wants PHP/Laravel (no professional PHP or Laravel) and Flutter/Dart (not on your CV).",
       "rank": 3,
       "id": "j-0569e4c896c4",
       "employer_deadline": "Not shown",
       "hand_checked": "Posting checked 1 Dec",
-      "fit_group": "strong"
+      "fit_group": "strong",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "top",
@@ -454,8 +463,8 @@
       "experience_asked": "0.1 years (from the posting)",
       "found_via": "BrighterMonday (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants Python, testing / UAT and automation: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; UAT loan simulator at Kwara.",
+      "gaps": "Wants C/C++ (no C or C++).",
       "rank": 4,
       "experience_months": 1.0,
       "employer_deadline": "Not shown (board closing date 2026-12-31)",
@@ -463,7 +472,11 @@
       "hand_checked": "Posting checked 1 Dec",
       "kenya_reason": null,
       "fit_group": "strong",
-      "id": "j-0d7032905ae5"
+      "id": "j-0d7032905ae5",
+      "reposted": "Reposted 1 December (last shown 9 October)",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "rank": 5,
@@ -496,15 +509,18 @@
       "experience_asked": "2 years (from the posting text)",
       "found_via": "Careers-watchlist (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "First posted 2026-09-14; the posting still accepts applications until 2026-12-31. The posting places this role in Kampala, Uganda, not Kenya; check before applying. Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants fintech / payments, testing / UAT, networking (CCNA) and REST APIs: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA; UAT loan simulator at Kwara. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 2+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). First posted 2026-09-14; the posting still accepts applications until 2026-12-31. The posting places this role in Kampala, Uganda, not Kenya; check before applying.",
       "rank": 6,
       "id": "j-dad95be58e2c",
       "experience_months": 24,
       "employer_deadline": "2026-12-31",
       "page_open_until": "2026-12-31",
       "hand_checked": "Posting checked 1 Dec",
-      "fit_group": "maybe"
+      "fit_group": "maybe",
+      "posting_notes": "First posted 2026-09-14; the posting still accepts applications until 2026-12-31. The posting places this role in Kampala, Uganda, not Kenya; check before applying.",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -518,15 +534,18 @@
       "experience_asked": "3 years (from the posting)",
       "found_via": "BrighterMonday (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "First posted 2026-09-28; the posting still accepts applications until 2026-12-27. Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants data analysis, SQL and automation: matches Data Science certificate (2022); PostgreSQL at Kwara and in the wallet ledger; Kwara (AI & Automation Engineer).",
+      "gaps": "Asks 3+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Power BI/Tableau (you have the Data Science certificate only) and Salesforce/SAP/ERP (not on your CV). First posted 2026-09-28; the posting still accepts applications until 2026-12-27.",
       "rank": 7,
       "id": "j-ac7b98bb7439",
       "experience_months": 36.0,
       "employer_deadline": "Not shown (board closing date 2026-12-27)",
       "page_open_until": "2026-12-27",
       "hand_checked": "Posting checked 1 Dec",
-      "fit_group": "maybe"
+      "fit_group": "maybe",
+      "posting_notes": "First posted 2026-09-28; the posting still accepts applications until 2026-12-27.",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -540,15 +559,18 @@
       "experience_asked": "0.1 years (from the posting)",
       "found_via": "BrighterMonday (render.py collectors)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "First posted 2026-10-02; the posting still accepts applications until 2026-12-31. Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants data analysis and SQL: matches Data Science certificate (2022); PostgreSQL at Kwara and in the wallet ledger. Nice to have: Python (matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "None found: you have every skill the posting names (SQL and data analysis). First posted 2026-10-02; the posting still accepts applications until 2026-12-31.",
       "rank": 8,
       "id": "j-0bb902e2fdc5",
       "experience_months": 1.0,
       "employer_deadline": "Not shown (board closing date 2026-12-31)",
       "page_open_until": "2026-12-31",
       "hand_checked": "Posting checked 1 Dec",
-      "fit_group": "maybe"
+      "fit_group": "maybe",
+      "posting_notes": "First posted 2026-10-02; the posting still accepts applications until 2026-12-31.",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -561,14 +583,17 @@
       "experience_asked": "Not read (unchecked)",
       "found_via": "Himalayas (live search)",
       "verified": "Not hand-checked; taken from today's live-search filters only.",
-      "fit": "Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.",
-      "gaps": "Unchecked: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
+      "fit": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
       "unchecked": true,
       "rank": 9,
       "local": false,
       "kenya_reason": null,
       "fit_group": "maybe",
-      "id": "j-a4d95d0769d1"
+      "id": "j-a4d95d0769d1",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -582,14 +607,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants networking (CCNA): matches CCNA (2024).",
+      "gaps": "None found: you have every skill the posting names (networking (CCNA)).",
       "rank": 10,
       "employer_deadline": "Not shown (board closing date 2026-12-03)",
       "page_open_until": "2026-12-03",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-3013a01682ae"
+      "id": "j-3013a01682ae",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -603,15 +631,18 @@
       "experience_asked": "2 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants Python, testing / UAT, data analysis and SQL: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; UAT loan simulator at Kwara. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 2-4 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Spark / big data (not on your CV).",
       "rank": 11,
       "experience_months": 24.0,
       "employer_deadline": "Not shown (board closing date 2026-12-08)",
       "page_open_until": "2026-12-08",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-63c1e854e1bb"
+      "id": "j-63c1e854e1bb",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -625,14 +656,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants Docker, networking (CCNA) and automation: matches Docker on your CV; CCNA (2024); Kwara (AI & Automation Engineer). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Wants Kubernetes (you have Docker only), AWS (no cloud platform on your CV), Azure (no cloud platform on your CV) and GCP (no cloud platform on your CV).",
       "rank": 12,
       "employer_deadline": "Not shown (board closing date 2026-12-08)",
       "page_open_until": "2026-12-08",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-9f7e91c6dd9d"
+      "id": "j-9f7e91c6dd9d",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -646,15 +680,18 @@
       "experience_asked": "2 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants networking (CCNA): matches CCNA (2024). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 2+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
       "rank": 13,
       "experience_months": 24.0,
       "employer_deadline": "Not shown (board closing date 2026-12-07)",
       "page_open_until": "2026-12-07",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-8ce0bcb1d7dd"
+      "id": "j-8ce0bcb1d7dd",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -668,14 +705,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants networking (CCNA): matches CCNA (2024).",
+      "gaps": "Asks for a diploma, not a degree: you hold a BSc Informatics and Computer Science (Strathmore, 2026); check that degree holders are accepted.",
       "rank": 14,
       "employer_deadline": "Not shown (board closing date 2026-12-30)",
       "page_open_until": "2026-12-30",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-dc0ed10eb55c"
+      "id": "j-dc0ed10eb55c",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -689,15 +729,18 @@
       "experience_asked": "3 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants Python and data analysis: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; Data Science certificate (2022). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 3 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Power BI/Tableau (you have the Data Science certificate only).",
       "rank": 15,
       "experience_months": 36.0,
       "employer_deadline": "Not shown (board closing date 2026-12-12)",
       "page_open_until": "2026-12-12",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-8bcdf1b3ab62"
+      "id": "j-8bcdf1b3ab62",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -711,14 +754,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks for prior public-service grade (\"Served in the grade of Information Communication Technology Officer II or a Comparable position, for a\"): not on your CV.",
       "rank": 16,
       "employer_deadline": "Not shown (board closing date 2026-12-09)",
       "page_open_until": "2026-12-09",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-310de7c69798"
+      "id": "j-310de7c69798",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -732,15 +778,18 @@
       "experience_asked": "1 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants SQL, AI/ML and automation: matches PostgreSQL at Kwara and in the wallet ledger; Agentic AI Workflow Engine; AI & Automation work at Kwara. Asks 1 year of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Wants Power BI/Tableau (you have the Data Science certificate only) and Salesforce/SAP/ERP (not on your CV).",
       "rank": 17,
       "experience_months": 12.0,
       "employer_deadline": "Not shown (board closing date 2026-12-04)",
       "page_open_until": "2026-12-04",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-dc10cf813b33"
+      "id": "j-dc10cf813b33",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -754,14 +803,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "The posting names no tools or stack to compare with your CV; it asks for: \"Diploma in ICT/IT Have graduated and in possession of the above-mentioned certificates. Be a Kenyan youth below 30 years of age; Provide a ...\".",
+      "gaps": "Asks for a diploma, not a degree: you hold a BSc Informatics and Computer Science (Strathmore, 2026); check that degree holders are accepted. Bars applicants who have done an internship or job since graduating: your Kwara role (Mar-Sep 2026) may rule you out.",
       "rank": 18,
       "employer_deadline": "Not shown (board closing date 2026-12-12)",
       "page_open_until": "2026-12-12",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-e4be8c080a48"
+      "id": "j-e4be8c080a48",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -775,14 +827,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "The posting names no tools or stack to compare with your CV; it asks for: \"Diploma in ICT or IT Have graduated and in possession of the above-mentioned certificates. Be a Kenyan youth below 30 years of age; Provide a ...\".",
+      "gaps": "Asks for a diploma, not a degree: you hold a BSc Informatics and Computer Science (Strathmore, 2026); check that degree holders are accepted. Bars applicants who have done an internship or job since graduating: your Kwara role (Mar-Sep 2026) may rule you out.",
       "rank": 19,
       "employer_deadline": "Not shown (board closing date 2026-12-12)",
       "page_open_until": "2026-12-12",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-4e66313e7284"
+      "id": "j-4e66313e7284",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -796,14 +851,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "The posting names no tools or stack to compare with your CV; it asks for: \"A successful intern has a desire to gain professional experience and is exceptionally eager to learn and explore possibilities. Strong listening ...\".",
+      "gaps": "None found: the posting names no tool, degree level or years that you lack.",
       "rank": 20,
       "employer_deadline": "Not shown (board closing date 2026-12-03)",
       "page_open_until": "2026-12-03",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-ce17ee48a44f"
+      "id": "j-ce17ee48a44f",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -817,14 +875,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants data analysis and automation: matches Data Science certificate (2022); Kwara (AI & Automation Engineer).",
+      "gaps": "Wants Power BI/Tableau (you have the Data Science certificate only).",
       "rank": 21,
       "employer_deadline": "Not shown (board closing date 2026-12-20)",
       "page_open_until": "2026-12-20",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-52d79544221f"
+      "id": "j-52d79544221f",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -839,11 +900,14 @@
       "experience_asked": "Not read (unchecked)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Not hand-checked; taken from today's Kenya board collectors only.",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Unchecked: could not open the posting page (HTTP Error 507: Insufficient Storage). ",
+      "fit": "Not assessed: could not open the posting page (HTTP Error 507: Insufficient Storage), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: could not open the posting page (HTTP Error 507: Insufficient Storage).",
       "rank": 22,
       "fit_group": "maybe",
-      "id": "j-a11b86a1cf8c"
+      "id": "j-a11b86a1cf8c",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -857,14 +921,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants AI/ML: matches Agentic AI Workflow Engine; AI & Automation work at Kwara. Nice to have: data analysis (matches Data Science certificate (2022)).",
+      "gaps": "Nice to have but not on your CV: Power BI/Tableau.",
       "rank": 23,
       "employer_deadline": "Not shown (board closing date 2026-12-24)",
       "page_open_until": "2026-12-24",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-749e7fbaa819"
+      "id": "j-749e7fbaa819",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -878,15 +945,18 @@
       "experience_asked": "3 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants Python, LLMs, AI agents and testing / UAT: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine (fine-tuned Hermes 2 Pro vs FLAN-T5); UAT loan simulator at Kwara.",
+      "gaps": "Asks 3+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants AWS (no cloud platform on your CV), Azure (no cloud platform on your CV) and C#/.NET (not on your CV).",
       "rank": 24,
       "experience_months": 36.0,
       "employer_deadline": "Not shown (board closing date 2026-12-11)",
       "page_open_until": "2026-12-11",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-a53d24b15a40"
+      "id": "j-a53d24b15a40",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -900,14 +970,17 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants automation: matches Kwara (AI & Automation Engineer). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "None found: you have every skill the posting names (automation).",
       "rank": 25,
       "employer_deadline": "Not shown (board closing date 2026-12-10)",
       "page_open_until": "2026-12-10",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-9f878a508bdc"
+      "id": "j-9f878a508bdc",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -921,15 +994,18 @@
       "experience_asked": "4 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants PostgreSQL, fintech / payments, Docker and testing / UAT: matches Kwara and the wallet double-entry ledger; Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 4 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants AWS (no cloud platform on your CV) and embedded / hardware (no hardware or embedded work).",
       "rank": 26,
       "experience_months": 48.0,
       "employer_deadline": "Not shown (board closing date 2026-12-04)",
       "page_open_until": "2026-12-04",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-9c2fe994e807"
+      "id": "j-9c2fe994e807",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -943,15 +1019,18 @@
       "experience_asked": "3 years (from the posting)",
       "found_via": "MyJobMag (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 3-5 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
       "rank": 27,
       "experience_months": 36.0,
       "employer_deadline": "Not shown (board closing date 2026-12-02)",
       "page_open_until": "2026-12-02",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-03ce700d4e41"
+      "id": "j-03ce700d4e41",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -965,15 +1044,18 @@
       "experience_asked": "3 years (from the posting)",
       "found_via": "Fuzu (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Wants testing / UAT, data analysis and REST APIs: matches UAT loan simulator at Kwara; Data Science certificate (2022); Kwara APIs and webhooks. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 3 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
       "rank": 28,
       "experience_months": 36.0,
       "employer_deadline": "Not shown (board closing date 2026-12-08)",
       "page_open_until": "2026-12-08",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-2dceba3b31c0"
+      "id": "j-2dceba3b31c0",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -987,15 +1069,18 @@
       "experience_asked": "1 years (from the posting)",
       "found_via": "Fuzu (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Seniority and duties not summarised automatically; read the posting before applying.",
+      "fit": "Nice to have: SQL and AI/ML (matches PostgreSQL at Kwara and in the wallet ledger; Agentic AI Workflow Engine; AI & Automation work at Kwara). Asks 1 year of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Nice to have but not on your CV: Power BI/Tableau and Salesforce/SAP/ERP.",
       "rank": 29,
       "experience_months": 12.0,
       "employer_deadline": "Not shown (board closing date 2026-12-05)",
       "page_open_until": "2026-12-05",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
-      "id": "j-b9973ddd65a2"
+      "id": "j-b9973ddd65a2",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -1009,15 +1094,18 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "Fuzu (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "The posting names no tools or stack to compare with your CV; it asks for: \"in youA strong candidateis a programmer or developer with a demonstrable passion for and engagement in open-source softwarehas worked with real-world ...\".",
+      "gaps": "None found: the posting names no tool, degree level or years that you lack.",
       "rank": 30,
       "employer_deadline": "Not shown (board closing date 2026-12-04)",
       "page_open_until": "2026-12-04",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
       "id": "j-c437ac2a1bd5",
-      "kenya_reason": null
+      "kenya_reason": null,
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
     },
     {
       "tier": "stretch",
@@ -1031,15 +1119,44 @@
       "experience_asked": "Not stated on the posting",
       "found_via": "Fuzu (Kenya live search)",
       "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
-      "fit": "Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.",
-      "gaps": "Experience asked not read automatically; read the posting before applying.",
+      "fit": "Wants Docker and networking (CCNA): matches Docker on your CV; CCNA (2024).",
+      "gaps": "Wants Kubernetes (you have Docker only), AWS (no cloud platform on your CV) and GCP (no cloud platform on your CV).",
       "rank": 31,
       "employer_deadline": "Not shown (board closing date 2026-12-04)",
       "page_open_until": "2026-12-04",
       "hand_checked": "Posting checked 1 Dec",
       "fit_group": "maybe",
       "id": "j-44fce2386cab",
-      "kenya_reason": null
+      "kenya_reason": null,
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/solutions-engineer-kenya-cisco",
+      "title": "Solutions Engineer - Kenya",
+      "company": "Cisco",
+      "location_as_stated": "Nairobi, KE",
+      "posted": "2026-11-16",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "5 years (from the posting)",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants networking (CCNA) and AI/ML: matches CCNA (2024); Agentic AI Workflow Engine; AI & Automation work at Kwara. Mentions CCNA: you hold CCNA (2024).",
+      "gaps": "Asks 7+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Mentions CCNP: not on your CV.",
+      "rank": 32,
+      "experience_months": 60.0,
+      "employer_deadline": "Not shown (board closing date 2026-12-16)",
+      "page_open_until": "2026-12-16",
+      "hand_checked": "Posting checked 1 Dec",
+      "fit_group": "maybe",
+      "reposted": "Reposted 16 November (last shown 3 November)",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-92779884af33"
     }
   ],
   "dropped": [
@@ -1333,8 +1450,30 @@
         "source": "LinkedIn",
         "url": "https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550",
         "posted": "2026-11-30",
-        "fit_note": "AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)",
-        "verified": "posting page opened 2026-12-01 over plain HTTP"
+        "fit_note": "Wants Python, LLMs, AI agents and data analysis: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine (fine-tuned Hermes 2 Pro vs FLAN-T5); Data Science certificate (2022).",
+        "verified": "posting page opened 2026-12-01 over plain HTTP",
+        "source_fit_note": "AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)",
+        "fit_source": "posting",
+        "gap_note": "Asks 3+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Spark / big data (not on your CV).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Software Sales & Marketing Executive",
+        "company": "Riset Software & Systems LTD",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/software-sales-and-marketing-executive-riset-software-systems-ltd-2",
+        "posted": "2026-11-30",
+        "fit_note": "Wants networking (CCNA): matches CCNA (2024). Asks 1 year of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
+        "verified": "posting page opened 2026-12-01 over plain HTTP",
+        "experience_months": 12.0,
+        "experience_asked": "1 years (from the posting)",
+        "deadline": "2026-12-30",
+        "reposted": "Reposted 30 November (last shown 20 October)",
+        "source_fit_note": "Tech sales role, 1-3 yrs, onsite; low pay (KSh 16k-30k/month). Ben already emailed Riset for the Frontend Developer role on Nov 24",
+        "fit_source": "posting",
+        "gap_note": "Wants Salesforce/SAP/ERP (not on your CV).",
+        "gap_source": "posting"
       },
       {
         "title": "Fuel Card System Support Officer",
@@ -1343,10 +1482,14 @@
         "source": "LinkedIn",
         "url": "https://www.linkedin.com/jobs/view/fuel-card-system-support-officer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496255415",
         "posted": "2026-12-01",
-        "fit_note": "Entry-level system support role that fits his tech support background",
+        "fit_note": "Wants fintech / payments: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA. Asks 1 year of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
         "verified": "posting page opened 2026-12-01 over plain HTTP",
         "experience_months": 12,
-        "experience_asked": "1 years (from the posting text)"
+        "experience_asked": "1 years (from the posting text)",
+        "source_fit_note": "Entry-level system support role that fits his tech support background",
+        "fit_source": "posting",
+        "gap_note": "None found: you have every skill the posting names (fintech / payments).",
+        "gap_source": "posting"
       },
       {
         "title": "Technical Specialist - East Kenya",
@@ -1355,10 +1498,14 @@
         "source": "LinkedIn",
         "url": "https://www.linkedin.com/jobs/view/technical-specialist-east-kenya-at-lenovo-4480207996",
         "posted": "2026-11-30",
-        "fit_note": "Technical specialist role; check seniority, may lean toward pre-sales or technical support",
+        "fit_note": "Wants full-stack and AI/ML: matches Kwara (Full Stack, AI & Automation Engineer); Agentic AI Workflow Engine; AI & Automation work at Kwara.",
         "verified": "posting page opened 2026-12-01 over plain HTTP",
         "experience_months": 120,
-        "experience_asked": "10 years (from the posting text)"
+        "experience_asked": "10 years (from the posting text)",
+        "source_fit_note": "Technical specialist role; check seniority, may lean toward pre-sales or technical support",
+        "fit_source": "posting",
+        "gap_note": "Asks 10+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
+        "gap_source": "posting"
       }
     ],
     "mjm_personalised": {
@@ -1375,6 +1522,22 @@
       "source": "MyJobMag personalised",
       "url": "https://www.myjobmag.co.ke/job/ai-automation-and-operations-optimisation-specialist-talent-match-africa",
       "reason": "already applied"
+    }
+  ],
+  "repeats_removed": [
+    {
+      "section": "card",
+      "company": "Canonical",
+      "title": "Software Engineer - Python - Container Images",
+      "url": "https://himalayas.app/companies/canonical/jobs/software-engineer-python-container-images",
+      "last_shown": "2026-10-13"
+    },
+    {
+      "section": "card",
+      "company": "Canonical",
+      "title": "Python Engineer",
+      "url": "https://www.fuzu.com/kenya/jobs/python-engineer-canonical-9c3507fd",
+      "last_shown": "2026-10-13"
     }
   ]
 }

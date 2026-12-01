@@ -201,6 +201,7 @@ def validate_run(run, filename_date=None):
         return E, W
     if run['schema_version'] != SCHEMA_VERSION:
         E.append(f'schema_version must be {SCHEMA_VERSION}')
+    E += validate_fit_reasons(run)   # 2026-12-01: concrete Fit / Gaps on every entry
     if not DATE_RE.match(str(run['run_date'])):
         E.append('run_date must be YYYY-MM-DD')
     elif filename_date and run['run_date'] != filename_date:
@@ -482,18 +483,20 @@ def already_surfaced(repo, today):
     seen = SeenSet()
     if os.path.exists(REVIEWED_PATH):
         skip = False   # lines recorded by today's own publish don't hide today's roles on a rebuild
+        rdate = None   # 2026-12-01: lines under "# surfaced in briefing D" were shown on D; older lines are undated
         for raw in open(REVIEWED_PATH, encoding='utf-8'):
             if raw.startswith('# surfaced in briefing '):
-                skip = raw.strip().endswith(today)
+                rdate = raw.strip().rsplit(' ', 1)[-1]
+                skip = rdate >= today
                 continue
             line = raw.split('#', 1)[0].strip()
             if skip or not line:
                 continue
             if line.startswith('http'):
-                seen.add(_url_key(line))
+                _note_shown(seen, rdate, None, None, line)
             elif '|' in line:   # optional "Company | Title" lines
                 c, t = line.split('|', 1)
-                seen.add_ct(_ct_key(c, t))
+                _note_shown(seen, rdate, c, t, None)
     if os.path.exists(APPLIED_LOG_PATH):
         for row in csv.reader(open(APPLIED_LOG_PATH, encoding='utf-8')):
             if not row or row[0] == 'date':
@@ -506,12 +509,17 @@ def already_surfaced(repo, today):
             for cell in row:
                 if cell.startswith('http'):
                     seen.add(_url_key(cell))
+                    seen.applied_urls.add(_url_key(cell))
             # two row layouts exist: date,title,company,url,status  and  company,title,status,time,note
             if re.match(r'\d{4}-\d{2}-\d{2}$', row[0]) and len(row) > 2:
                 seen.add_ct(_ct_key(row[2], row[1]))
+                if _ct_key(row[2], row[1]):
+                    seen.applied_ct.add(_ct_key(row[2], row[1]))
                 seen.history.append((row[0], 'applied', row[2], row[1], row[3] if len(row) > 3 else ''))
             elif len(row) > 1:
                 seen.add_ct(_ct_key(row[0], row[1]))
+                if _ct_key(row[0], row[1]):
+                    seen.applied_ct.add(_ct_key(row[0], row[1]))
     for f in glob.glob(os.path.join(repo, 'data', 'runs', '*.json')):
         if os.path.basename(f)[:10] >= today:
             continue
@@ -524,10 +532,21 @@ def already_surfaced(repo, today):
         for j in (r.get('jobs') or []) + (r.get('dropped') or []) + (lj.get('jobs') or []) + (r.get('feed_jobs') or []):
             if isinstance(j, dict):
                 for u in _feed_urls(j):
-                    seen.add(_url_key(u))
-                seen.add_ct(_ct_key(j.get('company'), j.get('title')))
+                    _note_shown(seen, os.path.basename(f)[:10], None, None, u)
+                _note_shown(seen, os.path.basename(f)[:10], j.get('company'), j.get('title'), None)
                 seen.history.append((os.path.basename(f)[:10], 'surfaced', j.get('company') or '', j.get('title') or '', j.get('url') or ''))
+    # 2026-12-01: the shown-roles ledger (data/shown_ledger.json) and every archive page, dated before today
+    for r in build_ledger(repo, upto=_day_before(today)).values():
+        for d in r['dates']:
+            _note_shown(seen, d, r.get('company'), r.get('title'), r.get('url'))
     return seen
+
+
+def _day_before(today):
+    try:
+        return (to_date(today) - dt.timedelta(days=1)).isoformat()
+    except (TypeError, ValueError):
+        return today
 
 
 class SeenSet(set):
@@ -536,6 +555,11 @@ class SeenSet(set):
         super().__init__(*a)
         self.ct = set()
         self.history = []   # (date, 'applied'|'surfaced', company, title, url) for repost and micro1 checks
+        # 2026-12-01 ledger: last day each URL / company+title was shown, undated reviewed lines, applied roles
+        self.last_url, self.last_ct = {}, {}
+        self.undated, self.undated_ct = set(), set()
+        self.applied_urls, self.applied_ct = set(), set()
+        self.job_ids = {}   # employer / ATS job id -> last date shown
 
     def add_ct(self, key):
         if key:
@@ -562,11 +586,10 @@ def exclude_surfaced(run, seen):
                 return False
             if j.get('url') and _url_key(j['url']) in exempt:
                 return False
-            if j.get('url') and _url_key(j['url']) in seen:
-                return True
             if micro1_repeat(j, seen, run.get('run_date')):
                 return True
-            return _ct_match(_ct_key(j.get('company'), j.get('title')), getattr(seen, 'ct', ()))
+            # 2026-12-01: shown before -> left out unless the recruiter reposted it after the last showing
+            return seen_blocks(seen, [j.get('url')], j.get('company'), j.get('title'), j.get('posted'))[0]
         return [j for j in lst if not hit(j)]
     for key in ('jobs', 'dropped'):
         before = run.get(key) or []
@@ -739,7 +762,7 @@ def attach_unchecked_new(run, live_path=None, seen=None):
         ct = _ct_key(j.get('company'), j.get('title'))
         if key in have_urls or _ct_match(ct, have_ct):
             continue
-        if seen is not None and (key in seen or _ct_match(ct, getattr(seen, 'ct', ()))):
+        if seen_blocks(seen, [j['url']], j.get('company'), j.get('title'), j.get('posted'))[0]:
             continue
         # 2026-11-26: any never-surfaced role that passes the filters is listed, not only ones first seen
         # today/yesterday (that rule let filter-passing roles disappear without ever being shown).
@@ -1207,12 +1230,11 @@ def filter_feed_jobs(run, repo=None, applied=None):
         run.pop('feed_excluded')
     if repo:
         # 2026-11-26: a feed role already shown in an earlier briefing (any section) is left out, not re-shown
-        earlier = _earlier_urls(repo, run.get('run_date', '9999'))
-        seen_ct = already_surfaced(repo, run.get('run_date', '9999')).ct
+        seen_all = already_surfaced(repo, run.get('run_date', '9999'))
         still = []
         for j in keep:
-            dates = [earlier[k] for k in (_url_key(u) for u in _feed_urls(j)) if k in earlier]
-            if dates or _ct_match(_ct_key(j.get('company'), j.get('title')), seen_ct):
+            # 2026-12-01: unless the recruiter reposted it after the last briefing that showed it
+            if seen_blocks(seen_all, _feed_urls(j), j.get('company'), j.get('title'), j.get('posted'))[0]:
                 exclude(j, 'shown in an earlier briefing'); out['seen_before'] += 1
                 continue
             j['seen_before'] = None
@@ -1698,7 +1720,7 @@ def attach_kenya_board_leads(run, path=None, seen=None):
         key, ct = _url_key(i['url']), _ct_key(company, title)
         if key in have_urls or _ct_loose(ct, have_ct):
             continue
-        if seen is not None and (key in seen or _ct_match(ct, getattr(seen, 'ct', ()))):
+        if seen_blocks(seen, [i['url']], company, title, i.get('published_eat'))[0]:
             continue
         if ineligible_reason(title) or UNCHECKED_TITLE_BAD.search(title):
             continue
@@ -2196,6 +2218,8 @@ def _job_row(j, new_ids, prev_date):
     unchecked = ' <span class="quiet">Unchecked</span>' if j.get('unchecked') else ''
     if j.get('hand_checked'):   # 2026-11-30: e.g. "Hand-checked 30 Nov"
         unchecked += f' <span class="quiet">{e(j["hand_checked"])}</span>'
+    if j.get('reposted'):       # 2026-12-01: shown before, reposted by the recruiter since
+        unchecked += f' <span class="quiet">{e(j["reposted"])}</span>'
     return f'''
         <li class="job" data-tier="{j['tier']}" data-id="{j['id']}" data-search="{e(search)}">
           <div class="job-main">
@@ -2262,8 +2286,12 @@ def _local_item(j):
         out.append(f'\n            <p class="local-company">{e(j["company"])}</p>')
     if meta:
         out.append(f'\n            <p class="local-meta">{" · ".join(meta)}</p>')
+    if j.get('reposted'):
+        out.append(f'\n            <p class="local-meta">{e(j["reposted"])}.</p>')
     if j.get('fit_note'):
         out.append(f'\n            <p class="local-fit"><strong>Fit:</strong> {e(j["fit_note"])}</p>')
+    if _text(j.get('gap_note')):
+        out.append(f'\n            <p class="local-fit local-gap"><strong>Gaps:</strong> {e(j["gap_note"])}</p>')
     out.append('\n          </li>')
     return ''.join(out)
 
@@ -2379,8 +2407,12 @@ def _feed_item(j):
         except ValueError:
             sb = j['seen_before']
         out.append(f'\n            <p class="local-meta">Also listed in the {e(sb)} briefing.</p>')
+    if j.get('reposted'):
+        out.append(f'\n            <p class="local-meta">{e(j["reposted"])}.</p>')
     if _text(j.get('fit_note')):
         out.append(f'\n            <p class="local-fit"><strong>Fit:</strong> {e(j["fit_note"])}</p>')
+    if _text(j.get('gap_note')):
+        out.append(f'\n            <p class="local-fit local-gap"><strong>Gaps:</strong> {e(j["gap_note"])}</p>')
     out.append('\n          </li>')
     return ''.join(out)
 
@@ -2499,13 +2531,12 @@ def _kenya_card_item(j):
         out.append(f'\n            <p class="local-meta">{" · ".join(meta)}</p>')
     if status:
         out.append(f'\n            <p class="local-meta">{e(status)}.</p>')
-    note = _text(j.get('fit'))
-    if note and not note.startswith('Passed '):
-        out.append(f'\n            <p class="local-fit"><strong>Fit:</strong> {e(note)}</p>')
-    gaps = re.sub(r'\s*(Seniority and duties not summarised automatically|Experience asked not read automatically)'
-                  r'; read the posting before applying\.', '', _text(j.get('gaps'))).strip()
-    if gaps and not j.get('unchecked'):
-        out.append(f'\n            <p class="local-fit"><strong>Gaps:</strong> {e(gaps)}</p>')
+    if j.get('reposted'):
+        out.append(f'\n            <p class="local-meta">{e(j["reposted"])}.</p>')
+    if _text(j.get('fit')):
+        out.append(f'\n            <p class="local-fit"><strong>Fit:</strong> {e(j["fit"])}</p>')
+    if _text(j.get('gaps')):
+        out.append(f'\n            <p class="local-fit local-gap"><strong>Gaps:</strong> {e(j["gaps"])}</p>')
     out.append('\n          </li>')
     return ''.join(out)
 
@@ -3257,3 +3288,366 @@ def enrich_local_items(run, fetch=None):
     if en is not None:
         en.save_cache(cache)
     return f'local rows: {n_ok} of {len(rows)} postings opened, {n_student} student-only moved to dropped'
+
+
+# ---------------------------------------------------------------- Fit / Gaps from the posting (2026-12-01)
+# Ben, 1 Dec 10:47 EAT: "it should tell me WHY it's a good fit for me and why a gap exists." explain_fit() opens every
+# entry's posting (remote cards, Roles in Nairobi rows, From your feeds rows; enrich.py, cached per day), reads the
+# description and writes Fit / Gaps from fit_reasons.reasons(): the posting's stated skills, years, degree and
+# student-only wording against config/ben_profile.json. Hand-written card reasons that are not filter boilerplate stay.
+# A posting that could not be read says exactly that, with the reason. Lines generated here carry
+# fit_source='posting' so a rebuild regenerates them.
+FIT_REASONS_FROM = '2026-12-01'
+
+
+def _fr():
+    import fit_reasons
+    return fit_reasons
+
+
+def _posting_reasons(j, fetch, today):
+    """(fit, gaps) for one entry from its posting, or not_assessed with the fetch failure."""
+    fr = _fr()
+    if not j.get('url'):
+        return fr.not_assessed('the entry has no posting link')
+    r = fetch(j['url'], today, _clean_company(j.get('company')) or None)
+    if r.get('status') == 'failed':
+        return fr.not_assessed(r.get('reason') or 'the posting page could not be opened')
+    jd = r.get('jd') or r.get('text') or ''
+    return fr.reasons(j.get('title') or '', jd, r.get('experience_months'))
+
+
+def explain_fit(run, fetch=None, today=None):
+    """Write Fit / Gaps for every entry on today's page. Returns a short note with counts."""
+    fr = _fr()
+    today = today or run.get('run_date') or today_eat()
+    en = cache = None
+    if fetch is None:
+        if os.environ.get('BRIEFING_SKIP_ENRICH') == '1':
+            fetch = lambda u, d, h: {'status': 'failed', 'reason': 'posting not opened in this build (BRIEFING_SKIP_ENRICH=1)'}  # noqa: E731
+        else:
+            en = _enricher()
+            cache = en._load_cache()
+            fetch = lambda u, d, h: en.enrich(u, d, hint_company=h, cache=cache)   # noqa: E731
+    n = dict(generated=0, kept=0, not_assessed=0)
+    for j in run.get('jobs') or []:
+        regen_fit = j.get('fit_source') == 'posting' or fr.is_generic(j.get('fit'))
+        regen_gap = regen_fit or j.get('gap_source') == 'posting' or fr.is_generic(j.get('gaps'))
+        if not (regen_fit or regen_gap):
+            n['kept'] += 1
+            continue
+        if 'posting_notes' not in j:      # keep the posting-check notes (other country, first posted ...) once
+            j['posting_notes'] = ' '.join(x for x in re.split(r'(?<=\.)\s+', _text(j.get('gaps')))
+                                          if x and not fr.is_generic(x) and not x.startswith('Unchecked'))
+        fit, gaps = _posting_reasons(j, fetch, today)
+        n['not_assessed' if fit.startswith('Not assessed') else 'generated'] += 1
+        if regen_fit:
+            j['fit'], j['fit_source'] = fit, 'posting'
+        if regen_gap:
+            j['gaps'], j['gap_source'] = ' '.join(x for x in (gaps, j['posting_notes']) if x), 'posting'
+    lj = run.get('local_jobs') or {}
+    rows = ((lj.get('jobs') or []) if lj.get('status') == 'ok' else []) + \
+        (run['feed_jobs'] if isinstance(run.get('feed_jobs'), list) else [])
+    for j in rows:
+        if not isinstance(j, dict):
+            continue
+        # local-jobs and feed notes come from upstream title screens ("matches his n8n pipelines"), not from Ben's
+        # CV, so both lines are always rebuilt from the posting; the upstream note is kept as source_fit_note
+        if j.get('fit_source') != 'posting' and 'source_fit_note' not in j:
+            j['source_fit_note'] = j.get('fit_note')
+        regen_fit = regen_gap = True
+        fit, gaps = _posting_reasons(j, fetch, today)
+        n['not_assessed' if fit.startswith('Not assessed') else 'generated'] += 1
+        if regen_fit:
+            j['fit_note'], j['fit_source'] = fit, 'posting'
+        if regen_gap:
+            j['gap_note'], j['gap_source'] = gaps, 'posting'
+    if en is not None:
+        en.save_cache(cache)
+    return (f'fit/gaps from postings: {n["generated"]} generated, {n["not_assessed"]} not assessed (posting unreadable), '
+            f'{n["kept"]} hand-written kept')
+
+
+def validate_fit_reasons(run):
+    """Errors for entries whose Fit or Gaps is empty or filter boilerplate (runs from FIT_REASONS_FROM)."""
+    if str(run.get('run_date') or '') < FIT_REASONS_FROM:
+        return []
+    fr, E = _fr(), []
+    for i, j in enumerate(run.get('jobs') or []):
+        for k in ('fit', 'gaps'):
+            if fr.is_generic(j.get(k)):
+                E.append(f'jobs[{i}] {j.get("company")} {j.get("title")}: {k} is empty or generic ("{_text(j.get(k))[:60]}")')
+    lj = run.get('local_jobs') or {}
+    for sec, rows in (('local_jobs', (lj.get('jobs') or []) if lj.get('status') == 'ok' else []),
+                      ('feed_jobs', run['feed_jobs'] if isinstance(run.get('feed_jobs'), list) else [])):
+        for i, j in enumerate(rows):
+            for k in ('fit_note', 'gap_note'):
+                if fr.is_generic(j.get(k)):
+                    E.append(f'{sec}[{i}] {j.get("company")} {j.get("title")}: {k} is empty or generic')
+    return E
+
+
+# ---------------------------------------------------------------- shown-roles ledger (2026-12-01)
+# Ben, 1 Dec 10:47 EAT: "make sure no jobs are listed again once listed in a briefing, unless reposted by the
+# recruiter." data/shown_ledger.json keeps every role any published briefing showed (cards, Roles in Nairobi rows,
+# feed rows, dropped rows), backfilled from every run JSON and every archive page since 7 Oct 2026, with the dates
+# it was shown. already_surfaced() merges it with applied_log.csv and reviewed_jobs.txt. A role matching an earlier
+# one (same normalised posting URL, or same normalised company + title) is left out of every section unless the
+# recruiter reposted it: a new listing (URL / job id never shown) whose own date (JSON-LD datePosted / the source's
+# posted date) is at least REPOST_MIN_DAYS after the last day it was shown. Then it stays, labelled
+# "Reposted D Month (last shown D Month)". Roles Ben applied to never come back.
+LEDGER_REL = os.path.join('data', 'shown_ledger.json')
+
+
+def _iso_dates(s):
+    return re.findall(r'\d{4}-\d{2}-\d{2}', str(s or ''))
+
+
+def _posted_iso(s):
+    """The posting's own date: the earliest ISO date in the posted field (None when it has none)."""
+    ds = _iso_dates(s)
+    return min(ds) if ds else None
+
+
+def _page_roles(page):
+    """(section, title, company, url) for every role a published page showed."""
+    import html as _h
+    clean = lambda x: _text(_h.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<span class="visually-hidden">.*?</span>', '', x or '', flags=re.S))))  # noqa: E731
+    out = []
+    for m in re.finditer(r'<li class="job"[^>]*>(.*?)</li>', page, re.S):
+        b = m.group(1)
+        t, c, u = (re.search(rx, b, re.S) for rx in (r'class="job-title">(.*?)</h4>', r'class="job-company">(.*?)</p>',
+                                                      r'class="button" href="([^"]+)"'))
+        if t and u:
+            out.append(('card', clean(t.group(1)), clean(c.group(1)) if c else '', _h.unescape(u.group(1))))
+    for m in re.finditer(r'<li class="(local-job[^"]*|feed-job)"[^>]*>(.*?)</li>', page, re.S):
+        b = m.group(2)
+        a = re.search(r'class="local-title"><a href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+        c = re.search(r'class="local-company">(.*?)</p>', b, re.S)
+        if a:
+            out.append(('feed' if m.group(1) == 'feed-job' else 'kenya', clean(a.group(2)), clean(c.group(1)) if c else '',
+                        _h.unescape(a.group(1))))
+    for m in re.finditer(r'<th scope="row"><a href="([^"]+)"[^>]*>(.*?)</a></th>\s*<td data-label="Company">(.*?)</td>', page, re.S):
+        out.append(('dropped', clean(m.group(2)), clean(m.group(3)), _h.unescape(m.group(1))))
+    return out
+
+
+def build_ledger(repo, upto=None):
+    """{url_key: {url, company, title, dates, sections}} from the ledger file, every run JSON and every archive page
+    dated on or before `upto` (default: all)."""
+    import glob
+    roles = {}
+
+    def add(date, sec, company, title, url):
+        if upto and date > upto:
+            return
+        k = _url_key(url) if url else f'ct:{_norm_company(company)}|{_norm_title(title)}'
+        if not k:
+            return
+        r = roles.setdefault(k, dict(url=url or '', company=company or '', title=title or '', dates=[], sections=[]))
+        if date not in r['dates']:
+            r['dates'].append(date)
+        if sec not in r['sections']:
+            r['sections'].append(sec)
+        if not r['company'] and company:
+            r['company'] = company
+    path = os.path.join(repo, LEDGER_REL)
+    if os.path.exists(path):
+        try:
+            with open(path, encoding='utf-8') as f:
+                for r in json.load(f).get('roles') or []:
+                    for d in r.get('dates') or []:
+                        for sec in r.get('sections') or ['card']:
+                            add(d, sec, r.get('company'), r.get('title'), r.get('url'))
+        except (OSError, ValueError):
+            pass
+    for f in sorted(glob.glob(os.path.join(repo, 'data', 'runs', '*.json'))):
+        d = os.path.basename(f)[:10]
+        try:
+            with open(f, encoding='utf-8') as fh:
+                r = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        lj = r.get('local_jobs') or {}
+        for sec, lst in (('card', r.get('jobs')), ('dropped', r.get('dropped')), ('kenya', lj.get('jobs')), ('feed', r.get('feed_jobs'))):
+            for j in lst or []:
+                if isinstance(j, dict):
+                    for u in (_feed_urls(j) if sec == 'feed' else [j.get('url')]):
+                        add(d, sec, j.get('company'), j.get('title'), u)
+    for f in sorted(glob.glob(os.path.join(repo, 'archive', '????-??-??', 'index.html'))):
+        d = os.path.basename(os.path.dirname(f))
+        with open(f, encoding='utf-8') as fh:
+            for sec, t, c, u in _page_roles(fh.read()):
+                add(d, sec, c, t, u)
+    for r in roles.values():
+        r['dates'].sort()
+    return roles
+
+
+def write_ledger(repo, today):
+    """Rebuild data/shown_ledger.json through `today` (merging the existing file). Returns the role count."""
+    roles = build_ledger(repo, upto=today)
+    out = {'about': 'Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), '
+                    'with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK "No repeats".',
+           'updated': today, 'roles': sorted(roles.values(), key=lambda r: (r['dates'][0], r['company'], r['title']))}
+    with open(os.path.join(repo, LEDGER_REL), 'w', encoding='utf-8') as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    return len(roles)
+
+
+JOB_ID_RX = ((re.compile(r'greenhouse\.io/(?:embed/job_app\?for=)?[\w.-]+/jobs/(\d+)|gh_jid=(\d+)|canonical\.com/careers/(?:[\w-]+/)?(\d{6,})'), 'gh'),
+             (re.compile(r'lever\.co/[\w.-]+/([0-9a-f-]{36})'), 'lever'),
+             (re.compile(r'ashbyhq\.com/[\w.%-]+/([0-9a-f-]{36})'), 'ashby'),
+             (re.compile(r'workable\.com/[\w-]+/j/([0-9A-F]{6,})'), 'workable'),
+             (re.compile(r'smartrecruiters\.com/[\w-]+/(\d{6,})'), 'sr'),
+             (re.compile(r'linkedin\.com/jobs/view/(?:[\w%-]*?-)?(\d{8,})'), 'li'))
+
+
+def job_ids(*texts):
+    """Employer / ATS job ids in URLs or page links ('gh:5143074', 'lever:<uuid>', 'li:4495527473' ...)."""
+    out = set()
+    for t in texts:
+        for rx, tag in JOB_ID_RX:
+            for m in rx.finditer(str(t or '')):
+                out.add(f'{tag}:{next(g for g in m.groups() if g)}')
+    return out
+
+
+def _note_shown(seen, date, company, title, url):
+    if url:
+        for jid in job_ids(url):
+            seen.job_ids[jid] = max(seen.job_ids.get(jid, date or ''), date or '')
+        k = _url_key(url)
+        seen.add(k)
+        if date:
+            seen.last_url[k] = max(seen.last_url.get(k, date), date)
+        else:
+            seen.undated.add(k)
+    ct = _ct_key(company, title)
+    if ct:
+        seen.add_ct(ct)
+        if date:
+            seen.last_ct[ct] = max(seen.last_ct.get(ct, date), date)
+        else:
+            seen.undated_ct.add(ct)
+
+
+def seen_verdict(seen, urls, company, title):
+    """('applied', None) | ('shown', last date or None) | (None, None) for one role."""
+    keys = [_url_key(u) for u in urls if u]
+    ct = _ct_key(company, title)
+    applied_ct = getattr(seen, 'applied_ct', set())
+    if any(k in getattr(seen, 'applied_urls', ()) for k in keys) or _ct_match(ct, applied_ct):
+        return 'applied', None
+    hit = [k for k in keys if k in seen]
+    ct_hit = _ct_match(ct, getattr(seen, 'ct', ()))
+    if not hit and not ct_hit:
+        return None, None
+    lu, lc = getattr(seen, 'last_url', {}), getattr(seen, 'last_ct', {})
+    if any(k in getattr(seen, 'undated', ()) or k not in lu for k in hit) or \
+            (ct_hit and ct and any(c == ct[0] and _title_match(ct[1], t) for c, t in getattr(seen, 'undated_ct', ()))):
+        return 'shown', None
+    dates = [lu[k] for k in hit] + [d for (c, t), d in lc.items() if ct and c == ct[0] and _title_match(ct[1], t)]
+    return 'shown', (max(dates) if dates else None)
+
+
+def seen_blocks(seen, urls, company, title, posted, ids=()):
+    """(blocked, repost_label). Blocked when Ben applied, or the role was shown before and the posting's own date
+    is not after the last day it was shown."""
+    if seen is None:
+        return False, None
+    if not hasattr(seen, 'last_url'):            # a plain URL set (older callers / tests)
+        keys = [_url_key(u) for u in urls if u]
+        return (any(k in seen for k in keys) or _ct_match(_ct_key(company, title), getattr(seen, 'ct', ()))), None
+    kind, last = seen_verdict(seen, urls, company, title)
+    if kind is None:
+        return False, None
+    if kind == 'applied':
+        return True, None
+    # a repost is a new listing (a URL / job id never shown before) for the same company + title, dated at least
+    # REPOST_MIN_DAYS after the last showing. The same listing with a refreshed date (aggregators bump dates) and a
+    # cross-post of the same role a few days later on another board stay out.
+    if any(_url_key(u) in seen for u in urls if u):
+        return True, None
+    if set(ids) & set(getattr(seen, 'job_ids', {})) or job_ids(*urls) & set(getattr(seen, 'job_ids', {})):
+        return True, None      # the same employer job id, re-listed by an aggregator
+    p = _posted_iso(posted)
+    if last and p and (to_date(p) - to_date(last)).days >= REPOST_MIN_DAYS:
+        return False, f'Reposted {day_month(to_date(p))} (last shown {day_month(to_date(last))})'
+    return True, None
+
+
+REPOST_MIN_DAYS = 7
+
+
+def apply_ledger(run, seen, fetch=None):
+    """Final no-repeat pass over every section of today's page. Removes roles shown before (unless reposted),
+    labels reposts, records the removed ones in run['repeats_removed']. A repost candidate's posting is opened
+    (enrich.py, cached) and its employer / ATS job links compared with every job id shown before, so an aggregator
+    re-listing of the same job id is not mistaken for a repost. Returns a note."""
+    removed = []
+    today = run.get('run_date') or today_eat()
+    if fetch is None and os.environ.get('BRIEFING_SKIP_ENRICH') != '1':
+        en = _enricher()
+        cache = en._load_cache()
+        fetch = lambda u, d, h: en.enrich(u, d, hint_company=h, cache=cache)   # noqa: E731
+    else:
+        en = None
+
+    def page(j):
+        """(ids, posted, readable) from the candidate's posting page; readable None when not opened (no fetcher)."""
+        if not fetch or not j.get('url'):
+            return (), j.get('posted'), None
+        try:
+            r = fetch(j['url'], today, _clean_company(j.get('company')) or None)
+        except Exception:   # noqa: BLE001
+            return (), j.get('posted'), False
+        if r.get('status') == 'failed':
+            return (), j.get('posted'), False
+        return job_ids(*(r.get('ats_links') or []), r.get('apply_url') or ''), r.get('posted') or j.get('posted'), True
+
+    def keep(lst, sec):
+        out = []
+        for j in lst or []:
+            if not isinstance(j, dict):
+                out.append(j)
+                continue
+            urls = _feed_urls(j) if sec == 'feed' else [j.get('url')]
+            blocked, label = seen_blocks(seen, urls, j.get('company'), j.get('title'), j.get('posted'))
+            if label:          # repost candidate: confirm on the posting page (its own date, same employer job id?)
+                ids, posted, readable = page(j)
+                if readable is False:
+                    blocked, label = True, None     # repost not confirmed: the posting page could not be opened
+                else:
+                    blocked, label = seen_blocks(seen, urls, j.get('company'), j.get('title'), posted, ids=ids)
+            if blocked:
+                kind, last = seen_verdict(seen, urls, j.get('company'), j.get('title'))
+                removed.append(dict(section=sec, company=j.get('company') or '', title=j.get('title') or '',
+                                    url=j.get('url') or '', last_shown=last or ('applied' if kind == 'applied' else 'earlier')))
+                continue
+            if label:
+                j['reposted'] = label
+            else:
+                j.pop('reposted', None)
+            out.append(j)
+        return out
+    run['jobs'] = keep(run.get('jobs'), 'card')
+    for i, j in enumerate(run['jobs'], 1):
+        j['rank'] = i
+    lj = run.get('local_jobs')
+    if lj and lj.get('status') == 'ok':
+        lj['jobs'] = keep(lj.get('jobs'), 'kenya')
+    if isinstance(run.get('feed_jobs'), list):
+        run['feed_jobs'] = keep(run['feed_jobs'], 'feed')
+    n_drop = len(run.get('dropped') or [])
+    run['dropped'] = [j for j in run.get('dropped') or []
+                      if not seen_blocks(seen, [j.get('url')], j.get('company'), j.get('title'), j.get('posted'))[0]]
+    run['repeats_removed'] = removed
+    if en is not None:
+        en.save_cache(cache)
+    reposts = [j for j in (run.get('jobs') or []) + ((lj or {}).get('jobs') or []) + (run.get('feed_jobs') or [])
+               if isinstance(j, dict) and j.get('reposted')]
+    return (f'no repeats: removed {len(removed)} role(s) shown in an earlier briefing or applied to'
+            + (': ' + '; '.join(f'{x["company"]} {x["title"]} ({x["section"]}, last shown {x["last_shown"]})' for x in removed) if removed else '')
+            + f'; {n_drop - len(run["dropped"])} repeat dropped row(s) removed; {len(reposts)} repost(s) kept')

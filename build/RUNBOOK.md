@@ -258,6 +258,47 @@ that Chrome, retries once, and writes `state/myjobmag_personalized_YYYY-MM-DD.js
 `attach_local_jobs` re-runs it if today's file is missing/failed and the page shows a bold warning
 at the top if the feed still can't be read. If you see that warning, tell Ben first.
 
+### No repeats: the shown-roles ledger (added 2026-12-01; replaces the "no exceptions" rule below)
+Ben, 1 Dec: "make sure no jobs are listed again once listed in a briefing, unless reposted by the recruiter."
+`data/shown_ledger.json` lists every role any published briefing showed (remote cards, Roles in Nairobi rows,
+From your feeds rows, dropped rows) with the dates it was shown. It was backfilled from every run JSON and every
+archive page since 7 Oct 2026 (`build_ledger` parses the published HTML too) and `publish_run.py` rewrites it on
+every build dated today (`write_ledger`). `already_surfaced` merges it with `applied_log.csv` and
+`reviewed_jobs.txt` (dated by the `# surfaced in briefing D` headers). Matching: normalised posting URL, employer /
+ATS job id (greenhouse, Canonical careers, Lever, Ashby, Workable, SmartRecruiters, LinkedIn job ids; `job_ids`),
+or normalised company + title.
+- A role shown before is left out of **every** section (`exclude_surfaced`, `attach_unchecked_new`,
+  `attach_kenya_board_leads`, `filter_feed_jobs`, and a final `apply_ledger` pass after `drop_expired`), Evergreen
+  roles included. Removed roles are listed in the run's `repeats_removed` (section, company, title, url, last shown).
+- **Recruiter repost exception:** a new listing (URL and job id never shown) for the same company + title whose own
+  posting date is at least 7 days (`REPOST_MIN_DAYS`) after the last showing. `apply_ledger` opens the posting
+  (enrich.py, cached) to confirm: its date is used, its employer job links are compared with every job id shown
+  before (an aggregator re-listing of the same job id is not a repost), and an unreadable page means "not
+  confirmed", so the role stays out. A confirmed repost stays, labelled "Reposted D Month (last shown D Month)".
+  The same listing with a refreshed date is never a repost.
+- Roles Ben applied to (`applied_log.csv`) never come back, reposted or not.
+- "No longer listed since" and the dropped appendix work as before.
+- Tests: `LedgerTest` in `tests/test_briefing_checks.py`.
+
+### Fit and Gaps from the posting (added 2026-12-01)
+Ben, 1 Dec: "it should tell me WHY it's a good fit for me and why a gap exists." `explain_fit` (after `apply_ledger`)
+opens every entry's posting (enrich.py `jd`: JSON-LD description, LinkedIn description block, `<main>`, page body;
+cached in `state/enrich_cache.json`) and `fit_reasons.reasons()` compares what the posting asks for with
+`/workspace/job-search-plus/config/ben_profile.json` (repo copy `build/ben_profile.json`; edit both): stated
+skills (each with where Ben has it, or the note on why he lacks it), years asked, degree / diploma / postgraduate,
+student-only wording, "no internship since graduating" bars, public-service grade requirements and certifications.
+- Fit example: "Wants Python, LLMs, AI agents and data analysis: matches Kwara APIs and the SACCO loan pipeline;
+  Agentic AI Workflow Engine ...". Gaps example: "Asks 3+ years of experience: you have about 1 year (...). Wants
+  Spark / big data (not on your CV)."
+- A posting that cannot be opened or has under 300 characters of description gets "Not assessed: <exact reason>".
+- Hand-written card `fit`/`gaps` that are not filter boilerplate are kept. Local-jobs and feed notes come from
+  upstream title screens, so both lines are always rebuilt (the upstream note is kept as `source_fit_note`).
+  Generated lines carry `fit_source`/`gap_source` = `posting` and are rebuilt on every build.
+- Every remote card, Kenya card, Roles in Nairobi row and feed row shows a **Fit** and a **Gaps** line.
+  `validate_run` (runs from 2026-12-01) and `verify_run` fail the build when any of them is empty or matches
+  `fit_reasons.GENERIC` ("passed the Kenya board filters", "target-role title", "read the posting before
+  applying", "not opened on the employer page", "matched keywords" ...). Never write those phrases.
+
 ### Never resurface a role (added 2026-10-14, tightened 2026-11-26)
 When the run is dated today, `publish_run.py` drops every remote job, dropped-list entry and Kenya
 job whose URL (normalised) or company + title is in `/workspace/job-search-plus/state/reviewed_jobs.txt`,
@@ -265,7 +306,7 @@ job whose URL (normalised) or company + title is in `/workspace/job-search-plus/
 (`briefing_lib.already_surfaced` / `exclude_surfaced`), then renumbers ranks. After a successful push
 it appends every URL it showed to `reviewed_jobs.txt` (feed roles included) under
 `# surfaced in briefing YYYY-MM-DD` (lines tagged with today's date are ignored on a same-day rebuild).
-There are **no exceptions**: feed roles shown before are left out with "shown in an earlier briefing",
+The only exception (2026-12-01) is a confirmed recruiter repost (see "No repeats" above). Feed roles shown before are left out with "shown in an earlier briefing",
 and `surfaced_exemptions` is ignored (don't write it; it is reported as `exemptions_ignored`).
 micro1 roles with the same qualifier title (e.g. "Software Engineer (GitHub Contributor)") within 30
 days count as the same role. When shortlisting, skip these URLs up front so the page isn't left short;

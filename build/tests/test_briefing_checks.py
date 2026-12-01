@@ -452,3 +452,171 @@ class RemoteFirstTest(unittest.TestCase):
             job('IT Support Officer', 'Pesapal', 'https://p/1', location_as_stated='Kampala, Uganda')])
         bl.classify_kenya(r)
         self.assertEqual({j['company']: bool(j.get('local')) for j in r['jobs']}, {'Canonical': False, 'Pesapal': True})
+
+
+# ---------------------------------------------------------------- 2026-12-01: Fit/Gaps from the posting, no repeats
+import fit_reasons  # noqa: E402
+
+JD_FASTAPI = ("We are hiring a Backend Engineer. Requirements: 3+ years of professional experience building APIs. "
+              "Strong Python and FastAPI. PostgreSQL in production. Experience with Kubernetes and AWS. "
+              "Bachelor's degree in Computer Science or a related field. Nice to have: Terraform. " * 2)
+
+
+class FitReasonsTest(unittest.TestCase):
+    def test_reasons_cite_the_postings_requirements_and_the_cv(self):
+        fit, gaps = fit_reasons.reasons('Backend Engineer', JD_FASTAPI)
+        self.assertIn('FastAPI', fit)
+        self.assertIn('PostgreSQL', fit)
+        self.assertRegex(fit, r'wallet|Kwara')
+        self.assertIn('3+ years', gaps)
+        self.assertIn('about 1 year', gaps)
+        self.assertIn('Kubernetes', gaps)
+        self.assertIn('AWS', gaps)
+        self.assertFalse(fit_reasons.is_generic(fit) or fit_reasons.is_generic(gaps))
+
+    def test_short_or_missing_description_is_not_assessed(self):
+        fit, gaps = fit_reasons.reasons('Engineer', 'Apply now.')
+        self.assertTrue(fit.startswith('Not assessed'))
+        fit, gaps = fit_reasons.not_assessed('HTTP Error 403: Forbidden')
+        self.assertIn('HTTP Error 403', fit)
+        self.assertIn('HTTP Error 403', gaps)
+
+    def test_generic_filter_text_is_detected(self):
+        for t in ('Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.',
+                  'Seniority and duties not summarised automatically; read the posting before applying.',
+                  'Passed automated filters (posted in the last 7 days, target-role title).', '', None, 'Gaps'):
+            self.assertTrue(fit_reasons.is_generic(t), t)
+        self.assertFalse(fit_reasons.is_generic('Wants FastAPI + PostgreSQL: matches the wallet ledger.'))
+
+    def test_explain_fit_replaces_boilerplate_keeps_hand_written_and_posting_notes(self):
+        gen = job('Backend Engineer', 'Acme', 'https://e.com/a', fit='Passed the Kenya board filters (target-role title).',
+                  gaps='The posting places this role in Kampala, Uganda, not Kenya; check before applying. '
+                       'Experience asked not read automatically; read the posting before applying.')
+        hand = job('AI Orchestrator', 'Circus', 'https://e.com/h', fit='Agent orchestration, like his workflow engine.',
+                   gaps='Freelance contract.')
+        dead = job('Data Analyst', 'Gone', 'https://e.com/d', fit='Passed the Kenya board filters.', gaps='')
+        row = dict(title='Backend Engineer', company='Beta', url='https://e.com/l', fit_note='matches his n8n pipelines')
+        run = base_run(run_date='2026-12-01', jobs=[gen, hand, dead],
+                       local_jobs={'status': 'ok', 'date': '2026-12-01', 'jobs': [row]}, feed_jobs=[])
+        fetch = _fake_fetch({'https://e.com/a': {'status': 'ok', 'jd': JD_FASTAPI},
+                             'https://e.com/l': {'status': 'ok', 'jd': JD_FASTAPI}})
+        bl.explain_fit(run, fetch=fetch, today='2026-12-01')
+        self.assertIn('FastAPI', gen['fit'])
+        self.assertIn('Kampala, Uganda', gen['gaps'])
+        self.assertNotIn('read the posting', gen['gaps'])
+        self.assertEqual((hand['fit'], hand['gaps']), ('Agent orchestration, like his workflow engine.', 'Freelance contract.'))
+        self.assertIn('HTTP 503 after retries', dead['fit'])
+        self.assertIn('FastAPI', row['fit_note'])
+        self.assertIn('Kubernetes', row['gap_note'])
+        self.assertEqual(row['source_fit_note'], 'matches his n8n pipelines')
+        self.assertEqual(bl.validate_fit_reasons(run), [])
+        # a rebuild regenerates the generated lines and does not duplicate the posting notes
+        bl.explain_fit(run, fetch=fetch, today='2026-12-01')
+        self.assertEqual(gen['gaps'].count('Kampala'), 1)
+
+    def test_validate_blocks_generic_reasons_from_1_dec(self):
+        bad = job('X', 'Y', 'https://e.com/x', fit='Passed the Kenya board filters.', gaps='')
+        self.assertTrue(bl.validate_fit_reasons(base_run(run_date='2026-12-01', jobs=[bad])))
+        self.assertEqual(bl.validate_fit_reasons(base_run(run_date='2026-11-30', jobs=[bad])), [])
+        row = dict(title='T', company='C', url='https://e.com/r', fit_note='Wants Python: matches Kwara.')
+        errs = bl.validate_fit_reasons(base_run(run_date='2026-12-01', local_jobs={'status': 'ok', 'jobs': [row]}))
+        self.assertTrue(any('gap_note' in e for e in errs))
+
+    def test_rendered_entries_show_fit_and_gaps(self):
+        card = job('Backend Engineer', 'Acme', 'https://e.com/k', local=True, fit='Wants Python: matches Kwara.',
+                   gaps='Asks 3+ years of experience: you have about 1 year.', reposted='Reposted 1 December (last shown 9 October)')
+        row = dict(title='QA Engineer', company='Beta', url='https://e.com/q', fit_note='Wants testing: matches the UAT loan simulator.',
+                   gap_note='Wants Java (not on your CV).')
+        run = bl.normalise_run(base_run(run_date='2026-12-01', jobs=[card], local_jobs={'status': 'ok', 'date': '2026-12-01', 'sources_checked': ['BrighterMonday'], 'jobs': [row]}))
+        page = bl.render_run_page(run, None, '', archived=False)
+        self.assertIn('Asks 3+ years of experience', page)
+        self.assertIn('Wants Java (not on your CV).', page)
+        self.assertIn('Reposted 1 December (last shown 9 October)', page)
+
+
+class LedgerTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = d = self.tmp.name
+        os.makedirs(os.path.join(d, 'data', 'runs'))
+        os.makedirs(os.path.join(d, 'archive', '2026-10-09'))
+        old = bl.normalise_run(base_run(run_date='2026-10-09', jobs=[
+            job('Python Software Engineer - Ubuntu Hardware Certification Team', 'Canonical', 'https://job-boards.greenhouse.io/canonical/jobs/3658005')]))
+        # an archive page with no run JSON: the ledger reads the published HTML too
+        with open(os.path.join(d, 'archive', '2026-10-09', 'index.html'), 'w') as f:
+            f.write(bl.render_run_page(old, None, '../../', archived=True))
+        self.log = os.path.join(d, 'applied.csv')
+        with open(self.log, 'w') as f:
+            f.write('date,title,company,url,status\n2026-11-03,Software QA Intern,BURN,https://e.com/burn-qa,submitted\n')
+        with open(os.path.join(d, 'reviewed.txt'), 'w') as f:
+            f.write('# surfaced in briefing 2026-11-20\nhttps://e.com/seen-20\n')
+        self.old = bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH
+        bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = self.log, os.path.join(d, 'reviewed.txt')
+
+    def tearDown(self):
+        bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = self.old
+        self.tmp.cleanup()
+
+    def test_archive_page_backfills_the_ledger(self):
+        roles = bl.build_ledger(self.repo)
+        self.assertTrue(any(r['company'] == 'Canonical' and r['dates'] == ['2026-10-09'] for r in roles.values()))
+        self.assertEqual(bl.write_ledger(self.repo, '2026-12-01'), len(roles))
+        self.assertTrue(os.path.exists(os.path.join(self.repo, bl.LEDGER_REL)))
+        self.assertEqual(len(bl.build_ledger(self.repo)), len(roles))     # idempotent merge
+
+    def test_shown_role_is_blocked_unless_reposted_after_the_last_showing(self):
+        seen = bl.already_surfaced(self.repo, '2026-12-01')
+        t = 'Python Software Engineer - Ubuntu Hardware Certification Team'
+        # same company + title, different board URL, posting dated before the last showing: a repeat
+        self.assertEqual(bl.seen_blocks(seen, ['https://brightermonday.co.ke/x'], 'Canonical', t, '2026-10-01'), (True, None))
+        self.assertEqual(bl.seen_blocks(seen, ['https://brightermonday.co.ke/x'], 'Canonical', t, ''), (True, None))
+        blocked, label = bl.seen_blocks(seen, ['https://brightermonday.co.ke/x'], 'Canonical', t, '2026-12-01')
+        self.assertFalse(blocked)
+        self.assertEqual(label, 'Reposted 1 December (last shown 9 October)')
+        self.assertTrue(bl.seen_blocks(seen, ['https://e.com/seen-20'], 'Z', 'Role', '2026-11-10')[0])
+        # the same listing with a refreshed date is not a repost
+        self.assertTrue(bl.seen_blocks(seen, ['https://e.com/seen-20'], 'Z', 'Role', '2026-11-30')[0])
+        # a cross-post on another board a few days after the last showing is not a repost either
+        self.assertTrue(bl.seen_blocks(seen, ['https://other.board/x'], 'Canonical', t, '2026-10-12')[0])
+        # applied: never comes back, even with a newer posting date
+        self.assertTrue(bl.seen_blocks(seen, ['https://e.com/other'], 'BURN', 'Software QA Intern', '2026-12-01')[0])
+        self.assertEqual(bl.seen_blocks(seen, ['https://e.com/new'], 'New Co', 'New Role', '2026-12-01'), (False, None))
+
+    def test_apply_ledger_covers_every_section(self):
+        seen = bl.already_surfaced(self.repo, '2026-12-01')
+        t = 'Python Software Engineer - Ubuntu Hardware Certification Team'
+        run = base_run(run_date='2026-12-01',
+                       jobs=[job(t, 'Canonical', 'https://e.com/c1', posted='2026-09-30'), job('New Role', 'New Co', 'https://e.com/n')],
+                       local_jobs={'status': 'ok', 'jobs': [dict(title='Role', company='Z', url='https://e.com/seen-20', posted='2026-11-01')]},
+                       feed_jobs=[dict(title=t, company='Canonical', url='https://e.com/c2', posted='2026-12-01')])
+        note = bl.apply_ledger(run, seen)
+        self.assertEqual([j['company'] for j in run['jobs']], ['New Co'])
+        self.assertEqual(run['jobs'][0]['rank'], 1)
+        self.assertEqual(run['local_jobs']['jobs'], [])
+        self.assertEqual(run['feed_jobs'][0]['reposted'], 'Reposted 1 December (last shown 9 October)')
+        self.assertEqual(len(run['repeats_removed']), 2)
+        self.assertIn('removed 2 role(s)', note)
+
+    def test_today_is_not_its_own_repeat(self):
+        with open(os.path.join(self.repo, 'data', 'runs', '2026-12-01.json'), 'w') as f:
+            json.dump(base_run(run_date='2026-12-01', jobs=[job('Today Role', 'T Co', 'https://e.com/today')]), f)
+        bl.write_ledger(self.repo, '2026-12-01')
+        seen = bl.already_surfaced(self.repo, '2026-12-01')
+        self.assertFalse(bl.seen_blocks(seen, ['https://e.com/today'], 'T Co', 'Today Role', '2026-11-30')[0])
+        self.assertTrue(bl.seen_blocks(bl.already_surfaced(self.repo, '2026-12-02'), ['https://e.com/today'], 'T Co', 'Today Role', '2026-11-30')[0])
+
+    def test_aggregator_relisting_of_a_shown_job_id_is_not_a_repost(self):
+        seen = bl.already_surfaced(self.repo, '2026-12-01')
+        t = 'Python Software Engineer - Ubuntu Hardware Certification Team'
+        same = job(t, 'Canonical', 'https://fuzu.com/jobs/a', posted='2026-11-29')
+        new = job(t, 'Canonical', 'https://fuzu.com/jobs/b', posted='2026-11-29')
+        run = base_run(run_date='2026-12-01', jobs=[same, new])
+        fetch = _fake_fetch({'https://fuzu.com/jobs/a': {'status': 'verified', 'ats_links': ['canonical.com/careers/3658005']},
+                             'https://fuzu.com/jobs/b': {'status': 'verified', 'ats_links': ['canonical.com/careers/7777777']}})
+        dead = job(t, 'Canonical', 'https://himalayas.app/c', posted='2026-11-30')     # page unreadable: not confirmed
+        run['jobs'].append(dead)
+        bl.apply_ledger(run, seen, fetch=fetch)
+        self.assertEqual([j['url'] for j in run['jobs']], ['https://fuzu.com/jobs/b'])
+        self.assertEqual(len(run['repeats_removed']), 2)
+        self.assertEqual(run['jobs'][0]['reposted'], 'Reposted 29 November (last shown 9 October)')
+        self.assertEqual(bl.job_ids('https://job-boards.greenhouse.io/canonical/jobs/3658005'), {'gh:3658005'})
