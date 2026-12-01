@@ -2,7 +2,7 @@
 
 Run:  python3 -m unittest discover -s build/tests -v   (from the repo root; stdlib only)
 """
-import copy, datetime as dt, glob, json, os, sys, tempfile, unittest
+import copy, datetime as dt, glob, json, os, re, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -360,5 +360,64 @@ class FitSplitTest(unittest.TestCase):
                       job('Cloud Engineer', 'Onfon', 'https://a/3', local=True, fit_group='maybe', hand_checked='Posting checked 1 Dec'))
         page = bl.render_run_page(bl.normalise_run(r), None, '', False)
         k = page[page.index('id="kenya"'):]
-        self.assertLess(k.index('Strong fit'), k.index('<details class="fit-maybe">'))
-        self.assertLess(k.index('<details class="fit-maybe">'), k.index('Onfon'))
+        self.assertLess(k.index('Strong fit'), k.index('<details class="fit-maybe"'))
+        self.assertLess(k.index('<details class="fit-maybe"'), k.index('Onfon'))
+
+
+
+class ThreeSectionLayoutTest(unittest.TestCase):
+    """2026-12-01, Ben: exactly three sections; only the date and one bold line above them."""
+    def _run(self):
+        r = base_run(run_date='2026-12-01', jobs=[
+            job('Full Stack Developer', 'RemoteCo', 'https://r/1', location_as_stated='Remote (worldwide)', experience_months=12),
+            job('Python Engineer', 'RemoteCo2', 'https://r/2', location_as_stated='Remote', experience_months=48),
+            job('IT Support Officer', 'Pesapal', 'https://p/1', local=True, location_as_stated='Kampala, Uganda'),
+            job('Laravel Backend Engineer', 'Endelea Finance', 'https://e/1', local=True, experience_asked='Not stated on the posting')])
+        r['local_jobs'] = {'status': 'ok', 'date': '2026-12-01', 'sources_checked': ['linkedin'], 'errors': [],
+                           'jobs': [dict(title='AI & Automation Engineer', company='BURN', url='https://l/1', location='Nairobi'),
+                                    dict(title='Laravel Backend Engineer', company='Endelea Finance', url='https://e/1')]}
+        r['feed_jobs'] = [dict(title='Junior Software Developer', company='Adrian Group', url='https://f/1', source='Fuzu',
+                               experience_months=12)]
+        r['search_health'] = {'sources': [], 'coverage': [dict(source='Wellfound (browser)', read=70, total=892, unit='results', complete=False)]}
+        return bl.normalise_run(r)
+
+    def test_exactly_three_sections(self):
+        page = re.sub(r'(?s)<style>.*?</style>', '', bl.render_run_page(self._run(), None, '', False))
+        heads = re.findall(r'<h2[^>]*>(.*?)</h2>', page)
+        self.assertEqual(heads, list(bl.SECTION_HEADINGS))
+        for gone in ('No longer listed', 'Appendix: dropped roles', 'Roles in Nairobi', 'From your feeds', 'Sources and method'):
+            self.assertNotIn(gone, page)
+        top = page[page.index('<header class="masthead'):page.index('<main>')]
+        self.assertEqual(top.count('class="facts'), 1)
+        self.assertIn('Source problems: Wellfound 70 of 892 results', top)
+        self.assertIn('<details class="details">', page[page.index('</main>'):])
+
+    def test_kenya_merges_and_dedupes(self):
+        r = self._run()
+        k = bl.kenya_items(r)
+        self.assertEqual(sorted(c['company'] for c in k), ['Adrian Group', 'BURN', 'Endelea Finance', 'Pesapal'])
+        self.assertEqual([c['company'] for c in bl.remote_items(r)], ['RemoteCo', 'RemoteCo2'])
+        groups = {c['company']: c['fit_group'] for c in k}
+        self.assertEqual(groups['Endelea Finance'], 'strong')
+        self.assertEqual(groups['Adrian Group'], 'strong')
+        self.assertEqual(groups['Pesapal'], 'maybe')
+        page = bl.render_run_page(r, None, '', False)
+        kenya = page[page.index('id="kenya"'):page.index('id="news"')]
+        self.assertIn('Kampala, Uganda', kenya)
+
+    def test_message_format(self):
+        msg = bl.chat_summary(self._run(), None, 'https://benweru.github.io/morning-briefing/').splitlines()
+        self.assertTrue(msg[0].startswith('Source problems:'))
+        self.assertEqual(msg[1], 'https://benweru.github.io/morning-briefing/')
+        self.assertTrue(msg[2].startswith('Remote jobs open to Kenya: 2 (1 Strong fit). Top: RemoteCo Full Stack Developer'))
+        self.assertTrue(msg[3].startswith('Kenya jobs: 4 (2 Strong fit). Top:'))
+        self.assertTrue(any(l.startswith('Pulled ') for l in msg))
+
+
+class RemoteFirstTest(unittest.TestCase):
+    def test_canonical_on_a_kenyan_board_is_remote(self):
+        r = base_run(run_date='2026-12-01', jobs=[
+            job('Python Software Engineer', 'Canonical', 'https://www.brightermonday.co.ke/listings/x', local=True, location_as_stated='Kenya'),
+            job('IT Support Officer', 'Pesapal', 'https://p/1', location_as_stated='Kampala, Uganda')])
+        bl.classify_kenya(r)
+        self.assertEqual({j['company']: bool(j.get('local')) for j in r['jobs']}, {'Canonical': False, 'Pesapal': True})

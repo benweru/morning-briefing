@@ -546,3 +546,13 @@ post closed it on 12 Nov. Rules from now on:
   Any `complete: false` row is listed under "Source problems" at the top of the page and of the chat message.
 - Kenya board leads now also come from `job-search-plus/out/kenya-live-<date>.json` (LinkedIn Nairobi, MyJobMag and
   Fuzu, every page read, every posting opened).
+
+## Three-section page (added 2026-12-01, Ben on a call ~10:15 EAT: "I just need three sections... Don't overcomplicate it.")
+Runs dated 2026-12-01 or later render with `render_run_page_v3` (older archive pages keep their old layout):
+- Above section 1: the date and one bold line only (`top_line`): "Source problems: ..." when a source failed or was read partly, otherwise the coverage line.
+- **1. Remote jobs open to Kenya** (`remote_items`): run jobs with `local` false. Strong fit cards first, the rest in one collapsed "Maybe" list. Remote-first employers outside Kenya (`/workspace/job-search-plus/config/remote_first_employers.txt`, e.g. Canonical on BrighterMonday tagged "Kenya") go here unless the posting names a Kenyan town and the employer is not remote-first.
+- **2. Kenya jobs** (`kenya_items`): local job cards + the local search's rows (`local_jobs`, Grao) + From your feeds rows, deduplicated by URL and company + title. Local and feed rows are opened (`enrich_local_items`) for experience, deadline and student-only, then graded with the same `fit_group`. Kenyan employers with a posting outside Kenya (Pesapal, Kampala) stay here with that location on the card.
+- **3. Today in tech**: news groups as small h3 subheads in the one section.
+- No "No longer listed", appendix, Roles in Nairobi, Kenya board block, From your feeds or Sources and method sections. Dropped rows, method, sources, the run diff, Past briefings and the data link sit in one collapsed **Details** line in the footer.
+- `verify_run.py` (`check_run_page_v3`) checks: exactly these three h2s and three sections, one line above them, card counts and Strong/Maybe split per section, Maybe collapsed, stories and groups, dropped rows inside Details, removed headings absent, every link present and opening in a new tab.
+- Morning message (`chat_summary_v3`): source problems line (if any), link, "Remote jobs open to Kenya: N (S Strong fit). Top: ..." (1-2), "Kenya jobs: N (S Strong fit). Top: ...", "micro1: ..." when there are micro1 roles, the pulled/kept line, the coverage line.

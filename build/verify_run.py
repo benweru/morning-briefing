@@ -236,6 +236,58 @@ def verify(repo, date, shots=None):
                         'kenya': None if lj is None else (got['localJobs'] if lj.get('status') == 'ok' else 'not run'),
                         'feeds': None if fj is None else got['feedJobs']}
 
+            def check_run_page_v3(url, r, label):
+                # 2026-12-01: exactly three sections, one top line, Strong fit first, Maybe collapsed, Details at the bottom
+                load(url)
+                got = pg.evaluate('''() => ({
+                  h2: [...document.querySelectorAll('h2')].map(h => h.textContent.trim()),
+                  dateline: (document.querySelector('.dateline') || {}).textContent,
+                  topLines: document.querySelectorAll('.masthead .facts').length,
+                  remote: document.querySelectorAll('#jobs .job').length,
+                  remoteStrong: document.querySelectorAll('#jobs .fit-strong .job').length,
+                  remoteMaybe: document.querySelectorAll('#jobs details.fit-maybe .job').length,
+                  kenya: document.querySelectorAll('#kenya .job').length,
+                  kenyaStrong: document.querySelectorAll('#kenya .fit-strong .job').length,
+                  kenyaMaybe: document.querySelectorAll('#kenya details.fit-maybe .job').length,
+                  maybeOpen: [...document.querySelectorAll('details.fit-maybe')].some(x => x.open),
+                  stories: document.querySelectorAll('#news .story').length,
+                  groups: [...document.querySelectorAll('#news .news-group h3')].map(h => h.id.replace('news-', '')).join(','),
+                  dropped: document.querySelectorAll('footer details.details .dropped tbody tr').length,
+                  sections: document.querySelectorAll('main > section').length,
+                  hrefs: [...document.querySelectorAll('a[href^="http"]')].map(a => [a.getAttribute('href'), a.target, a.rel]),
+                  archiveLinks: [...document.querySelectorAll('a.archive-link')].map(a => a.href),
+                  body: document.body.innerText,
+                })''')
+                remote, kenya = bl.remote_items(r), bl.kenya_items(r)
+                check(got['h2'] == list(bl.SECTION_HEADINGS), f'{label}: section headings {got["h2"]}')
+                check(got['sections'] == 3, f'{label}: {got["sections"]} sections, want 3')
+                check(got['topLines'] == 1, f'{label}: {got["topLines"]} lines above section 1, want 1')
+                check(got['dateline'] == bl.long_date(bl.to_date(r['run_date'])), f'{label}: dateline {got["dateline"]}')
+                check(got['remote'] == len(remote), f'{label}: remote cards {got["remote"]} != {len(remote)}')
+                check(got['kenya'] == len(kenya), f'{label}: Kenya cards {got["kenya"]} != {len(kenya)}')
+                ns = lambda cs: sum(1 for c in cs if c.get('fit_group') == 'strong')
+                check(got['remoteStrong'] == ns(remote) and got['remoteMaybe'] == len(remote) - ns(remote), f'{label}: remote strong/maybe split wrong')
+                check(got['kenyaStrong'] == ns(kenya) and got['kenyaMaybe'] == len(kenya) - ns(kenya), f'{label}: Kenya strong/maybe split wrong')
+                check(not got['maybeOpen'], f'{label}: a Maybe list is open by default')
+                check(got['stories'] == r['counts']['stories'], f'{label}: stories {got["stories"]}')
+                exp_groups = ','.join(g for g in bl.NEWS_GROUPS if g in {x['id'] for x in r['news']['groups']})
+                check(got['groups'] == exp_groups, f'{label}: news groups {got["groups"]}')
+                check(got['dropped'] == len(r['dropped']), f'{label}: dropped rows {got["dropped"]}')
+                for gone in ('No longer listed', 'Appendix: dropped roles', 'Roles in Nairobi', 'Kenya-based roles from the job boards',
+                             'From your feeds', 'Sources and method', 'Not shown on the listing'):
+                    check(gone not in got['body'], f'{label}: removed text still on the page: {gone}')
+                hrefs = {h for h, _, _ in got['hrefs']}
+                want = [c['url'] for c in remote + kenya if c.get('url')] + [j['url'] for j in r['dropped'] if j.get('url')] \
+                    + [s['url'] for g in r['news']['groups'] for s in g['stories']]
+                missing = [u for u in want if u not in hrefs]
+                check(not missing, f'{label}: links missing for {missing}')
+                check(all(t == '_blank' and 'noopener' in rel for _, t, rel in got['hrefs']), f'{label}: an external link does not open in a new tab')
+                check(len(got['archiveLinks']) == 1 and got['archiveLinks'][0] == base + 'archive/', f'{label}: Past briefings link {got["archiveLinks"]}')
+                return {'headings': got['h2'], 'remote': got['remote'], 'remote_strong': got['remoteStrong'], 'kenya': got['kenya'],
+                        'kenya_strong': got['kenyaStrong'], 'stories': got['stories'], 'dropped': got['dropped'], 'links': len(got['hrefs'])}
+
+            if str(latest['run_date']) >= bl.LAYOUT3_FROM:
+                check_run_page = check_run_page_v3     # noqa: F811
             report['index'] = check_run_page(base, latest, 'index')
             report[f'archive/{date}/'] = check_run_page(base + f'archive/{date}/', run, f'archive/{date}')
 

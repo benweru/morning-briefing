@@ -1918,6 +1918,8 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .tier-head h3 { font-size: var(--fs-lg); color: var(--tier); }
 .kenya-cards h3 { font-size: var(--fs-lg); }
 .fit-head { font-size: var(--fs-md); margin: 1rem 0 .5rem; }
+.masthead-v3 .top-line { margin-top: var(--s-2); }
+.details summary { cursor: pointer; }
 .fit-maybe summary { cursor: pointer; font-size: var(--fs-md); margin: 1rem 0 .5rem; }
 .kenya-cards { margin-top: 1.5rem; }
 .tier-head .count { font-family: var(--font-sans); font-size: var(--fs-base); font-weight: 400; color: var(--ink-muted); margin-left: var(--s-1); }
@@ -2476,6 +2478,8 @@ def _kenya_cards_html(cards, d):
 
 
 def render_run_page(run, prev, root, archived):
+    if str(run.get('run_date') or '') >= LAYOUT3_FROM:       # 2026-12-01: three sections only
+        return render_run_page_v3(run, prev, root, archived)
     """One briefing page. root is the relative path to the site root ('' for index.html,
     '../../' for archive/YYYY-MM-DD/index.html)."""
     d = diff_runs(run, prev)
@@ -2678,6 +2682,8 @@ def render_run_page(run, prev, root, archived):
 
 def chat_summary(run, prev, live_url):
     """Plain-text morning message for chat: the remote shortlist, the Kenya jobs count and the link."""
+    if str(run.get('run_date') or '') >= LAYOUT3_FROM:
+        return chat_summary_v3(run, prev, live_url)
     d = diff_runs(run, prev)
     date = to_date(run['run_date'])
     diff = f'{len(d["new_ids"])} new, {len(d["gone"])} no longer listed' if d['prev_date'] else 'first briefing'
@@ -2883,12 +2889,38 @@ def kenya_reason(job, employers=None):
     return None
 
 
+REMOTE_FIRST_PATH = '/workspace/job-search-plus/config/remote_first_employers.txt'
+KENYA_TOWN = re.compile(KENYA_PLACE.pattern.replace(r'\bkenya\b|', '').replace(r'|^\s*ke\s*$|,\s*ke\s*$', ''), re.I)
+
+
+def remote_first_employers(path=None):
+    return kenya_employers(path or REMOTE_FIRST_PATH)
+
+
+def is_remote_first(job, remote_first=None):
+    """A remote-first employer outside Kenya whose posting names no Kenyan town or office (e.g. Canonical on
+    BrighterMonday, location 'Kenya'). Such roles belong in Remote jobs open to Kenya."""
+    remote_first = remote_first if remote_first is not None else remote_first_employers()
+    if not is_kenyan_employer(job.get('company'), remote_first) or is_kenyan_employer(job.get('company')):
+        return False
+    loc = ' '.join(str(job.get(k) or '') for k in ('location_as_stated', 'location'))
+    return not KENYA_TOWN.search(loc) or bool(re.search(r'\bremote\b|home[- ]based|anywhere', loc, re.I))
+
+
 def classify_kenya(run, employers=None):
     """Mark Kenya-located roles and Kenyan employers local=True so they render in the Kenya section. Remote roles
     that are merely open to Kenya stay where they are. Returns a short note."""
     employers = employers if employers is not None else kenya_employers()
     moved = []
+    rf = remote_first_employers()
     for j in run.get('jobs') or []:
+        if j.get('local') and is_remote_first(j, rf):
+            j['local'] = False
+            j['kenya_reason'] = None
+            if 'remote' not in (j.get('location_as_stated') or '').lower():
+                j['location_as_stated'] = f'{j.get("location_as_stated") or "Kenya"} (remote-first employer, no Kenyan office named)'
+            moved.append(f'{j.get("company")} {j.get("title")} (remote-first employer, to remote)')
+            continue
         if j.get('local'):
             continue
         why = kenya_reason(j, employers)
@@ -2896,7 +2928,7 @@ def classify_kenya(run, employers=None):
             j['local'] = True
             j['kenya_reason'] = why
             moved.append(f'{j.get("company")} {j.get("title")} ({why})')
-    return f'Kenya classification: moved {len(moved)} role(s) to the Kenya section' + (': ' + '; '.join(moved) if moved else '')
+    return f'Kenya classification: moved {len(moved)} role(s)' + (': ' + '; '.join(moved) if moved else '')
 
 
 def _enricher():
@@ -3163,3 +3195,279 @@ def coverage_line(run):
     extra = f'; {others} more API sources answered in full' if others and all(
         c.get('complete') for c in run['search_health']['coverage'] if isinstance(c, dict) and c.get('total') is None) else ''
     return 'Coverage: ' + ', '.join(bits) + (',' if tail.startswith(' all') else '') + tail + extra + '.'
+
+
+# ---------------------------------------------------------------- three-section layout (2026-12-01, Ben on a call ~10:15 EAT)
+# "I just need three sections": 1 Remote jobs open to Kenya, 2 Kenya jobs, 3 Today in tech. Above section 1 only the date
+# and one bold line (source problems, or coverage when nothing is partial). Kenya jobs merges the local search
+# (Roles in Nairobi), the Kenya board / careers cards and From your feeds, deduplicated. Each job section shows Strong fit
+# first and one collapsed Maybe list. Dropped roles, method and links sit in one collapsed Details line at the bottom.
+LAYOUT3_FROM = '2026-12-01'
+SECTION_HEADINGS = ('Remote jobs open to Kenya', 'Kenya jobs', 'Today in tech')
+
+
+def _item_card(j, source_label):
+    """A Kenya jobs card from a local-search or feed row (same keys as a run job)."""
+    title = _text(j.get('title')) or 'Untitled posting'
+    company = _clean_company(j.get('company')) or NOT_NAMED
+    c = dict(tier='stretch', local=True, url=j.get('url') or '', title=title, company=company,
+             location_as_stated=_text(j.get('location')) or 'Kenya', posted=_text(j.get('posted')) or 'Not stated',
+             salary_as_shown=_text(j.get('salary_as_shown')) or 'Not shown',
+             experience_asked=_text(j.get('experience_asked')) or 'Not stated on the listing',
+             fit=_text(j.get('fit_note')) or 'Listed by the Kenya search; title matches Ben\u2019s target roles.',
+             gaps=(f'Deadline {j["deadline"]}.' if _text(j.get('deadline')) else 'Read the posting for the deadline and experience asked.'),
+             found_via=source_label + (f' ({j["source"]})' if j.get('source') else ''),
+             verified=_text(j.get('verified')).rstrip('.') or f'listed by the {source_label[0].lower() + source_label[1:]} today, posting not opened',
+             experience_months=j.get('experience_months'), _item=True)
+    c['id'] = 'k-' + hashlib.sha1((c['url'] or title + company).encode()).hexdigest()[:12]
+    c['fit_group'] = fit_group(c)
+    return c
+
+
+def kenya_items(run):
+    """Everything Kenya-based, deduplicated by URL and by company + title: local=True job cards first, then the local
+    search's rows (local_jobs), then From your feeds rows. Strong fit first, keeping that order inside each group."""
+    out, urls, cts = [], set(), set()
+
+    def add(c):
+        k, ct = _url_key(c.get('url')), _ct_key(c.get('company'), c.get('title'))
+        if (k and k in urls) or (ct and _ct_loose(ct, cts)):
+            return
+        if k:
+            urls.add(k)
+        if ct:
+            cts.add(ct)
+        out.append(c)
+    for j in run.get('jobs') or []:
+        if j.get('local'):
+            j.setdefault('fit_group', fit_group(j))
+            add(j)
+    lj = run.get('local_jobs') or {}
+    for j in (lj.get('jobs') or []) if lj.get('status') == 'ok' else []:
+        add(_item_card(j, 'Kenya local search'))
+    for j in run.get('feed_jobs') if isinstance(run.get('feed_jobs'), list) else []:
+        add(_item_card(j, 'Your MyJobMag / Fuzu feed'))
+    out.sort(key=lambda c: 0 if c.get('fit_group') == 'strong' else 1)
+    return out
+
+
+def remote_items(run):
+    rows = [j for j in run.get('jobs') or [] if not j.get('local')]
+    for j in rows:
+        j.setdefault('fit_group', fit_group(j))
+    return sorted(rows, key=lambda j: 0 if j.get('fit_group') == 'strong' else 1)
+
+
+def top_line(run):
+    """The one bold line above section 1: source problems if any, else the coverage line."""
+    probs = [f'{x.get("name")} failed' for x in (run.get('search_health') or {}).get('sources') or []
+             if isinstance(x, dict) and x.get('ok') is False]
+    for c in (run.get('search_health') or {}).get('coverage') or []:
+        if isinstance(c, dict) and c.get('complete') is False:
+            frac = f'{c.get("read")} of {c.get("total")} {c.get("unit") or ""}'.strip() if c.get('total') is not None else 'partial'
+            probs.append(f'{c.get("source", "").split(" (")[0]} {frac}')
+    m = (run.get('local_jobs') or {}).get('mjm_personalised')
+    if m and not m.get('ok'):
+        probs.append('MyJobMag personalised feed not read')
+    lj = run.get('local_jobs') or {}
+    if lj and lj.get('status') != 'ok':
+        probs.append('Kenya local search did not run')
+    if probs:
+        return 'Source problems: ' + '; '.join(dict.fromkeys(probs)) + '.'
+    cl = coverage_line(run)
+    return cl.split(';')[0].rstrip('.') + '.' if cl else 'All sources answered.'
+
+
+def _cards_html(cards, d, sid, empty):
+    if not cards:
+        return f'\n      <p class="facts jobs-empty">{e(empty)}</p>'
+    strong = [j for j in cards if j.get('fit_group') == 'strong']
+    maybe = [j for j in cards if j.get('fit_group') != 'strong']
+    out = ''
+    if strong:
+        out += f"""
+      <h3 class="fit-head" id="{sid}-strong">Strong fit <span class="count">{len(strong)}</span></h3>
+      <ol class="jobs fit-strong" role="list">{''.join(_job_row(j, d['new_ids'], d['prev_date']) for j in strong)}
+      </ol>"""
+    else:
+        out += f'\n      <p class="facts">No Strong fit roles here today.</p>'
+    if maybe:
+        out += f"""
+      <details class="fit-maybe" id="{sid}-maybe">
+        <summary>Maybe <span class="count">{len(maybe)}</span></summary>
+        <ol class="jobs" role="list">{''.join(_job_row(j, d['new_ids'], d['prev_date']) for j in maybe)}
+        </ol>
+      </details>"""
+    return out
+
+
+def render_run_page_v3(run, prev, root, archived):
+    d = diff_runs(run, prev)
+    date = to_date(run['run_date'])
+    remote, kenya = remote_items(run), kenya_items(run)
+    groups = run['news']['groups']
+    order = list(NEWS_GROUPS)
+    news_html = []
+    for g in sorted(groups, key=lambda g: order.index(g['id'])):
+        lis = ''.join(f'''
+          <li class="story">
+            <h4 class="story-title"><a href="{e(s['url'])}" target="_blank" rel="noopener noreferrer">{e(s['title'])}{NEWTAB}</a></h4>
+            <p>{e(s['summary'])}</p>
+            <p><strong>Why it matters:</strong> {e(s['why'])}</p>
+            <p class="story-meta">{e(s['source'])}, {short_date(to_date(s['date']))}</p>
+          </li>''' for s in g['stories'])
+        news_html.append(f'''
+      <div class="news-group ng-{g['id']}">
+        <h3 id="news-{g['id']}">{e(NEWS_GROUPS[g['id']])}</h3>
+        <ol class="stories" role="list">{lis}
+        </ol>
+      </div>''')
+    drop_rows = ''.join(f'''
+            <tr>
+              <th scope="row"><a href="{e(j['url'])}" target="_blank" rel="noopener noreferrer">{e(j['title'])}{NEWTAB}</a></th>
+              <td data-label="Company">{e(j['company'])}</td>
+              <td data-label="Reason">{e(j['reason'])}</td>
+            </tr>''' for j in run['dropped'])
+    archive_href = f'{root}archive/'
+    data_href = f'{root}data/runs/{run["run_date"]}.json'
+    latest = f' <a href="{root or "./"}">Latest briefing</a> \u00b7' if archived else ''
+    return _head(f'Ben\u2019s Morning Briefing \u2014 {full_date(date)}',
+                 'Remote jobs open to Kenya, Kenya jobs and today in tech, matched to Ben Maina\u2019s CV.') + f'''
+<a class="skip-link" href="#jobs">Skip to jobs</a>
+
+<header class="masthead masthead-v3">
+  <div class="wrap">
+    <h1 class="visually-hidden">Ben\u2019s Morning Briefing</h1>
+    <p class="dateline">{long_date(date)}</p>
+    <p class="facts top-line"><strong>{e(top_line(run))}</strong></p>
+  </div>
+</header>
+
+<main>
+  <section id="jobs" class="section section-jobs" data-section="jobs" aria-labelledby="jobs-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Part one</p>
+        <h2 id="jobs-heading">{SECTION_HEADINGS[0]}</h2>
+        <p>{plural(len(remote), "role")}: remote, and the employer is not based in Kenya.</p>
+      </header>{_cards_html(remote, d, 'remote', 'No new remote roles passed the checks today.')}
+    </div>
+  </section>
+
+  <section id="kenya" class="section section-local" data-section="local" aria-labelledby="kenya-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Part two</p>
+        <h2 id="kenya-heading">{SECTION_HEADINGS[1]}</h2>
+        <p>{plural(len(kenya), "role")}: based in Kenya or posted by a Kenyan employer (the card shows the posting\u2019s own location).</p>
+      </header>{_cards_html(kenya, d, 'kenya', 'No new Kenya roles passed the checks today.')}
+    </div>
+  </section>
+
+  <section id="news" class="section section-news" data-section="news" aria-labelledby="news-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Part three</p>
+        <h2 id="news-heading">{SECTION_HEADINGS[2]}</h2>
+      </header>{''.join(news_html)}
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer details-line">
+  <div class="wrap">
+    <details class="details">
+      <summary>Details</summary>
+      <p>{e(run['method']['filtering_summary'])}</p>
+      <p>Job sources: {e(join_and(run['sources']['jobs']))}. News sources: {e(join_and(run['sources']['news']))}.</p>
+      <p>{_diff_line(d)}</p>
+      <table class="dropped">
+        <caption>{len(run['dropped'])} roles reviewed and dropped</caption>
+        <thead><tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Reason</th></tr></thead>
+        <tbody>{drop_rows}
+        </tbody>
+      </table>
+      <p>{latest} <a href="{archive_href}" class="archive-link">Past briefings</a> \u00b7 This run\u2019s data: <a href="{data_href}">{run['run_date']}.json</a></p>
+    </details>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
+def chat_summary_v3(run, prev, live_url):
+    """Morning message for the three-section page."""
+    remote, kenya = remote_items(run), kenya_items(run)
+    lines = []
+    tl = top_line(run)
+    if tl.startswith('Source problems'):
+        lines.append(tl)
+    lines.append(live_url)
+
+    def top(cards):
+        s = [c for c in cards if c.get('fit_group') == 'strong'] or cards
+        return join_and([f'{c["company"]} {c["title"]}' for c in s[:2]])
+    n_rs = sum(1 for c in remote if c.get('fit_group') == 'strong')
+    n_ks = sum(1 for c in kenya if c.get('fit_group') == 'strong')
+    lines.append(f'Remote jobs open to Kenya: {len(remote)} ({n_rs} Strong fit)' + (f'. Top: {top(remote)}.' if remote else '.'))
+    lines.append(f'Kenya jobs: {len(kenya)} ({n_ks} Strong fit)' + (f'. Top: {top(kenya)}.' if kenya else '.'))
+    m1 = [c for c in remote + kenya if 'micro1' in (c.get('found_via') or '').lower() or 'micro1' in (c.get('company') or '').lower()]
+    if m1:
+        lines.append('micro1: ' + join_and([c['title'] for c in m1]) + '.')
+    h = run.get('search_health') or {}
+    lines.append(f'Pulled {h.get("pulled", 0)} remote postings, {h.get("kept_after_filters", 0)} fit after filters; '
+                 f'{len(remote)} remote and {len(kenya)} Kenya roles on the page.')
+    cl = coverage_line(run)
+    if cl:
+        lines.append(cl)
+    return '\n'.join(lines)
+
+
+def enrich_local_items(run, fetch=None):
+    """Open the posting of each local-search and feed row (Kenya jobs) for experience asked, deadline and company,
+    so they can be Strong fit too. Rows open only to current students move to dropped. Returns a note."""
+    lj = run.get('local_jobs') or {}
+    rows = [('local', j) for j in ((lj.get('jobs') or []) if lj.get('status') == 'ok' else [])]
+    rows += [('feed', j) for j in (run.get('feed_jobs') if isinstance(run.get('feed_jobs'), list) else [])]
+    rows = [(k, j) for k, j in rows if isinstance(j, dict) and j.get('url')]
+    if not rows or os.environ.get('BRIEFING_SKIP_ENRICH') == '1':
+        return 'local rows: not opened'
+    if fetch is None:
+        en = _enricher(); cache = en._load_cache()
+        fetch = lambda u, d, h: en.enrich(u, d, hint_company=h, cache=cache)   # noqa: E731
+    else:
+        en = cache = None
+    today = run.get('run_date')
+    n_ok = n_student = 0
+    drop_ids = set()
+    for kind, j in rows:
+        r = fetch(j['url'], today, _clean_company(j.get('company')) or None)
+        if r.get('status') not in ('verified', 'no_company'):
+            continue
+        n_ok += 1
+        j['verified'] = f'posting page opened {today} over plain HTTP'
+        req = requirement_facts(j.get('title'), r.get('text'), r.get('experience_months'))
+        if req.get('experience_months') is not None:
+            j['experience_months'] = req['experience_months']
+            j['experience_asked'] = r.get('experience') or f'{req["experience_months"] / 12:g} years (from the posting text)'
+        if r.get('deadline') and not j.get('deadline'):
+            j['deadline'] = r['deadline']
+        if not _clean_company(j.get('company')) and r.get('company'):
+            j['company'] = r['company']
+        if req.get('student_only'):
+            n_student += 1
+            drop_ids.add(id(j))
+            run.setdefault('dropped', []).append(dict(
+                url=j['url'], title=j.get('title') or '', company=j.get('company') or NOT_NAMED,
+                location_as_stated=j.get('location') or 'Kenya', posted=j.get('posted'),
+                reason='Not eligible: open only to current students (internship or attachment); Ben has graduated.',
+                reason_code='requirement', found_via='Kenya local search', verified='Posting page opened today.'))
+    if drop_ids:
+        if lj.get('status') == 'ok':
+            lj['jobs'] = [j for j in lj['jobs'] if id(j) not in drop_ids]
+        if isinstance(run.get('feed_jobs'), list):
+            run['feed_jobs'] = [j for j in run['feed_jobs'] if id(j) not in drop_ids]
+    if en is not None:
+        en.save_cache(cache)
+    return f'local rows: {n_ok} of {len(rows)} postings opened, {n_student} student-only moved to dropped'
