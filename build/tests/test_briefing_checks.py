@@ -306,3 +306,34 @@ class CoverageReportingTest(unittest.TestCase):
             r = base_run(run_date='2026-12-01')
             note = bl.attach_coverage(r, p)
             self.assertIn('1 partial', note)
+
+
+class FitSplitTest(unittest.TestCase):
+    def _run(self, *jobs):
+        return base_run(run_date='2026-12-01', jobs=[dict(j) for j in jobs])
+
+    def test_strong_maybe_and_student_drop(self):
+        r = self._run(job('Junior Software Developer', 'Adrian Group', 'https://a/1', local=True, tier='stretch', experience_months=24),
+                      job('Full Stack Developer', 'X', 'https://a/2', local=True, tier='stretch', experience_months=12),
+                      job('Cloud Engineer', 'Onfon', 'https://a/3', local=True, tier='stretch'),
+                      job('Python Developer', 'Y', 'https://a/4', local=True, tier='stretch', experience_months=48),
+                      job('Attachment/ Internship- ICT', 'KRA', 'https://a/5', local=True, tier='stretch'),
+                      job('Data Science Intern', 'Diageo', 'https://a/6', local=True, tier='stretch', student_only=True))
+        note = bl.split_fit(r)
+        groups = {j['company']: j['fit_group'] for j in r['jobs']}
+        self.assertEqual(groups, {'Adrian Group': 'strong', 'X': 'strong', 'Onfon': 'maybe', 'Y': 'maybe'}, note)
+        self.assertEqual([j['fit_group'] for j in r['jobs']], ['strong', 'strong', 'maybe', 'maybe'])
+        self.assertEqual(sum('current students' in d['reason'] for d in r['dropped']), 2)
+
+    def test_student_text_detection(self):
+        self.assertTrue(bl.requirement_facts('ICT Intern', 'Applicants must be currently enrolled in a university.')['student_only'])
+        self.assertIsNone(bl.requirement_facts('Graduate Intern', 'Open to graduates who completed their degree in 2025.')['student_only'])
+        self.assertEqual(bl.requirement_facts('Dev', 'At least 3 years of relevant experience in Python.')['experience_months'], 36)
+
+    def test_maybe_is_collapsed_in_kenya_section(self):
+        r = self._run(job('Full Stack Developer', 'X', 'https://a/2', local=True, fit_group='strong', hand_checked='Posting checked 1 Dec'),
+                      job('Cloud Engineer', 'Onfon', 'https://a/3', local=True, fit_group='maybe', hand_checked='Posting checked 1 Dec'))
+        page = bl.render_run_page(bl.normalise_run(r), None, '', False)
+        k = page[page.index('id="kenya"'):]
+        self.assertLess(k.index('Strong fit'), k.index('<details class="fit-maybe">'))
+        self.assertLess(k.index('<details class="fit-maybe">'), k.index('Onfon'))

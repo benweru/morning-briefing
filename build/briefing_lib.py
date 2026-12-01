@@ -1917,6 +1917,8 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .tier-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-2) 0 var(--s-3) var(--s-3); border-left: 6px solid var(--tier); border-bottom: 2px solid var(--tier); }
 .tier-head h3 { font-size: var(--fs-lg); color: var(--tier); }
 .kenya-cards h3 { font-size: var(--fs-lg); }
+.fit-head { font-size: var(--fs-md); margin: 1rem 0 .5rem; }
+.fit-maybe summary { cursor: pointer; font-size: var(--fs-md); margin: 1rem 0 .5rem; }
 .kenya-cards { margin-top: 1.5rem; }
 .tier-head .count { font-family: var(--font-sans); font-size: var(--fs-base); font-weight: 400; color: var(--ink-muted); margin-left: var(--s-1); }
 .tier-head p { font-size: var(--fs-sm); color: var(--ink-muted); }
@@ -2453,6 +2455,13 @@ KENYA_CARDS_IN_SECTION_FROM = '2026-12-01'
 
 
 def _kenya_cards_html(cards, d):
+    if any('fit_group' in j for j in cards):
+        rows = _fit_split_html(cards, d, 'kenya-cards')
+        return f'''
+      <section class="kenya-cards" aria-labelledby="kenya-cards-heading">
+        <h3 id="kenya-cards-heading">Kenya-based roles from the job boards and careers pages <span class="count">{len(cards)}</span></h3>
+        <p>Roles located in Kenya or posted by Kenyan employers, best fits first. Each card was opened on its own posting page unless it says Unchecked.</p>{rows}
+      </section>'''
     rows = ''.join(_job_row(j, d['new_ids'], d['prev_date']) for j in cards)
     return f'''
       <section class="kenya-cards" aria-labelledby="kenya-cards-heading">
@@ -2942,6 +2951,12 @@ def enrich_cards(run, fetch=None, today=None):
                 j['posted'] = r['posted']
             if r.get('experience'):
                 j['experience_asked'] = r['experience']
+            req = requirement_facts(j.get('title'), r.get('text'), r.get('experience_months'))
+            j.update({k: v for k, v in req.items() if v is not None})
+            if not r.get('experience') and str(j.get('experience_asked') or '').startswith('Not read'):
+                m = req.get('experience_months')
+                j['experience_asked'] = (f'{m / 12:g} years (from the posting text)' if m is not None
+                                         else 'Not stated on the posting')
             own_site = 'careers page' in (r.get('company_source') or '') or not re.search(
                 r'brightermonday|myjobmag|fuzu|linkedin|himalayas|remotive|weworkremotely|remoteok|jobicy|jobgether|'
                 r'workingnomads|campusbiz', urlsplit(j['url']).netloc, re.I)
@@ -3011,3 +3026,113 @@ def attach_coverage(run, live_path=None):
     h.setdefault('coverage', []).extend(c for c in rows if c.get('source') not in have)
     probs = coverage_problems(run)
     return f'coverage: {len(h["coverage"])} source rows, {len(probs)} partial' + (': ' + '; '.join(probs) if probs else '')
+
+
+
+# ---------------------------------------------------------------- Strong fit / Maybe split (2026-12-01)
+# Strong fit: a junior or mid full-stack, AI/LLM, Python or React role whose stated requirements Ben meets (about one
+# year of professional experience, recent CS graduate). Everything else that survives is Maybe (shown collapsed).
+# Internships and attachments open only to current students go to dropped (reason_code 'requirement').
+FIT_GROUP_FROM = '2026-12-01'
+STRONG_TITLE = re.compile(r'full[\s-]?stack|\bai\b|\bllm|machine learning|\bml\b|automation (engineer|developer)|python|django|fastapi|'
+                          r'react|next\.?js|node|typescript|javascript|software (engineer|developer)|web developer|backend|back-end|'
+                          r'front[\s-]?end|forward[\s-]?deployed|solutions? engineer|application developer|developer\b', re.I)
+NOT_STRONG_TITLE = re.compile(r'\b(devops|cloud|sre|infrastructure|network|security|cyber|qa|test|support|technician|officer|'
+                              r'teacher|trainer|lecturer|analyst|administrator|kernel|linux|embedded|ubuntu|mlops)\b', re.I)
+SENIOR_TITLE = re.compile(r'senior|\bsr\.?\b|staff|principal|\blead\b|manager|head of|director|architect|\biii\b|\bii\b', re.I)
+STUDENT_TITLE = re.compile(r'\battachment\b|industrial attachment|student (intern|placement)|for (current|continuing) students', re.I)
+STUDENT_TEXT = re.compile(r'(currently|presently) (enrolled|pursuing|a student)|continuing students?|must be (a )?(current |registered )?'
+                          r'students?|students? (currently )?(in|on|undertaking|seeking) (their |an? )?(industrial )?attachment|'
+                          r'(introduction|recommendation) letter from (your|the) (university|college|institution)|'
+                          r'(in|on) (their|your) (second|third|fourth|final|2nd|3rd|4th) year|graduating in 20\d\d|'
+                          r'expected to graduate|undergraduate students? (only|currently)|insurance cover from (the|your) (institution|university)', re.I)
+YEARS_TEXT = re.compile(r'(?:at least|minimum(?: of)?|over|\b)\s*(\d{1,2})\s*(?:\+|plus)?\s*(?:-|to|\u2013)?\s*(?:\d{1,2}\s*)?years?', re.I)
+
+
+def requirement_facts(title, text, months=None):
+    """{experience_months, student_only} from the posting's title and text (None when not stated)."""
+    text = text or ''
+    if months is None:
+        yrs = []
+        for m in YEARS_TEXT.finditer(text):
+            ctx = text[m.end():m.end() + 60].lower()
+            if 'experience' in ctx or 'relevant' in ctx or 'working' in ctx or 'professional' in ctx:
+                yrs.append(int(m.group(1)))
+        months = min(yrs) * 12 if yrs and min(yrs) <= 15 else None
+    student = bool(STUDENT_TITLE.search(title or '') or (re.search(r'intern', title or '', re.I) and STUDENT_TEXT.search(text)))
+    return {'experience_months': months, 'student_only': student or None}
+
+
+def _months_from_text(s):
+    m = re.search(r'(\d+(?:\.\d+)?)\s*(years?|months?)', s or '', re.I)
+    if not m:
+        return None
+    v = float(m.group(1))
+    return v if m.group(2).lower().startswith('month') else v * 12
+
+
+def fit_group(j):
+    """'strong' or 'maybe' for one card (see the block comment above)."""
+    if j.get('fit_group') in ('strong', 'maybe') and j.get('fit_group_fixed'):
+        return j['fit_group']
+    if j.get('hand_checked', '').startswith('Hand-checked') and j.get('tier') == 'top':
+        return 'strong'                    # a person read it and filed it as Top fit
+    title = j.get('title') or ''
+    if not STRONG_TITLE.search(title) or NOT_STRONG_TITLE.search(title) or SENIOR_TITLE.search(title):
+        return 'maybe'
+    months = j.get('experience_months')
+    if months is None:
+        months = _months_from_text(j.get('experience_asked'))
+    junior_word = re.search(r'junior|\bjr\b|graduate|entry|associate|trainee|intern', title, re.I)
+    if months is not None:              # Ben: about 12 months of professional experience
+        return 'strong' if months <= 12 or (months <= 24 and junior_word) else 'maybe'
+    return 'strong' if junior_word else 'maybe'
+
+
+def split_fit(run):
+    """Drop student-only internships/attachments; tag the rest fit_group strong/maybe. Returns a note with counts."""
+    if str(run.get('run_date') or '') < FIT_GROUP_FROM:
+        return 'fit split: not used before ' + FIT_GROUP_FROM
+    keep, dropped = [], 0
+    have_drop = {_url_key(d.get('url')) for d in run.get('dropped') or [] if d.get('url')}
+    for j in run.get('jobs') or []:
+        if j.get('student_only') or STUDENT_TITLE.search(j.get('title') or ''):
+            dropped += 1
+            if _url_key(j.get('url')) not in have_drop:
+                run.setdefault('dropped', []).append(dict(
+                    url=j['url'], title=j.get('title') or '', company=j.get('company') or NOT_NAMED,
+                    location_as_stated=j.get('location_as_stated') or 'Kenya', posted=j.get('posted'),
+                    reason='Not eligible: open only to current students (internship or attachment); Ben has graduated.',
+                    reason_code='requirement', found_via=j.get('found_via') or 'live search',
+                    verified=j.get('verified') or 'Posting page opened today.'))
+            continue
+        j['fit_group'] = fit_group(j)
+        if j['fit_group'] == 'strong' and j.get('tier') == 'stretch' and not j.get('hand_checked', '').startswith('Hand-checked'):
+            j['tier'] = 'top'
+        keep.append(j)
+    # strong first, keeping the existing order inside each group
+    keep.sort(key=lambda j: 0 if j['fit_group'] == 'strong' else 1)
+    for i, j in enumerate(keep, 1):
+        j['rank'] = i
+    run['jobs'] = keep
+    n_s = sum(1 for j in keep if j['fit_group'] == 'strong')
+    return f'fit split: {n_s} strong fit, {len(keep) - n_s} maybe, {dropped} student-only moved to dropped'
+
+
+def _fit_split_html(cards, d, heading_id):
+    strong = [j for j in cards if j.get('fit_group') != 'maybe']
+    maybe = [j for j in cards if j.get('fit_group') == 'maybe']
+    out = ''
+    if strong:
+        out += f"""
+        <h4 class="fit-head" id="{heading_id}-strong">Strong fit <span class="count">{len(strong)}</span></h4>
+        <ol class="jobs fit-strong" role="list">{''.join(_job_row(j, d['new_ids'], d['prev_date']) for j in strong)}
+        </ol>"""
+    if maybe:
+        out += f"""
+        <details class="fit-maybe">
+          <summary>Maybe <span class="count">{len(maybe)}</span>: roles that are a weaker match or ask for more than Ben has</summary>
+          <ol class="jobs" role="list">{''.join(_job_row(j, d['new_ids'], d['prev_date']) for j in maybe)}
+          </ol>
+        </details>"""
+    return out
