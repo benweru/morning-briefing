@@ -348,73 +348,104 @@ class FitSplitTest(unittest.TestCase):
         line = bl.coverage_line(r)
         self.assertIn('LinkedIn 7 of 7 searches', line)
         self.assertIn('all read to the end', line)
-        self.assertIn('Coverage:', bl.chat_summary(r, None, 'https://x'))
+        # 17 Nov message format (restored 2026-12-01): no coverage line when every source was read in full
+        self.assertNotIn('Coverage:', bl.chat_summary(r, None, 'https://x'))
 
     def test_student_text_detection(self):
         self.assertTrue(bl.requirement_facts('ICT Intern', 'Applicants must be currently enrolled in a university.')['student_only'])
         self.assertIsNone(bl.requirement_facts('Graduate Intern', 'Open to graduates who completed their degree in 2025.')['student_only'])
         self.assertEqual(bl.requirement_facts('Dev', 'At least 3 years of relevant experience in Python.')['experience_months'], 36)
 
-    def test_maybe_is_collapsed_in_kenya_section(self):
-        r = self._run(job('Full Stack Developer', 'X', 'https://a/2', local=True, fit_group='strong', hand_checked='Posting checked 1 Dec'),
-                      job('Cloud Engineer', 'Onfon', 'https://a/3', local=True, fit_group='maybe', hand_checked='Posting checked 1 Dec'))
+    def test_kenya_list_is_strong_fit_first_without_a_maybe_toggle(self):
+        r = self._run(job('Cloud Engineer', 'Onfon', 'https://a/3', local=True, fit_group='maybe', hand_checked='Posting checked 1 Dec'),
+                      job('Full Stack Developer', 'X', 'https://a/2', local=True, fit_group='strong', hand_checked='Posting checked 1 Dec'))
         page = bl.render_run_page(bl.normalise_run(r), None, '', False)
         k = page[page.index('id="kenya"'):]
-        self.assertLess(k.index('Strong fit'), k.index('<details class="fit-maybe"'))
-        self.assertLess(k.index('<details class="fit-maybe"'), k.index('Onfon'))
+        self.assertLess(k.index('https://a/2'), k.index('https://a/3'))
+        self.assertNotIn('fit-maybe', page)
+        self.assertNotIn('Strong fit', page)
 
 
+def skeleton(page):
+    """Section/toggle outline of a briefing page: eyebrows, h2/h3 headings (job and story titles excluded), collapsible
+    summaries, filter buttons and the search box, with numbers and dates removed."""
+    page = re.sub(r'(?s)<(style|script)>.*?</\1>', '', page)
+    out = []
+    for m in re.finditer(r'<(h2|h3|summary|button|p class="eyebrow")([^>]*)>(.*?)</(?:h2|h3|summary|button|p)>|<(input) id="job-search"', page, re.S):
+        if m.group(4):
+            out.append('search box')
+            continue
+        tag, attrs, inner = m.group(1).split()[0], m.group(2), m.group(3)
+        if 'local-title' in attrs or (tag == 'h3' and 'id="news-' in attrs):
+            continue
+        txt = re.sub(r'<span class="(n|count)">.*?</span>|<span class="visually-hidden">.*?</span>', '', inner, flags=re.S)
+        txt = re.sub(r'<span>.*?</span>', '', txt, flags=re.S) if tag == 'summary' else txt
+        txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', txt)).strip()
+        txt = re.sub(r'\d+ (January|February|March|April|May|June|July|August|September|October|November|December)', 'DATE', txt)
+        out.append(f'{tag}: {txt}')
+    return out
 
-class ThreeSectionLayoutTest(unittest.TestCase):
-    """2026-12-01, Ben: exactly three sections; only the date and one bold line above them."""
+
+class Nov17StructureTest(unittest.TestCase):
+    """2026-12-01, Ben: "Can we just have the same structure we had exactly 2 weeks ago?" The page keeps the
+    17 Nov 2026 sections, headings, order and toggles; Kenya-based cards sit in the Roles in Nairobi list."""
     def _run(self):
         r = base_run(run_date='2026-12-01', jobs=[
             job('Full Stack Developer', 'RemoteCo', 'https://r/1', location_as_stated='Remote (worldwide)', experience_months=12),
             job('Python Engineer', 'RemoteCo2', 'https://r/2', location_as_stated='Remote', experience_months=48),
-            job('IT Support Officer', 'Pesapal', 'https://p/1', local=True, location_as_stated='Kampala, Uganda'),
-            job('Laravel Backend Engineer', 'Endelea Finance', 'https://e/1', local=True, experience_asked='Not stated on the posting')])
-        r['local_jobs'] = {'status': 'ok', 'date': '2026-12-01', 'sources_checked': ['linkedin'], 'errors': [],
-                           'jobs': [dict(title='AI & Automation Engineer', company='BURN', url='https://l/1', location='Nairobi'),
-                                    dict(title='Laravel Backend Engineer', company='Endelea Finance', url='https://e/1')]}
-        r['feed_jobs'] = [dict(title='Junior Software Developer', company='Adrian Group', url='https://f/1', source='Fuzu',
-                               experience_months=12)]
+            job('IT Support Officer', 'Pesapal', 'https://p/1', local=True, location_as_stated='Kampala, Uganda',
+                hand_checked='Posting checked 1 Dec', employer_deadline='2026-12-31'),
+            job('System Administrator I', 'Bomet University College', 'https://b/1', local=True, unchecked=True,
+                gaps='Unchecked: could not open the posting page (HTTP Error 507: Insufficient Storage). ')],
+            dropped=[dict(job('Old Role', 'Gone Co', 'https://d/1'), reason='Spain only.', reason_code='location')])
+        r['news']['groups'] = [{'id': g, 'stories': [dict(title='t', summary='s', why='w', source='S', date='2026-11-29',
+                                                            url=f'https://example.com/{g}')]} for g in ('ai', 'startups', 'hiring', 'kenya')]
+        r['local_jobs'] = {'status': 'ok', 'date': '2026-12-01', 'sources_checked': ['LinkedIn'], 'errors': [],
+                           'generated_at': '2026-12-01T07:20:00+03:00',
+                           'jobs': [dict(title='AI & Automation Engineer', company='BURN', url='https://l/1', location='Nairobi', source='LinkedIn')]}
+        r['feed_jobs'] = [dict(title='IT Officer', company='Ignite', url='https://f/1', source='MyJobMag personalised', fit_note='x')]
+        r['feed_health'] = {'MyJobMag personalised': {'signed_in': True, 'pulled': 25, 'kept': 1}}
         r['search_health'] = {'sources': [], 'coverage': [dict(source='Wellfound (browser)', read=70, total=892, unit='results', complete=False)]}
         return bl.normalise_run(r)
 
-    def test_exactly_three_sections(self):
-        page = re.sub(r'(?s)<style>.*?</style>', '', bl.render_run_page(self._run(), None, '', False))
-        heads = re.findall(r'<h2[^>]*>(.*?)</h2>', page)
-        self.assertEqual(heads, list(bl.SECTION_HEADINGS))
-        for gone in ('No longer listed', 'Appendix: dropped roles', 'Roles in Nairobi', 'From your feeds', 'Sources and method'):
-            self.assertNotIn(gone, page)
-        top = page[page.index('<header class="masthead'):page.index('<main>')]
-        self.assertEqual(top.count('class="facts'), 1)
-        self.assertIn('Source problems: Wellfound 70 of 892 results', top)
-        self.assertIn('<details class="details">', page[page.index('</main>'):])
+    def _prev(self):
+        return bl.normalise_run(base_run(run_date='2026-11-30', jobs=[job('Gone Role', 'Old Co', 'https://g/1')]))
 
-    def test_kenya_merges_and_dedupes(self):
-        r = self._run()
-        k = bl.kenya_items(r)
-        self.assertEqual(sorted(c['company'] for c in k), ['Adrian Group', 'BURN', 'Endelea Finance', 'Pesapal'])
-        self.assertEqual([c['company'] for c in bl.remote_items(r)], ['RemoteCo', 'RemoteCo2'])
-        groups = {c['company']: c['fit_group'] for c in k}
-        self.assertEqual(groups['Endelea Finance'], 'strong')
-        self.assertEqual(groups['Adrian Group'], 'strong')
-        self.assertEqual(groups['Pesapal'], 'maybe')
-        page = bl.render_run_page(r, None, '', False)
+    def test_same_outline_as_the_17_november_page(self):
+        ref = os.path.join(REPO, 'archive', '2026-11-17', 'index.html')
+        if not os.path.exists(ref):
+            self.skipTest('17 Nov archive page not in this checkout')
+        with open(ref, encoding='utf-8') as f:
+            want = skeleton(f.read())
+        got = skeleton(bl.render_run_page(self._run(), self._prev(), '', False))
+        # 17 Nov only had Top fit cards; this fixture also has a Stretch tier
+        self.assertEqual([x for x in got if x != 'h3: Stretch'], want)
+
+    def test_kenya_cards_and_message(self):
+        page = bl.render_run_page(self._run(), self._prev(), '', False)
         kenya = page[page.index('id="kenya"'):page.index('id="news"')]
-        self.assertIn('Kampala, Uganda', kenya)
-
-    def test_message_format(self):
-        msg = bl.chat_summary(self._run(), None, 'https://benweru.github.io/morning-briefing/').splitlines()
-        self.assertTrue(msg[0].startswith('Source problems:'))
-        self.assertEqual(msg[1], 'https://benweru.github.io/morning-briefing/')
-        self.assertTrue(msg[2].startswith('Remote jobs open to Kenya: 2 (1 Strong fit). Top: RemoteCo Full Stack Developer'))
-        self.assertTrue(msg[3].startswith('Kenya jobs: 4 (2 Strong fit). Top:'))
-        self.assertTrue(any(l.startswith('Pulled ') for l in msg))
+        for s_ in ('Pesapal', 'Kampala, Uganda', 'Closes 2026-12-31', 'BURN', 'Unchecked: could not open the posting page (HTTP Error 507',
+                   'From your feeds'):
+            self.assertIn(s_, kenya)
+        self.assertNotIn('Pesapal', page[page.index('id="jobs"'):page.index('id="kenya"')])
+        self.assertIn('Source problems (partial coverage):', page[:page.index('<main>')])
+        msg = bl.chat_summary(self._run(), self._prev(), 'https://benweru.github.io/morning-briefing/').splitlines()
+        self.assertEqual(msg[0], 'Source problems: Wellfound (browser) partial (70 of 892 results).')
+        self.assertTrue(msg[1].startswith('Morning briefing, Tuesday, 1 December 2026: 2 remote roles open to Kenya (2 new, 1 no longer listed)'), msg[1])
+        self.assertEqual(msg[2], 'Kenya jobs: 2 roles from the Kenya job boards and careers pages and 1 Nairobi role from LinkedIn.')
+        self.assertTrue(msg[3].startswith('From your feeds: 1 role from MyJobMag personalised'))
+        self.assertEqual(msg[-1], 'https://benweru.github.io/morning-briefing/')
 
 
 class RemoteFirstTest(unittest.TestCase):
+    def test_worldwide_country_list_is_remote(self):
+        countries = ', '.join(['Afghanistan', 'Albania', 'Kenya', 'Kosovo', 'Spain', 'Uganda', 'Zambia'])
+        r = base_run(run_date='2026-12-01', jobs=[
+            job('Rockstar Fullstack Developer', 'Manara', 'https://himalayas.app/x', local=True,
+                kenya_reason='posting location is in Kenya', location_as_stated=countries)])
+        bl.classify_kenya(r, employers=set())
+        self.assertFalse(r['jobs'][0]['local'])
+
     def test_canonical_on_a_kenyan_board_is_remote(self):
         r = base_run(run_date='2026-12-01', jobs=[
             job('Python Software Engineer', 'Canonical', 'https://www.brightermonday.co.ke/listings/x', local=True, location_as_stated='Kenya'),

@@ -125,7 +125,7 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
                 say(bl.enrich_cards(r))
                 say(bl.classify_kenya(r))
                 say(bl.enrich_local_items(r))
-                say(bl.split_fit(r))          # 2026-12-01: Strong fit first, Maybe collapsed, student-only dropped
+                say(bl.split_fit(r))          # 2026-12-01: Strong fit first inside each tier and the Kenya list, student-only dropped
                 say(bl.attach_coverage(r))
             if 'feed_jobs' in r:
                 # From your feeds: drop roles already applied to, already in today's Kenya jobs, or shown in

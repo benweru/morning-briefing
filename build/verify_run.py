@@ -153,7 +153,14 @@ def verify(repo, date, shots=None):
                   localEmpty: [...document.querySelectorAll('#kenya .local-empty')].map(p => p.textContent),
                   localErrors: document.querySelectorAll('#kenya .local-error:not(.feed-error)').length,
                   feeds: !!document.getElementById('feeds'),
-                  kenyaCards: document.querySelectorAll('#kenya .kenya-cards .job').length,
+                  kenyaCards: document.querySelectorAll('#kenya .local-job.kenya-card').length,
+                  kenyaCardLinks: [...document.querySelectorAll('#kenya .local-job a[href^="http"]')].map(a => a.getAttribute('href')),
+                  h2: [...document.querySelectorAll('h2')].map(h => h.textContent.trim()),
+                  h3: [...document.querySelectorAll('h3:not(.local-title)')].map(h => h.textContent.replace(/\s+/g, ' ').trim()),
+                  summaries: [...document.querySelectorAll('summary')].map(x => x.textContent.replace(/\s+/g, ' ').trim()),
+                  detailsOpen: [...document.querySelectorAll('details')].some(x => x.open),
+                  filters: [...document.querySelectorAll('.segmented button')].map(b => b.dataset.filter).join(','),
+                  search: !!document.getElementById('job-search'),
                   feedJobs: document.querySelectorAll('#feeds .feed-job').length,
                   feedLinks: [...document.querySelectorAll('#feeds .feed-job a[href^="http"]')].map(a => a.getAttribute('href')),
                   feedErrors: document.querySelectorAll('#feeds .feed-error').length,
@@ -168,8 +175,10 @@ def verify(repo, date, shots=None):
                 elif lj.get('status') == 'ok':
                     check(lj.get('date') == r['run_date'], f'{label}: local_jobs dated {lj.get("date")}, run is {r["run_date"]}')
                     check(got['kenya'] and got['kenyaNav'], f'{label}: Kenya section or nav link missing')
-                    check(got['localJobs'] == len(lj['jobs']), f'{label}: {got["localJobs"]} Kenya jobs, JSON has {len(lj["jobs"])}')
-                    want_local = [j['url'] for j in lj['jobs'] if j.get('url')]
+                    n_cards = len([j for j in r['jobs'] if j.get('local')]) if str(r['run_date']) >= bl.KENYA_CARDS_IN_SECTION_FROM else 0
+                    check(got['localJobs'] == len(lj['jobs']) + n_cards, f'{label}: {got["localJobs"]} Kenya jobs, JSON has {len(lj["jobs"])} + {n_cards} cards')
+                    cards_k = [j for j in r['jobs'] if j.get('local')] if n_cards else []
+                    want_local = [j['url'] for _, j in bl.kenya_entries(cards_k, lj['jobs']) if j.get('url')]
                     check(got['localLinks'] == want_local, f'{label}: Kenya job links {got["localLinks"]} != {want_local}')
                     check(got['localErrors'] == len(lj.get('errors', [])), f'{label}: Kenya error notes {got["localErrors"]}')
                     check(not got['localEmpty'], f'{label}: not-run line shown although local_jobs is ok')
@@ -197,11 +206,26 @@ def verify(repo, date, shots=None):
                 tiers = ','.join(f'{t}:{n}' for t in bl.TIER_IDS
                                  if (n := sum(1 for j in r['jobs'] if j['tier'] == t and j not in in_kenya)))
                 exp_groups = ','.join(g for g in bl.NEWS_GROUPS if g in {x['id'] for x in r['news']['groups']})
-                check(got['jobs'] == len(r['jobs']), f'{label}: {got["jobs"]} jobs, JSON has {len(r["jobs"])}')
+                remote_jobs = [j for j in r['jobs'] if j not in in_kenya]
+                check(got['jobs'] == len(remote_jobs), f'{label}: {got["jobs"]} remote job cards, JSON has {len(remote_jobs)}')
+                # 17 Nov structure (restored 2026-12-01): these headings, toggles and controls, nothing from the 1 Dec three-section layout
+                check(got['h2'][:1] == ['Remote roles open to Kenya'] or str(r['run_date']) < bl.KENYA_CARDS_IN_SECTION_FROM,
+                      f'{label}: first heading {got["h2"][:1]}')
+                want_h2 = ['Remote roles open to Kenya'] + (['Roles in Nairobi'] if got['kenya'] else []) + ['Today in tech', 'Sources and method']
+                check(got['h2'] == want_h2 or str(r['run_date']) < bl.KENYA_CARDS_IN_SECTION_FROM, f'{label}: h2 headings {got["h2"]} != {want_h2}')
+                check(got['filters'] == 'all,' + ','.join(bl.TIER_IDS) and got['search'], f'{label}: filter buttons or search missing: {got["filters"]}')
+                check(any(x.startswith('Appendix: dropped roles') for x in got['summaries']), f'{label}: Appendix: dropped roles toggle missing')
+                check(not got['detailsOpen'], f'{label}: a collapsible is open by default')
+                for gone_txt in ('Strong fit', 'Maybe', 'Details', 'Kenya-based roles from the job boards'):
+                    check(not any(x.startswith(gone_txt) for x in got['h3'] + got['summaries']), f'{label}: 1 Dec layout element still on the page: {gone_txt}')
+                if d['prev_date'] and d['gone']:
+                    check(any(x.startswith('No longer listed since') for x in got['h3']), f'{label}: No longer listed section missing')
                 check(got['tiers'] == tiers, f'{label}: tiers {got["tiers"]} != {tiers}')
                 check(got['dropped'] == len(r['dropped']), f'{label}: dropped rows {got["dropped"]}')
                 check(got['stories'] == r['counts']['stories'], f'{label}: stories {got["stories"]}')
                 check(got['groups'] == exp_groups, f'{label}: news groups {got["groups"]}')
+                if in_kenya:      # New labels mark the remote cards only; Kenya cards are list entries
+                    d = dict(d, new_ids={i for i in d['new_ids'] if i in {j['id'] for j in remote_jobs}})
                 check(got['newTags'] == ','.join(sorted(d['new_ids'])), f'{label}: New labels {got["newTags"]} != {sorted(d["new_ids"])}')
                 check(got['gone'] == len(d['gone']), f'{label}: gone list {got["gone"]} != {len(d["gone"])}')
                 if prev is None:
@@ -219,7 +243,7 @@ def verify(repo, date, shots=None):
                 # interactions
                 vis = lambda: pg.eval_on_selector_all('.job', 'x => x.filter(j => !j.hidden).length')
                 for t in bl.TIER_IDS:
-                    n = sum(1 for j in r['jobs'] if j['tier'] == t)
+                    n = sum(1 for j in remote_jobs if j['tier'] == t)
                     if n:
                         pg.click(f'.segmented button[data-filter="{t}"]')
                         check(vis() == n, f'{label}: filter {t} shows {vis()} not {n}')
@@ -227,67 +251,16 @@ def verify(repo, date, shots=None):
                 pg.fill('#job-search', 'zzqqxx-no-match')
                 check(pg.is_visible('#empty') and vis() == 0, f'{label}: empty state not shown')
                 pg.click('#clear-filters')
-                check(vis() == len(r['jobs']) and pg.input_value('#job-search') == '', f'{label}: clear did not reset')
+                check(vis() == len(remote_jobs) and pg.input_value('#job-search') == '', f'{label}: clear did not reset')
                 pg.click('.section-nav a.archive-link')
                 pg.wait_for_load_state()
                 check(pg.url == base + 'archive/' and 'Past briefings' in pg.title(), f'{label}: nav Past briefings went to {pg.url}')
-                return {'jobs': got['jobs'], 'dropped': got['dropped'], 'stories': got['stories'], 'new': len(d['new_ids']),
+                return {'h2': got['h2'], 'h3': [x for x in got['h3'] if not x.startswith(('AI and', 'Startups', 'Hiring', 'Kenya fintech'))],
+                        'toggles': got['summaries'], 'filters': got['filters'], 'kenya_cards': got['kenyaCards'], 'jobs': got['jobs'], 'dropped': got['dropped'], 'stories': got['stories'], 'new': len(d['new_ids']),
                         'gone': len(d['gone']), 'diff_line': got['diff'], 'links': len(got['hrefs']),
                         'kenya': None if lj is None else (got['localJobs'] if lj.get('status') == 'ok' else 'not run'),
                         'feeds': None if fj is None else got['feedJobs']}
 
-            def check_run_page_v3(url, r, label):
-                # 2026-12-01: exactly three sections, one top line, Strong fit first, Maybe collapsed, Details at the bottom
-                load(url)
-                got = pg.evaluate('''() => ({
-                  h2: [...document.querySelectorAll('h2')].map(h => h.textContent.trim()),
-                  dateline: (document.querySelector('.dateline') || {}).textContent,
-                  topLines: document.querySelectorAll('.masthead .facts').length,
-                  remote: document.querySelectorAll('#jobs .job').length,
-                  remoteStrong: document.querySelectorAll('#jobs .fit-strong .job').length,
-                  remoteMaybe: document.querySelectorAll('#jobs details.fit-maybe .job').length,
-                  kenya: document.querySelectorAll('#kenya .job').length,
-                  kenyaStrong: document.querySelectorAll('#kenya .fit-strong .job').length,
-                  kenyaMaybe: document.querySelectorAll('#kenya details.fit-maybe .job').length,
-                  maybeOpen: [...document.querySelectorAll('details.fit-maybe')].some(x => x.open),
-                  stories: document.querySelectorAll('#news .story').length,
-                  groups: [...document.querySelectorAll('#news .news-group h3')].map(h => h.id.replace('news-', '')).join(','),
-                  dropped: document.querySelectorAll('footer details.details .dropped tbody tr').length,
-                  sections: document.querySelectorAll('main > section').length,
-                  hrefs: [...document.querySelectorAll('a[href^="http"]')].map(a => [a.getAttribute('href'), a.target, a.rel]),
-                  archiveLinks: [...document.querySelectorAll('a.archive-link')].map(a => a.href),
-                  body: document.body.innerText,
-                })''')
-                remote, kenya = bl.remote_items(r), bl.kenya_items(r)
-                check(got['h2'] == list(bl.SECTION_HEADINGS), f'{label}: section headings {got["h2"]}')
-                check(got['sections'] == 3, f'{label}: {got["sections"]} sections, want 3')
-                check(got['topLines'] == 1, f'{label}: {got["topLines"]} lines above section 1, want 1')
-                check(got['dateline'] == bl.long_date(bl.to_date(r['run_date'])), f'{label}: dateline {got["dateline"]}')
-                check(got['remote'] == len(remote), f'{label}: remote cards {got["remote"]} != {len(remote)}')
-                check(got['kenya'] == len(kenya), f'{label}: Kenya cards {got["kenya"]} != {len(kenya)}')
-                ns = lambda cs: sum(1 for c in cs if c.get('fit_group') == 'strong')
-                check(got['remoteStrong'] == ns(remote) and got['remoteMaybe'] == len(remote) - ns(remote), f'{label}: remote strong/maybe split wrong')
-                check(got['kenyaStrong'] == ns(kenya) and got['kenyaMaybe'] == len(kenya) - ns(kenya), f'{label}: Kenya strong/maybe split wrong')
-                check(not got['maybeOpen'], f'{label}: a Maybe list is open by default')
-                check(got['stories'] == r['counts']['stories'], f'{label}: stories {got["stories"]}')
-                exp_groups = ','.join(g for g in bl.NEWS_GROUPS if g in {x['id'] for x in r['news']['groups']})
-                check(got['groups'] == exp_groups, f'{label}: news groups {got["groups"]}')
-                check(got['dropped'] == len(r['dropped']), f'{label}: dropped rows {got["dropped"]}')
-                for gone in ('No longer listed', 'Appendix: dropped roles', 'Roles in Nairobi', 'Kenya-based roles from the job boards',
-                             'From your feeds', 'Sources and method', 'Not shown on the listing'):
-                    check(gone not in got['body'], f'{label}: removed text still on the page: {gone}')
-                hrefs = {h for h, _, _ in got['hrefs']}
-                want = [c['url'] for c in remote + kenya if c.get('url')] + [j['url'] for j in r['dropped'] if j.get('url')] \
-                    + [s['url'] for g in r['news']['groups'] for s in g['stories']]
-                missing = [u for u in want if u not in hrefs]
-                check(not missing, f'{label}: links missing for {missing}')
-                check(all(t == '_blank' and 'noopener' in rel for _, t, rel in got['hrefs']), f'{label}: an external link does not open in a new tab')
-                check(len(got['archiveLinks']) == 1 and got['archiveLinks'][0] == base + 'archive/', f'{label}: Past briefings link {got["archiveLinks"]}')
-                return {'headings': got['h2'], 'remote': got['remote'], 'remote_strong': got['remoteStrong'], 'kenya': got['kenya'],
-                        'kenya_strong': got['kenyaStrong'], 'stories': got['stories'], 'dropped': got['dropped'], 'links': len(got['hrefs'])}
-
-            if str(latest['run_date']) >= bl.LAYOUT3_FROM:
-                check_run_page = check_run_page_v3     # noqa: F811
             report['index'] = check_run_page(base, latest, 'index')
             report[f'archive/{date}/'] = check_run_page(base + f'archive/{date}/', run, f'archive/{date}')
 

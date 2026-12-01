@@ -547,12 +547,44 @@ post closed it on 12 Nov. Rules from now on:
 - Kenya board leads now also come from `job-search-plus/out/kenya-live-<date>.json` (LinkedIn Nairobi, MyJobMag and
   Fuzu, every page read, every posting opened).
 
-## Three-section page (added 2026-12-01, Ben on a call ~10:15 EAT: "I just need three sections... Don't overcomplicate it.")
-Runs dated 2026-12-01 or later render with `render_run_page_v3` (older archive pages keep their old layout):
-- Above section 1: the date and one bold line only (`top_line`): "Source problems: ..." when a source failed or was read partly, otherwise the coverage line.
-- **1. Remote jobs open to Kenya** (`remote_items`): run jobs with `local` false. Strong fit cards first, the rest in one collapsed "Maybe" list. Remote-first employers outside Kenya (`/workspace/job-search-plus/config/remote_first_employers.txt`, e.g. Canonical on BrighterMonday tagged "Kenya") go here unless the posting names a Kenyan town and the employer is not remote-first.
-- **2. Kenya jobs** (`kenya_items`): local job cards + the local search's rows (`local_jobs`, Grao) + From your feeds rows, deduplicated by URL and company + title. Local and feed rows are opened (`enrich_local_items`) for experience, deadline and student-only, then graded with the same `fit_group`. Kenyan employers with a posting outside Kenya (Pesapal, Kampala) stay here with that location on the card.
-- **3. Today in tech**: news groups as small h3 subheads in the one section.
-- No "No longer listed", appendix, Roles in Nairobi, Kenya board block, From your feeds or Sources and method sections. Dropped rows, method, sources, the run diff, Past briefings and the data link sit in one collapsed **Details** line in the footer.
-- `verify_run.py` (`check_run_page_v3`) checks: exactly these three h2s and three sections, one line above them, card counts and Strong/Maybe split per section, Maybe collapsed, stories and groups, dropped rows inside Details, removed headings absent, every link present and opening in a new tab.
-- Morning message (`chat_summary_v3`): source problems line (if any), link, "Remote jobs open to Kenya: N (S Strong fit). Top: ..." (1-2), "Kenya jobs: N (S Strong fit). Top: ...", "micro1: ..." when there are micro1 roles, the pulled/kept line, the coverage line.
+## Page layout (restored 2026-12-01 to the 17 Nov 2026 structure)
+Ben, 1 Dec 10:28 EAT: "Stop breaking things that already work! Can we just have the same structure we had exactly 2 weeks
+ago?" The three-section layout used for one morning (1 Dec, commit ced624f: Strong fit / collapsed Maybe lists, one
+Details line, no appendix or Sources and method) is removed from the code. Every run renders with `render_run_page`, in
+this order (reference: `archive/2026-11-17/index.html`, commit ec4e41e):
+
+- **Masthead:** date, "Ben's Morning Briefing", dek, a facts line (shortlisted, dropped, Kenya roles, from your feeds,
+  stories, checked time), the live-search line (sources answered, pulled, fit after filters, **Failed sources**), and
+  only when a source was read partly a short bold **Source problems (partial coverage):** line. Archive copies add the
+  permanent-copy line.
+- **Section nav:** Jobs, Kenya jobs, Today in tech, Past briefings.
+- **Part one: Jobs, "Remote roles open to Kenya":** intro, "Compared with the D Month briefing: N new, M no longer listed"
+  (links to #gone), the **Show** filter toggles (All / Top fit / Evergreen / Stretch) and **Search roles** box, the tier
+  groups (Top fit, Evergreen, Stretch; empty ones hidden) with New labels, the empty state with **Clear search and
+  filters**, **No longer listed since D Month**, and the collapsed **Appendix: dropped roles** table (a `<details>`
+  toggle, closed by default).
+- **Part two: Kenya jobs, "Roles in Nairobi":** one list. From 1 Dec 2026 (`KENYA_CARDS_IN_SECTION_FROM`) the run's
+  Kenya-based cards (`local: True`: Kenyan location, `.ke` employer site, or an employer in
+  `/workspace/job-search-plus/config/kenya_employers.txt`, e.g. Pesapal, even for a Kampala posting) are entries in
+  this list (title link, company, location, source, posted, closing date, "Posting checked D Mon" or "Unchecked:
+  <reason>"), followed by the local search's rows. Strong fit entries (`fit_group`) come first; nothing is
+  collapsed. Then **From your feeds** (h3) with its Left out note.
+- **Part three: News, "Today in tech":** AI and LLMs, Startups and funding, Hiring market, Kenya fintech.
+- **Footer, "Sources and method":** Job sources, Filtering, News sources, Past briefings + this run's JSON.
+
+Data fixes kept from 30 Nov to 1 Dec (no layout effect): every card names the company from the posting (never "Not
+shown on the listing"; "Unchecked" only when the page could not be opened, with the reason); full-coverage scanning
+and coverage rows; Kenyan-employer classification; remote-first employers (Canonical) stay remote; a multi-country
+location list that includes Kenya is remote, not Kenya; expired/closed roles dropped; student-only internships dropped;
+Strong fit ordering inside each tier and inside the Kenya list (`split_fit`, which also lifts Strong fit cards to Top fit).
+
+`verify_run.py` checks the h2 list (Remote roles open to Kenya, Roles in Nairobi, Today in tech, Sources and method),
+the filter buttons and search box, the Appendix toggle (closed), No longer listed when anything is gone, Kenya list
+count and order (`kenya_entries`), New labels on remote cards, and that no Strong fit / Maybe / Details element is on
+the page. `tests/test_briefing_checks.py::Nov17StructureTest` compares a fresh render's outline with the 17 Nov archive
+page. Do not change this structure without Ben asking for that specific change.
+
+Morning message (`chat_summary`, 17 Nov format): "Source problems: ..." first when a source failed or was read partly;
+"Morning briefing, <date>: N remote roles open to Kenya (X new, Y no longer listed) and M tech stories."; "Kenya jobs:
+K roles from the Kenya job boards and careers pages and L Nairobi roles from <sources>."; "From your feeds: F roles from
+<sources>, not already listed or applied to."; the link.

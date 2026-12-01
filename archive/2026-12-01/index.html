@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Ben’s Morning Briefing — 1 December 2026</title>
-<meta name="description" content="Remote jobs open to Kenya, Kenya jobs and today in tech, matched to Ben Maina’s CV.">
+<meta name="description" content="Remote roles open to Kenya, matched to Ben Maina’s CV, and the day’s tech news.">
 <style>
 /* ---------- Tokens ---------- */
 :root {
@@ -183,12 +183,6 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 .tier { margin-top: var(--s-6); }
 .tier-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-2) 0 var(--s-3) var(--s-3); border-left: 6px solid var(--tier); border-bottom: 2px solid var(--tier); }
 .tier-head h3 { font-size: var(--fs-lg); color: var(--tier); }
-.kenya-cards h3 { font-size: var(--fs-lg); }
-.fit-head { font-size: var(--fs-md); margin: 1rem 0 .5rem; }
-.masthead-v3 .top-line { margin-top: var(--s-2); }
-.details summary { cursor: pointer; }
-.fit-maybe summary { cursor: pointer; font-size: var(--fs-md); margin: 1rem 0 .5rem; }
-.kenya-cards { margin-top: 1.5rem; }
 .tier-head .count { font-family: var(--font-sans); font-size: var(--fs-base); font-weight: 400; color: var(--ink-muted); margin-left: var(--s-1); }
 .tier-head p { font-size: var(--fs-sm); color: var(--ink-muted); }
 .section-jobs .job { border-bottom-color: var(--rule-jobs); }
@@ -370,24 +364,63 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
 <body>
 <a class="skip-link" href="#jobs">Skip to jobs</a>
 
-<header class="masthead masthead-v3">
+<header class="masthead">
   <div class="wrap">
-    <h1 class="visually-hidden">Ben’s Morning Briefing</h1>
     <p class="dateline">Tuesday, 1 December 2026</p>
-    <p class="facts top-line"><strong>Source problems: MyJobMag personalised 3 of 5 pages; Wellfound 70 of 892 results.</strong></p>
+    <h1>Ben’s Morning Briefing</h1>
+    <p class="dek">Remote roles open to Kenya, Nairobi roles, and today in tech.</p>
+    <p class="facts">6 shortlisted roles, 11 reviewed and dropped, 28 Kenya roles, 0 from your feeds, 10 stories. Jobs checked Dec 1, 2026, 8:15 AM EAT.</p>
+    <p class="facts">MyJobMag personalised feed: read OK (75 jobs in your feed today, filtered for fit below).</p>
+    <p class="facts">Live remote search: 18 of 18 sources answered, 3415 postings pulled, 39 fit after filters (posted in the last 7 days). <strong>Source problems (partial coverage):</strong> MyJobMag personalised (signed-in browser, 07:37 pass) partial (3 of 5 pages; pages 4-5 not read; the public MyJobMag listings were read in full after 09:30 EAT and hold every tech role from the feed); Wellfound (signed-in browser, 07:37 pass) partial (70 of 892 results; browser-only; not re-read with filters yet).</p>
+    <p class="facts">Permanent copy of the 1 December 2026 briefing. <a href="../../">Latest briefing</a> · <a href="../../archive/">Past briefings</a></p>
   </div>
 </header>
+
+<nav class="section-nav" aria-label="Sections" data-current="jobs">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="#jobs" data-section="jobs" aria-current="true">Jobs<span class="n">6</span></a></li>
+      <li><a href="#kenya" data-section="local"><span class="nav-full">Kenya jobs</span><span class="nav-short" aria-hidden="true">Kenya</span><span class="n">28</span></a></li>
+      <li><a href="#news" data-section="news"><span class="nav-full">Today in tech</span><span class="nav-short" aria-hidden="true">Tech</span><span class="n">10</span></a></li>
+      <li class="nav-aside"><a href="../../archive/" class="archive-link">Past briefings</a></li>
+    </ul>
+  </div>
+</nav>
 
 <main>
   <section id="jobs" class="section section-jobs" data-section="jobs" aria-labelledby="jobs-heading" tabindex="-1">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Part one</p>
-        <h2 id="jobs-heading">Remote jobs open to Kenya</h2>
-        <p>5 roles: remote, and the employer is not based in Kenya.</p>
+        <p class="eyebrow">Part one: Jobs</p>
+        <h2 id="jobs-heading">Remote roles open to Kenya</h2>
+        <p>Matched to Ben Maina’s CV: Python APIs, LLM integrations, React/TypeScript, PostgreSQL. Each posting was checked on the employer’s careers page or the board that hosts it on Dec 1, 2026, 8:15 AM EAT. Location rules and salaries are quoted as the source showed them.</p>
+        <p class="run-diff">Compared with the 30 November briefing: 6 new, <a href="#gone">7 no longer listed</a>.</p>
       </header>
-      <h3 class="fit-head" id="remote-strong">Strong fit <span class="count">2</span></h3>
-      <ol class="jobs fit-strong" role="list">
+
+      <div class="controls">
+        <fieldset class="filter-group">
+          <legend>Show</legend>
+          <div class="segmented">
+            <button type="button" data-filter="all" aria-pressed="true">All<span class="n">6</span></button>
+            <button type="button" data-filter="top" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Top fit<span class="n">2</span></button>
+            <button type="button" data-filter="evergreen" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Evergreen<span class="n">0</span></button>
+            <button type="button" data-filter="stretch" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Stretch<span class="n">4</span></button>
+          </div>
+        </fieldset>
+        <div class="search">
+          <label for="job-search">Search roles</label>
+          <input id="job-search" type="search" placeholder="Title, company or skill" autocomplete="off" aria-describedby="result-status">
+        </div>
+      </div>
+      <p class="result-status" id="result-status" role="status" aria-live="polite">All 6 roles</p>
+
+      
+      <section class="tier tier-top" data-group="top" aria-labelledby="tier-top">
+        <header class="tier-head">
+          <h3 id="tier-top">Top fit <span class="count">2</span></h3>
+          <p>Junior-friendly, open to Kenya, and close to Ben’s current work.</p>
+        </header>
+        <ol class="jobs" role="list">
         <li class="job" data-tier="top" data-id="j-d34aa1f8536e" data-search="linux software engineer - ubuntu for next-gen silicon canonical kenya (remote-first employer, no kenyan office named) 0.1 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
           <div class="job-main">
             <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Top fit<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
@@ -426,9 +459,13 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
             <p class="job-source">Found via BrighterMonday (render.py collectors). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
           </div>
         </li>
-      </ol>
-      <details class="fit-maybe" id="remote-maybe">
-        <summary>Maybe <span class="count">3</span></summary>
+        </ol>
+      </section>
+      <section class="tier tier-stretch" data-group="stretch" aria-labelledby="tier-stretch">
+        <header class="tier-head">
+          <h3 id="tier-stretch">Stretch <span class="count">4</span></h3>
+          <p>Open to Kenya, but they ask for skills or experience that aren’t on Ben’s CV yet.</p>
+        </header>
         <ol class="jobs" role="list">
         <li class="job" data-tier="stretch" data-id="j-2ff13a9d1098" data-search="ai orchestrator (ai product builder) circuscompany open to candidates from all countries (himalayas); work location negotiable mid-level per himalayas; lead a team of ai agents across planning, design, marketing and development; send a resume, proof of skills and an ai project ai agent orchestration and building ai products, which lines up with his agentic workflow engine and automation work. 1-year freelance contract (permanent negotiable), not a salaried job; needs an ai project submission and email application, and the scope covers design and marketing too.">
           <div class="job-main">
@@ -447,6 +484,25 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
           <div class="job-action">
             <a class="button" href="https://himalayas.app/companies/circuscompany/jobs/ai-orchestrator-ai-product-builder" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
             <p class="job-source">Found via live search (Himalayas). Verified: Himalayas page read, which links the employer posting; applications by email only to hello@cscom.io, 2026-12-01.</p>
+          </div>
+        </li>
+        <li class="job" data-tier="stretch" data-id="j-a4d95d0769d1" data-search="rockstar fullstack developer manara afghanistan, albania, algeria, andorra, angola, anguilla, antarctica, antigua and barbuda, argentina, armenia, aruba, austria, azerbaijan, bahamas, bahrain, barbados, belarus, belgium, belize, benin, bermuda, bolivia, bonaire, sint eustatius and saba, bosnia and herzegovina, botswana, bouvet island, brazil, bulgaria, burkina faso, burundi, cabo verde, cameroon, canada, cayman islands, central african republic, chad, chile, colombia, comoros, congo, congo, the democratic republic of the, cook islands, costa rica, croatia, cuba, curaçao, cyprus, czechia, côte d&#x27;ivoire, denmark, djibouti, dominica, dominican republic, ecuador, egypt, el salvador, equatorial guinea, eritrea, estonia, eswatini, ethiopia, falkland islands (malvinas), faroe islands, finland, france, french guiana, french southern territories, gabon, gambia, georgia, germany, ghana, gibraltar, greece, greenland, grenada, guadeloupe, guatemala, guernsey, guinea, guinea-bissau, guyana, haiti, heard island and mcdonald islands, holy see (vatican city state), honduras, hungary, iceland, iran, iraq, ireland, isle of man, israel, italy, jamaica, jersey, jordan, kazakhstan, kenya, kosovo, kuwait, kyrgyzstan, latvia, lebanon, lesotho, liberia, libya, liechtenstein, lithuania, luxembourg, madagascar, malawi, mali, malta, martinique, mauritania, mauritius, mayotte, mexico, moldova, monaco, montenegro, montserrat, morocco, mozambique, namibia, netherlands, nicaragua, niger, nigeria, north macedonia, norway, oman, palestine, state of, panama, paraguay, peru, poland, portugal, puerto rico, qatar, romania, russian federation, rwanda, réunion, saint barthélemy, saint helena, ascension and tristan da cunha, saint kitts and nevis, saint lucia, saint martin (french part), saint pierre and miquelon, saint vincent and the grenadines, san marino, sao tome and principe, saudi arabia, senegal, serbia, seychelles, sierra leone, sint maarten (dutch part), slovakia, slovenia, somalia, south africa, south georgia and the south sandwich islands, south sudan, spain, sudan, suriname, svalbard and jan mayen, sweden, switzerland, syrian arab republic, tajikistan, tanzania, togo, trinidad and tobago, tunisia, turkey, turkmenistan, turks and caicos islands, uganda, ukraine, united arab emirates, united kingdom, united states, uruguay, uzbekistan, venezuela, virgin islands, british, virgin islands, u.s., western sahara, yemen, zambia, zimbabwe, åland islands not read (unchecked) passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming kenya). not opened on the employer page. unchecked: could not open the posting page (http error 403: forbidden). the source location tag has not been confirmed on the employer page.">
+          <div class="job-main">
+            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Unchecked</span></p>
+            <h4 class="job-title">Rockstar Fullstack Developer</h4>
+            <p class="job-company">Manara</p>
+            <p class="job-note note-fit"><strong>Fit.</strong> Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.</p>
+            <p class="job-note note-gap"><strong>Gaps.</strong> Unchecked: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.</p>
+          </div>
+          <dl class="job-facts">
+            <div><dt>Location</dt><dd>Afghanistan, Albania, Algeria, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina, Armenia, Aruba, Austria, Azerbaijan, Bahamas, Bahrain, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Bouvet Island, Brazil, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Canada, Cayman Islands, Central African Republic, Chad, Chile, Colombia, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Costa Rica, Croatia, Cuba, Curaçao, Cyprus, Czechia, Côte d&#x27;Ivoire, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Heard Island and McDonald Islands, Holy See (Vatican City State), Honduras, Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jamaica, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Moldova, Monaco, Montenegro, Montserrat, Morocco, Mozambique, Namibia, Netherlands, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Panama, Paraguay, Peru, Poland, Portugal, Puerto Rico, Qatar, Romania, Russian Federation, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Georgia and the South Sandwich Islands, South Sudan, Spain, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Venezuela, Virgin Islands, British, Virgin Islands, U.S., Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands</dd></div>
+            <div><dt>Posted</dt><dd>2026-12-01</dd></div>
+            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
+            <div><dt>Experience</dt><dd>Not read (unchecked)</dd></div>
+          </dl>
+          <div class="job-action">
+            <a class="button" href="https://himalayas.app/companies/manara/jobs/rockstar-fullstack-developer" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
+            <p class="job-source">Found via Himalayas (live search). Verified: Not hand-checked; taken from today&#x27;s live-search filters only..</p>
           </div>
         </li>
         <li class="job" data-tier="stretch" data-id="j-c437ac2a1bd5" data-search="developer relations engineer canonical remote not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
@@ -488,740 +544,491 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
           </div>
         </li>
         </ol>
+      </section>
+
+      <div class="empty" id="empty" hidden>
+        <p id="empty-text">No roles match.</p>
+        <p><button type="button" class="link-button" id="clear-filters">Clear search and filters</button></p>
+      </div>
+
+      <section class="gone" id="gone" aria-labelledby="gone-heading">
+        <h3 id="gone-heading">No longer listed since 30 November</h3>
+        <p>On the 30 November shortlist, but not on this one.</p>
+        <ul role="list">
+          <li><a href="https://www.zeraki.app/jobs/ai-engineer-1" target="_blank" rel="noopener noreferrer">AI Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, Zeraki.
+            <span class="quiet">Was Top fit on 30 November. Not found in this run’s search.</span></li>
+          <li><a href="https://job-boards.greenhouse.io/canonical/jobs/6401160" target="_blank" rel="noopener noreferrer">Python Software Engineer, Commercial Systems<span class="visually-hidden"> (opens in new tab)</span></a>, Canonical.
+            <span class="quiet">Was Top fit on 30 November. Not found in this run’s search.</span></li>
+          <li><a href="https://www.brightermonday.co.ke/listings/database-software-engineer-2kqr66" target="_blank" rel="noopener noreferrer">Database Software Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, Neptune Software Ltd.
+            <span class="quiet">Was Top fit on 30 November. Not found in this run’s search.</span></li>
+          <li><a href="https://www.pentapay.africa/careers" target="_blank" rel="noopener noreferrer">Full Stack Developer<span class="visually-hidden"> (opens in new tab)</span></a>, PentaPay.
+            <span class="quiet">Was Top fit on 30 November. Not found in this run’s search.</span></li>
+          <li><a href="https://www.pentapay.africa/careers" target="_blank" rel="noopener noreferrer">ML Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, PentaPay.
+            <span class="quiet">Was Top fit on 30 November. Not found in this run’s search.</span></li>
+          <li><a href="https://job-boards.greenhouse.io/canonical/jobs/6132532" target="_blank" rel="noopener noreferrer">Cloud Field Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, Canonical.
+            <span class="quiet">Was Stretch on 30 November. Not found in this run’s search.</span></li>
+          <li><a href="https://job-boards.greenhouse.io/canonical/jobs/6783943" target="_blank" rel="noopener noreferrer">MLOps Field Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, Canonical.
+            <span class="quiet">Was Stretch on 30 November. Not found in this run’s search.</span></li>
+        </ul>
+      </section>
+    </div>
+    <div class="appendix">
+      <div class="wrap">
+      <details class="dropped">
+        <summary><h3>Appendix: dropped roles</h3> <span>11 reviewed closely, with the reason each was rejected</span></summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Location as stated</th><th scope="col">Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550" target="_blank" rel="noopener noreferrer">AI &amp; Automation Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">BURN</td>
+              <td data-label="Location as stated">Nairobi, Kenya</td>
+              <td data-label="Reason">Skills and experience section asks for at least 3 years; he has about 1 year.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://jobs.micro1.ai/post/49f8dcd8-ebf2-4608-a9c3-0b63b20e3df5" target="_blank" rel="noopener noreferrer">Simulation Engineer, Physics Calibration &amp; Sim-to-Real Validation<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">micro1</td>
+              <td data-label="Location as stated">Remote (global)</td>
+              <td data-label="Reason">Robotics physics-simulation specialist role, off his Python/web/LLM profile (new on micro1 today; title and live-search filter only, posting is a script-loaded page).</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.fuzu.com/kenya/jobs/junior-software-developer-adrian-group" target="_blank" rel="noopener noreferrer">Junior Software Developer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Adrian Group (RIANA Group)</td>
+              <td data-label="Location as stated">Nairobi, on-site</td>
+              <td data-label="Reason">RIANA Group, which he dropped on 30 Nov; role is on-site Laravel, React and C#.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.fuzu.com/kenya/jobs/python-and-kubernetes-software-engineer-data-workflows-ai-ml-analytics-canonical" target="_blank" rel="noopener noreferrer">Python and Kubernetes Software Engineer, Data, Workflows, AI/ML &amp; Analytics<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Canonical</td>
+              <td data-label="Location as stated">Remote, Kenya (Fuzu)</td>
+              <td data-label="Reason">Kubernetes-heavy senior-leaning data platform role.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.fuzu.com/kenya/jobs/juju-software-engineer-go-canonical-2ac71b3d" target="_blank" rel="noopener noreferrer">Juju Software Engineer (Go)<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Canonical</td>
+              <td data-label="Location as stated">Remote, Kenya (Fuzu)</td>
+              <td data-label="Reason">Go is not on his CV.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://himalayas.app/companies/rise-data-labs/jobs/ai-training-python-coding-specialist" target="_blank" rel="noopener noreferrer">AI Training Python Coding Specialist<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Rise Data Labs</td>
+              <td data-label="Location as stated">Worldwide</td>
+              <td data-label="Reason">Contract data annotation work, not an engineering role.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/5147895-software-developer-technical-problem-solving-clone" target="_blank" rel="noopener noreferrer">Software Developer - Technical Problem Solving<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">CloakHQ</td>
+              <td data-label="Location as stated">Remote, worldwide</td>
+              <td data-label="Reason">Browser-automation anti-detection work; read only in the browser results list, not verified further.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/5145466-founding-ai-engineer-teach-the-network-to-act" target="_blank" rel="noopener noreferrer">Founding AI Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">iAM</td>
+              <td data-label="Location as stated">Remote, worldwide</td>
+              <td data-label="Reason">Founding-level role, equity 1-2%; too senior.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/5145459-lead-full-stack-engineer-advanced-ai" target="_blank" rel="noopener noreferrer">Lead Full-Stack Engineer - Advanced AI<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">AppGenie</td>
+              <td data-label="Location as stated">Remote, worldwide</td>
+              <td data-label="Reason">Lead title.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/3349941-startup-full-stack-engineer-founding-member" target="_blank" rel="noopener noreferrer">Startup - Full Stack Engineer (Founding Member)<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Metry AI</td>
+              <td data-label="Location as stated">Several countries</td>
+              <td data-label="Reason">Founding-member role, equity only (0.2-0.5%), no salary shown.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.myjobmag.co.ke/job/it-intern-valley-hospital" target="_blank" rel="noopener noreferrer">IT Intern<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Valley Hospital</td>
+              <td data-label="Location as stated">Nakuru, KE</td>
+              <td data-label="Reason">Not eligible: open only to current students (internship or attachment); Ben has graduated.</td>
+            </tr>
+          </tbody>
+        </table>
       </details>
+      </div>
     </div>
   </section>
 
   <section id="kenya" class="section section-local" data-section="local" aria-labelledby="kenya-heading" tabindex="-1">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Part two</p>
-        <h2 id="kenya-heading">Kenya jobs</h2>
-        <p>29 roles: based in Kenya or posted by a Kenyan employer (the card shows the posting’s own location).</p>
+        <p class="eyebrow">Part two: Kenya jobs</p>
+        <h2 id="kenya-heading">Roles in Nairobi</h2>
+        <p>28 roles: 25 roles from the Kenya job boards and careers pages (each posting opened today unless marked Unchecked), and 3 from MyJobMag and LinkedIn found by the local search at 7:20 AM EAT. Each links to its own posting.</p>
       </header>
-      <h3 class="fit-head" id="kenya-strong">Strong fit <span class="count">2</span></h3>
-      <ol class="jobs fit-strong" role="list">
-        <li class="job" data-tier="top" data-id="j-ede77c7c3fe6" data-search="software developer / multimedia specialist futuristic ltd kenya 2 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Top fit<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">SOFTWARE DEVELOPER / MULTIMEDIA SPECIALIST</h4>
-            <p class="job-company">Futuristic Ltd</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-03</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>2 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.brightermonday.co.ke/listings/software-developer-multimedia-specialist-0k2mzd" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via BrighterMonday (render.py collectors). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="top" data-id="j-0569e4c896c4" data-search="laravel backend engineer endelea finance nairobi, kenya not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Top fit<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Laravel Backend Engineer</h4>
-            <p class="job-company">Endelea Finance</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, Kenya</dd></div>
-            <div><dt>Posted</dt><dd>Not stated</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://endeleafinance.com/careers/laravel-backend-engineer" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Careers-watchlist (render.py collectors). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (employer&#x27;s own careers page (careers watchlist))..</p>
-          </div>
-        </li>
+      <p class="local-note local-error">LinkedIn reported a problem this morning (HTTP 429 on 5 of 27 keywords (backend engineer, solutions consultant, sales engineer, flutter developer, business analyst); others completed), so some of its roles may be missing.</p>
+      <ol class="local-jobs" role="list">
+          <li class="local-job kenya-card" data-id="j-ede77c7c3fe6">
+            <h3 class="local-title"><a href="https://www.brightermonday.co.ke/listings/software-developer-multimedia-specialist-0k2mzd" target="_blank" rel="noopener noreferrer">SOFTWARE DEVELOPER / MULTIMEDIA SPECIALIST<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Futuristic Ltd</p>
+            <p class="local-meta">Kenya · BrighterMonday · Posted 2026-11-03 · Board closing date 2027-02-01</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-0569e4c896c4">
+            <h3 class="local-title"><a href="https://endeleafinance.com/careers/laravel-backend-engineer" target="_blank" rel="noopener noreferrer">Laravel Backend Engineer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Endelea Finance</p>
+            <p class="local-meta">Nairobi, Kenya · Careers-watchlist</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-dad95be58e2c">
+            <h3 class="local-title"><a href="https://pesapal.careers-page.com/jobs/e6dbecb7-649a-4639-8234-efa3844f3f34" target="_blank" rel="noopener noreferrer">IT Support Officer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Pesapal</p>
+            <p class="local-meta">Kampala, Uganda · Careers-watchlist · Posted 2026-09-14 · Closes 2026-12-31</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+            <p class="local-fit"><strong>Gaps:</strong> First posted 2026-09-14; the posting still accepts applications until 2026-12-31. The posting places this role in Kampala, Uganda, not Kenya; check before applying.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-ac7b98bb7439">
+            <h3 class="local-title"><a href="https://www.brightermonday.co.ke/listings/data-analyst-9k85xj" target="_blank" rel="noopener noreferrer">DATA ANALYST<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">BrighterMonday Consulting</p>
+            <p class="local-meta">Kenya · BrighterMonday · Posted 2026-09-28 · Board closing date 2026-12-27</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+            <p class="local-fit"><strong>Gaps:</strong> First posted 2026-09-28; the posting still accepts applications until 2026-12-27.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-0bb902e2fdc5">
+            <h3 class="local-title"><a href="https://www.brightermonday.co.ke/listings/data-analyst-intern-n9dwrz" target="_blank" rel="noopener noreferrer">Data Analyst-Intern<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Eezy Track Limited</p>
+            <p class="local-meta">Kenya · BrighterMonday · Posted 2026-10-02 · Board closing date 2026-12-31</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+            <p class="local-fit"><strong>Gaps:</strong> First posted 2026-10-02; the posting still accepts applications until 2026-12-31.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-3013a01682ae">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/it-support-intern-azam-tv-kenya" target="_blank" rel="noopener noreferrer">IT Support Intern<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Azam TV Kenya</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-12-01 · Board closing date 2026-12-03</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-63c1e854e1bb">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/analytics-engineer-jacaranda-health" target="_blank" rel="noopener noreferrer">Analytics Engineer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Jacaranda Health</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-12-01 · Board closing date 2026-12-08</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-9f7e91c6dd9d">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/cloud-engineer-3-positions-onfon-mobile" target="_blank" rel="noopener noreferrer">Cloud Engineer- 3 Positions<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Onfon Mobile</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-12-01 · Board closing date 2026-12-08</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-8ce0bcb1d7dd">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/information-technology-it-officer-acorn-hospital-mombasa" target="_blank" rel="noopener noreferrer">Information Technology (IT) Officer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Acorn Hospital Mombasa</p>
+            <p class="local-meta">Mombasa, KE · MyJobMag · Posted 2026-11-30 · Board closing date 2026-12-07</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-dc0ed10eb55c">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/ict-officer-interns-6-posts-kenya-electricity-generating-company-kengen" target="_blank" rel="noopener noreferrer">ICT Officer Interns - 6 Posts<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Kenya Electricity Generating Company PLC, KenGen</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-30 · Board closing date 2026-12-30</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-8bcdf1b3ab62">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/data-analyst-mount-kenya-university" target="_blank" rel="noopener noreferrer">Data Analyst<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Mount Kenya University</p>
+            <p class="local-meta">Thika, KE · MyJobMag · Posted 2026-11-27 · Board closing date 2026-12-12</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-310de7c69798">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/information-communication-technology-ict-officer-i-county-assembly-of-machakos" target="_blank" rel="noopener noreferrer">Information Communication Technology (ICT) Officer I<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">County Assembly Of Machakos</p>
+            <p class="local-meta">Machakos, KE · MyJobMag · Posted 2026-11-26 · Board closing date 2026-12-09</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-dc10cf813b33">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/information-and-communications-technology-ict-intern-population-services-international-psi" target="_blank" rel="noopener noreferrer">Information and Communications Technology (ICT) Intern<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Population Services International (PSI)</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-26 · Board closing date 2026-12-04</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-e4be8c080a48">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/diploma-in-ict-it-internship-nairobi-kemya-medical-research-kemri" target="_blank" rel="noopener noreferrer">Diploma In ICT/IT Internship Nairobi<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Kenya Medical Research - KEMRI</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-25 · Board closing date 2026-12-12</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-4e66313e7284">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/diploma-in-ict-or-it-internship-kisumu-kemya-medical-research-kemri-1" target="_blank" rel="noopener noreferrer">Diploma In ICT or IT Internship Kisumu<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Kenya Medical Research - KEMRI</p>
+            <p class="local-meta">Kisumu, KE · MyJobMag · Posted 2026-11-25 · Board closing date 2026-12-12</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-ce17ee48a44f">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/information-technology-computer-science-intern-kisumu-diageo-1" target="_blank" rel="noopener noreferrer">Information Technology / Computer Science -Intern– Kisumu<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Diageo</p>
+            <p class="local-meta">Kisumu, KE · MyJobMag · Posted 2026-11-21 · Board closing date 2026-12-03</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-52d79544221f">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/operations-admin-and-canteen-data-analyst-burn" target="_blank" rel="noopener noreferrer">Operations Admin &amp; Canteen Data Analyst<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">BURN</p>
+            <p class="local-meta">Kiambu, KE · MyJobMag · Posted 2026-11-20 · Board closing date 2026-12-20</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-a11b86a1cf8c">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/system-administrator-i-bomet-university-college" target="_blank" rel="noopener noreferrer">System Administrator I<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Bomet University College</p>
+            <p class="local-meta">Kenya · MyJobMag · Posted 2026-11-18</p>
+            <p class="local-meta">Unchecked: could not open the posting page (HTTP Error 507: Insufficient Storage).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-749e7fbaa819">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/digital-policy-ai-researcher-united-nations-environment-programme-unep-2" target="_blank" rel="noopener noreferrer">Digital Policy &amp; AI Researcher<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">United Nations Environment Programme (UNEP)</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-11 · Board closing date 2026-12-24</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-a53d24b15a40">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/ai-and-automation-developer-salix-data" target="_blank" rel="noopener noreferrer">AI and Automation Developer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Salix Data</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-11 · Board closing date 2026-12-11</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-9f878a508bdc">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/digital-communication-and-cybersecurity-specialist-center-for-global-health-and-pandemic-intelligence" target="_blank" rel="noopener noreferrer">Digital Communication and Cybersecurity Specialist<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Center for Global Health and Pandemic Intelligence</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-10 · Board closing date 2026-12-10</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-9c2fe994e807">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/qa-engineer-connected-devices-electric-team-burn-1" target="_blank" rel="noopener noreferrer">QA Engineer, Connected Devices — Electric Team<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">BURN</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-04 · Board closing date 2026-12-04</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-03ce700d4e41">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/solutions-engineer-pre-sales-french-speaking-gap-recruitment-services-limited" target="_blank" rel="noopener noreferrer">Solutions Engineer (Pre-sales) - French Speaking<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Gap Recruitment Services Limited</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-11-02 · Board closing date 2026-12-02</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-2dceba3b31c0">
+            <h3 class="local-title"><a href="https://www.fuzu.com/kenya/jobs/business-systems-analyst-job-britam-corporate-staffing-services" target="_blank" rel="noopener noreferrer">Business Systems Analyst Job Britam<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Corporate Staffing Services</p>
+            <p class="local-meta">Nairobi, KE · Fuzu · Posted 2026-11-29 · Board closing date 2026-12-08</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-b9973ddd65a2">
+            <h3 class="local-title"><a href="https://www.fuzu.com/kenya/jobs/ict-intern-population-services-kenya" target="_blank" rel="noopener noreferrer">ICT Intern<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Population Services Kenya</p>
+            <p class="local-meta">Nairobi, KE · Fuzu · Posted 2026-11-27 · Board closing date 2026-12-05</p>
+            <p class="local-meta">Posting checked 1 Dec.</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550" target="_blank" rel="noopener noreferrer">AI &amp; Automation Engineer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">BURN</p>
+            <p class="local-meta">Nairobi, Nairobi County, Kenya · LinkedIn · Posted 2026-11-30</p>
+            <p class="local-fit"><strong>Fit:</strong> AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.linkedin.com/jobs/view/fuel-card-system-support-officer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496255415" target="_blank" rel="noopener noreferrer">Fuel Card System Support Officer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Entry-level Jobs in Kenya - campusbiz.co.ke</p>
+            <p class="local-meta">Nairobi, Nairobi County, Kenya · LinkedIn · Posted 2026-12-01</p>
+            <p class="local-fit"><strong>Fit:</strong> Entry-level system support role that fits his tech support background</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.linkedin.com/jobs/view/technical-specialist-east-kenya-at-lenovo-4480207996" target="_blank" rel="noopener noreferrer">Technical Specialist - East Kenya<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Lenovo</p>
+            <p class="local-meta">Nairobi, Nairobi County, Kenya · LinkedIn · Posted 2026-11-30</p>
+            <p class="local-fit"><strong>Fit:</strong> Technical specialist role; check seniority, may lean toward pre-sales or technical support</p>
+          </li>
       </ol>
-      <details class="fit-maybe" id="kenya-maybe">
-        <summary>Maybe <span class="count">27</span></summary>
-        <ol class="jobs" role="list">
-        <li class="job" data-tier="stretch" data-id="j-dad95be58e2c" data-search="it support officer pesapal kampala, uganda 2 years (from the posting text) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. first posted 2026-09-14; the posting still accepts applications until 2026-12-31. the posting places this role in kampala, uganda, not kenya; check before applying. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">IT Support Officer</h4>
-            <p class="job-company">Pesapal</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> First posted 2026-09-14; the posting still accepts applications until 2026-12-31. The posting places this role in Kampala, Uganda, not Kenya; check before applying. Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kampala, Uganda</dd></div>
-            <div><dt>Posted</dt><dd>2026-09-14</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>2 years (from the posting text)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://pesapal.careers-page.com/jobs/e6dbecb7-649a-4639-8234-efa3844f3f34" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Careers-watchlist (render.py collectors). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-ac7b98bb7439" data-search="data analyst brightermonday consulting kenya 3 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. first posted 2026-09-28; the posting still accepts applications until 2026-12-27. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">DATA ANALYST</h4>
-            <p class="job-company">BrighterMonday Consulting</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> First posted 2026-09-28; the posting still accepts applications until 2026-12-27. Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-09-28</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>3 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.brightermonday.co.ke/listings/data-analyst-9k85xj" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via BrighterMonday (render.py collectors). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-0bb902e2fdc5" data-search="data analyst-intern eezy track limited kenya 0.1 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. first posted 2026-10-02; the posting still accepts applications until 2026-12-31. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Data Analyst-Intern</h4>
-            <p class="job-company">Eezy Track Limited</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> First posted 2026-10-02; the posting still accepts applications until 2026-12-31. Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-10-02</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>0.1 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.brightermonday.co.ke/listings/data-analyst-intern-n9dwrz" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via BrighterMonday (render.py collectors). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-a4d95d0769d1" data-search="rockstar fullstack developer manara afghanistan, albania, algeria, andorra, angola, anguilla, antarctica, antigua and barbuda, argentina, armenia, aruba, austria, azerbaijan, bahamas, bahrain, barbados, belarus, belgium, belize, benin, bermuda, bolivia, bonaire, sint eustatius and saba, bosnia and herzegovina, botswana, bouvet island, brazil, bulgaria, burkina faso, burundi, cabo verde, cameroon, canada, cayman islands, central african republic, chad, chile, colombia, comoros, congo, congo, the democratic republic of the, cook islands, costa rica, croatia, cuba, curaçao, cyprus, czechia, côte d&#x27;ivoire, denmark, djibouti, dominica, dominican republic, ecuador, egypt, el salvador, equatorial guinea, eritrea, estonia, eswatini, ethiopia, falkland islands (malvinas), faroe islands, finland, france, french guiana, french southern territories, gabon, gambia, georgia, germany, ghana, gibraltar, greece, greenland, grenada, guadeloupe, guatemala, guernsey, guinea, guinea-bissau, guyana, haiti, heard island and mcdonald islands, holy see (vatican city state), honduras, hungary, iceland, iran, iraq, ireland, isle of man, israel, italy, jamaica, jersey, jordan, kazakhstan, kenya, kosovo, kuwait, kyrgyzstan, latvia, lebanon, lesotho, liberia, libya, liechtenstein, lithuania, luxembourg, madagascar, malawi, mali, malta, martinique, mauritania, mauritius, mayotte, mexico, moldova, monaco, montenegro, montserrat, morocco, mozambique, namibia, netherlands, nicaragua, niger, nigeria, north macedonia, norway, oman, palestine, state of, panama, paraguay, peru, poland, portugal, puerto rico, qatar, romania, russian federation, rwanda, réunion, saint barthélemy, saint helena, ascension and tristan da cunha, saint kitts and nevis, saint lucia, saint martin (french part), saint pierre and miquelon, saint vincent and the grenadines, san marino, sao tome and principe, saudi arabia, senegal, serbia, seychelles, sierra leone, sint maarten (dutch part), slovakia, slovenia, somalia, south africa, south georgia and the south sandwich islands, south sudan, spain, sudan, suriname, svalbard and jan mayen, sweden, switzerland, syrian arab republic, tajikistan, tanzania, togo, trinidad and tobago, tunisia, turkey, turkmenistan, turks and caicos islands, uganda, ukraine, united arab emirates, united kingdom, united states, uruguay, uzbekistan, venezuela, virgin islands, british, virgin islands, u.s., western sahara, yemen, zambia, zimbabwe, åland islands not read (unchecked) passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming kenya). not opened on the employer page. unchecked: could not open the posting page (http error 403: forbidden). the source location tag has not been confirmed on the employer page.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Unchecked</span></p>
-            <h4 class="job-title">Rockstar Fullstack Developer</h4>
-            <p class="job-company">Manara</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed automated filters (posted in the last 7 days, target-role title, listed as worldwide or naming Kenya). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Unchecked: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Afghanistan, Albania, Algeria, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina, Armenia, Aruba, Austria, Azerbaijan, Bahamas, Bahrain, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Bouvet Island, Brazil, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Canada, Cayman Islands, Central African Republic, Chad, Chile, Colombia, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Costa Rica, Croatia, Cuba, Curaçao, Cyprus, Czechia, Côte d&#x27;Ivoire, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Heard Island and McDonald Islands, Holy See (Vatican City State), Honduras, Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jamaica, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Moldova, Monaco, Montenegro, Montserrat, Morocco, Mozambique, Namibia, Netherlands, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Panama, Paraguay, Peru, Poland, Portugal, Puerto Rico, Qatar, Romania, Russian Federation, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Georgia and the South Sandwich Islands, South Sudan, Spain, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Venezuela, Virgin Islands, British, Virgin Islands, U.S., Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands</dd></div>
-            <div><dt>Posted</dt><dd>2026-12-01</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not read (unchecked)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://himalayas.app/companies/manara/jobs/rockstar-fullstack-developer" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Himalayas (live search). Verified: Not hand-checked; taken from today&#x27;s live-search filters only..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-3013a01682ae" data-search="it support intern azam tv kenya nairobi, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">IT Support Intern</h4>
-            <p class="job-company">Azam TV Kenya</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-12-01</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/it-support-intern-azam-tv-kenya" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-63c1e854e1bb" data-search="analytics engineer jacaranda health nairobi, ke 2 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Analytics Engineer</h4>
-            <p class="job-company">Jacaranda Health</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-12-01</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>2 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/analytics-engineer-jacaranda-health" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-9f7e91c6dd9d" data-search="cloud engineer- 3 positions onfon mobile nairobi, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Cloud Engineer- 3 Positions</h4>
-            <p class="job-company">Onfon Mobile</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-12-01</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/cloud-engineer-3-positions-onfon-mobile" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-8ce0bcb1d7dd" data-search="information technology (it) officer acorn hospital mombasa mombasa, ke 2 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Information Technology (IT) Officer</h4>
-            <p class="job-company">Acorn Hospital Mombasa</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Mombasa, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-30</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>2 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/information-technology-it-officer-acorn-hospital-mombasa" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-dc0ed10eb55c" data-search="ict officer interns - 6 posts kenya electricity generating company plc, kengen nairobi, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">ICT Officer Interns - 6 Posts</h4>
-            <p class="job-company">Kenya Electricity Generating Company PLC, KenGen</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-30</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/ict-officer-interns-6-posts-kenya-electricity-generating-company-kengen" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-8bcdf1b3ab62" data-search="data analyst mount kenya university thika, ke 3 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Data Analyst</h4>
-            <p class="job-company">Mount Kenya University</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Thika, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-27</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>3 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/data-analyst-mount-kenya-university" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-310de7c69798" data-search="information communication technology (ict) officer i county assembly of machakos machakos, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Information Communication Technology (ICT) Officer I</h4>
-            <p class="job-company">County Assembly Of Machakos</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Machakos, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-26</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/information-communication-technology-ict-officer-i-county-assembly-of-machakos" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-dc10cf813b33" data-search="information and communications technology (ict) intern population services international (psi) nairobi, ke 1 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Information and Communications Technology (ICT) Intern</h4>
-            <p class="job-company">Population Services International (PSI)</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-26</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>1 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/information-and-communications-technology-ict-intern-population-services-international-psi" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-e4be8c080a48" data-search="diploma in ict/it internship nairobi kenya medical research - kemri nairobi, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Diploma In ICT/IT Internship Nairobi</h4>
-            <p class="job-company">Kenya Medical Research - KEMRI</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-25</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/diploma-in-ict-it-internship-nairobi-kemya-medical-research-kemri" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-4e66313e7284" data-search="diploma in ict or it internship kisumu kenya medical research - kemri kisumu, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Diploma In ICT or IT Internship Kisumu</h4>
-            <p class="job-company">Kenya Medical Research - KEMRI</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kisumu, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-25</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/diploma-in-ict-or-it-internship-kisumu-kemya-medical-research-kemri-1" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-ce17ee48a44f" data-search="information technology / computer science -intern– kisumu diageo kisumu, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Information Technology / Computer Science -Intern– Kisumu</h4>
-            <p class="job-company">Diageo</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kisumu, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-21</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/information-technology-computer-science-intern-kisumu-diageo-1" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-52d79544221f" data-search="operations admin &amp; canteen data analyst burn kiambu, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Operations Admin &amp; Canteen Data Analyst</h4>
-            <p class="job-company">BURN</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kiambu, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-20</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/operations-admin-and-canteen-data-analyst-burn" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-a11b86a1cf8c" data-search="system administrator i bomet university college kenya not read (unchecked) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. unchecked: could not open the posting page (http error 507: insufficient storage). ">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Unchecked</span></p>
-            <h4 class="job-title">System Administrator I</h4>
-            <p class="job-company">Bomet University College</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Unchecked: could not open the posting page (HTTP Error 507: Insufficient Storage). </p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-18</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not read (unchecked)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/system-administrator-i-bomet-university-college" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Not hand-checked; taken from today&#x27;s Kenya board collectors only..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-749e7fbaa819" data-search="digital policy &amp; ai researcher united nations environment programme (unep) nairobi, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Digital Policy &amp; AI Researcher</h4>
-            <p class="job-company">United Nations Environment Programme (UNEP)</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-11</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/digital-policy-ai-researcher-united-nations-environment-programme-unep-2" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-a53d24b15a40" data-search="ai and automation developer salix data nairobi, ke 3 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">AI and Automation Developer</h4>
-            <p class="job-company">Salix Data</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-11</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>3 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/ai-and-automation-developer-salix-data" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-9f878a508bdc" data-search="digital communication and cybersecurity specialist center for global health and pandemic intelligence nairobi, ke not stated on the posting passed the kenya board filters (target-role title, kenya location). not opened on the employer page. experience asked not read automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Digital Communication and Cybersecurity Specialist</h4>
-            <p class="job-company">Center for Global Health and Pandemic Intelligence</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Experience asked not read automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-10</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/digital-communication-and-cybersecurity-specialist-center-for-global-health-and-pandemic-intelligence" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-9c2fe994e807" data-search="qa engineer, connected devices — electric team burn nairobi, ke 4 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">QA Engineer, Connected Devices — Electric Team</h4>
-            <p class="job-company">BURN</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-04</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>4 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/qa-engineer-connected-devices-electric-team-burn-1" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-03ce700d4e41" data-search="solutions engineer (pre-sales) - french speaking gap recruitment services limited nairobi, ke 3 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Solutions Engineer (Pre-sales) - French Speaking</h4>
-            <p class="job-company">Gap Recruitment Services Limited</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-02</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>3 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.myjobmag.co.ke/job/solutions-engineer-pre-sales-french-speaking-gap-recruitment-services-limited" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via MyJobMag (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-2dceba3b31c0" data-search="business systems analyst job britam corporate staffing services nairobi, ke 3 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">Business Systems Analyst Job Britam</h4>
-            <p class="job-company">Corporate Staffing Services</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-29</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>3 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.fuzu.com/kenya/jobs/business-systems-analyst-job-britam-corporate-staffing-services" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Fuzu (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="j-b9973ddd65a2" data-search="ict intern population services kenya nairobi, ke 1 years (from the posting) passed the kenya board filters (target-role title, kenya location). not opened on the employer page. seniority and duties not summarised automatically; read the posting before applying.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 30 November briefing</span></span> <span class="quiet">Posting checked 1 Dec</span></p>
-            <h4 class="job-title">ICT Intern</h4>
-            <p class="job-company">Population Services Kenya</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Passed the Kenya board filters (target-role title, Kenya location). Not opened on the employer page.</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Seniority and duties not summarised automatically; read the posting before applying.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, KE</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-27</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>1 years (from the posting)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.fuzu.com/kenya/jobs/ict-intern-population-services-kenya" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Fuzu (Kenya live search). Verified: Posting page opened 2026-12-01 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="k-f8f48fff74e9" data-search="ai &amp; automation engineer burn nairobi, nairobi county, kenya not stated on the listing ai and automation role that matches his llm integrations and n8n pipelines (ben applied to a different burn role, software qa intern, on nov 3) read the posting for the deadline and experience asked.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch</p>
-            <h4 class="job-title">AI &amp; Automation Engineer</h4>
-            <p class="job-company">BURN</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> AI and automation role that matches his LLM integrations and n8n pipelines (Ben applied to a different BURN role, Software QA Intern, on Nov 3)</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Read the posting for the deadline and experience asked.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, Nairobi County, Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-30</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>Not stated on the listing</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Kenya local search (LinkedIn). Verified: posting page opened 2026-12-01 over plain HTTP.</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="k-3e8211b75b3a" data-search="fuel card system support officer entry-level jobs in kenya - campusbiz.co.ke nairobi, nairobi county, kenya 1 years (from the posting text) entry-level system support role that fits his tech support background read the posting for the deadline and experience asked.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch</p>
-            <h4 class="job-title">Fuel Card System Support Officer</h4>
-            <p class="job-company">Entry-level Jobs in Kenya - campusbiz.co.ke</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Entry-level system support role that fits his tech support background</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Read the posting for the deadline and experience asked.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, Nairobi County, Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-12-01</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>1 years (from the posting text)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.linkedin.com/jobs/view/fuel-card-system-support-officer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496255415" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Kenya local search (LinkedIn). Verified: posting page opened 2026-12-01 over plain HTTP.</p>
-          </div>
-        </li>
-        <li class="job" data-tier="stretch" data-id="k-36bdd238e982" data-search="technical specialist - east kenya lenovo nairobi, nairobi county, kenya 10 years (from the posting text) technical specialist role; check seniority, may lean toward pre-sales or technical support read the posting for the deadline and experience asked.">
-          <div class="job-main">
-            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch</p>
-            <h4 class="job-title">Technical Specialist - East Kenya</h4>
-            <p class="job-company">Lenovo</p>
-            <p class="job-note note-fit"><strong>Fit.</strong> Technical specialist role; check seniority, may lean toward pre-sales or technical support</p>
-            <p class="job-note note-gap"><strong>Gaps.</strong> Read the posting for the deadline and experience asked.</p>
-          </div>
-          <dl class="job-facts">
-            <div><dt>Location</dt><dd>Nairobi, Nairobi County, Kenya</dd></div>
-            <div><dt>Posted</dt><dd>2026-11-30</dd></div>
-            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
-            <div><dt>Experience</dt><dd>10 years (from the posting text)</dd></div>
-          </dl>
-          <div class="job-action">
-            <a class="button" href="https://www.linkedin.com/jobs/view/technical-specialist-east-kenya-at-lenovo-4480207996" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
-            <p class="job-source">Found via Kenya local search (LinkedIn). Verified: posting page opened 2026-12-01 over plain HTTP.</p>
-          </div>
-        </li>
-        </ol>
-      </details>
+      <section class="feeds" id="feeds" aria-labelledby="feeds-heading">
+        <header class="feeds-head">
+          <h3 id="feeds-heading">From your feeds</h3>
+          <p>No new roles from Ben’s own job feeds today after removing ones already applied to or already listed above. Checked in the signed-in browser: MyJobMag personalised (about 75 pulled, 1 kept) and Fuzu (about 30 pulled, 1 kept).</p>
+        </header>
+      <p class="local-note local-error feed-error">MyJobMag personalised reported a problem this morning (Pages 1-3 read; pages 4-5 not read. The one fitting fresh role is already in the applied log.), so some of its roles may be missing.</p>
+      <p class="local-note local-error feed-error">Fuzu reported a problem this morning (Keyword searches (software, developer, AI), 10 listings each. One Canonical role moved to the main list after checking Greenhouse.), so some of its roles may be missing.</p>
+      <p class="local-note feed-excluded">Left out: Talent Match Africa AI Automation &amp; Operations Optimisation Specialist (already applied).</p>
+      </section>
     </div>
   </section>
 
   <section id="news" class="section section-news" data-section="news" aria-labelledby="news-heading" tabindex="-1">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Part three</p>
+        <p class="eyebrow">Part three: News</p>
         <h2 id="news-heading">Today in tech</h2>
+        <p>10 stories from 29–30 November 2026, each with a note on why it matters for Ben.</p>
       </header>
-      <div class="news-group ng-ai">
+      
+      <section class="news-group ng-ai" aria-labelledby="news-ai">
         <h3 id="news-ai">AI and LLMs</h3>
         <ol class="stories" role="list">
-          <li class="story">
-            <h4 class="story-title"><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer">Cursor is renamed Grok Build, with a rewritten Agents Window and a new terminal app<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Cursor becomes the Grok Build desktop app; the Agents Window was rewritten to be 3x more responsive, and the Grok Build TUI now runs Cursor&#x27;s agent harness with Anthropic, Google and open models. Adds multiplayer Projects, hosted Apps, an Agents SDK and computer use. @Build replaces @Cursor from December 7.</p>
-            <p><strong>Why it matters:</strong> The coding-agent tools you likely use are consolidating under Grok, and the Agents SDK and parallel agent workflows are directly usable for automation projects.</p>
-            <p class="story-meta">Grok (xAI), 30 Nov 2026</p>
-          </li>
-          <li class="story">
-            <h4 class="story-title"><a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" target="_blank" rel="noopener noreferrer">Anthropic delays pretraining of its next model to January; Amodei proposes AI legislation principles<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Dario Amodei&#x27;s essay sets out five principles for possible AI legislation and says Anthropic will delay the next model&#x27;s pretraining until January. He suggests a 60 to 90 day &#x27;speed limit&#x27; on using frontier models to improve successors, and Anthropic will trial a 14-day wait. Shares closed up nearly 16%, back above $100.</p>
-            <p><strong>Why it matters:</strong> Model release cadence from a major lab is slowing, so expect current Claude models to stay the integration target for agent work for a while.</p>
-            <p class="story-meta">CNBC, 30 Nov 2026</p>
-          </li>
-          <li class="story">
-            <h4 class="story-title"><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer">OpenAI proposes shared limits on how capable superintelligence gets relative to people<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Altman and Brockman propose evolving limits on how smart superintelligence becomes relative to people, and safeguards before passing capability thresholds. OpenAI says perplexity plus other evaluations is the best basis, with the first threshold focused on monitorability, and says it paused training and evaluation of its most capable models in September.</p>
-            <p><strong>Why it matters:</strong> Safety gating and monitorability are becoming part of how frontier models ship, which shapes the guardrails and evals employers will expect in agent projects.</p>
-            <p class="story-meta">OpenAI, 30 Nov 2026</p>
-          </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer">Cursor is renamed Grok Build, with a rewritten Agents Window and a new terminal app<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Cursor becomes the Grok Build desktop app; the Agents Window was rewritten to be 3x more responsive, and the Grok Build TUI now runs Cursor&#x27;s agent harness with Anthropic, Google and open models. Adds multiplayer Projects, hosted Apps, an Agents SDK and computer use. @Build replaces @Cursor from December 7.</p>
+              <p><strong>Why it matters:</strong> The coding-agent tools you likely use are consolidating under Grok, and the Agents SDK and parallel agent workflows are directly usable for automation projects.</p>
+              <p class="story-meta">Grok (xAI), 30 Nov 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" target="_blank" rel="noopener noreferrer">Anthropic delays pretraining of its next model to January; Amodei proposes AI legislation principles<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Dario Amodei&#x27;s essay sets out five principles for possible AI legislation and says Anthropic will delay the next model&#x27;s pretraining until January. He suggests a 60 to 90 day &#x27;speed limit&#x27; on using frontier models to improve successors, and Anthropic will trial a 14-day wait. Shares closed up nearly 16%, back above $100.</p>
+              <p><strong>Why it matters:</strong> Model release cadence from a major lab is slowing, so expect current Claude models to stay the integration target for agent work for a while.</p>
+              <p class="story-meta">CNBC, 30 Nov 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener noreferrer">OpenAI proposes shared limits on how capable superintelligence gets relative to people<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Altman and Brockman propose evolving limits on how smart superintelligence becomes relative to people, and safeguards before passing capability thresholds. OpenAI says perplexity plus other evaluations is the best basis, with the first threshold focused on monitorability, and says it paused training and evaluation of its most capable models in September.</p>
+              <p><strong>Why it matters:</strong> Safety gating and monitorability are becoming part of how frontier models ship, which shapes the guardrails and evals employers will expect in agent projects.</p>
+              <p class="story-meta">OpenAI, 30 Nov 2026</p>
+            </li>
         </ol>
-      </div>
-      <div class="news-group ng-startups">
+      </section>
+      <section class="news-group ng-startups" aria-labelledby="news-startups">
         <h3 id="news-startups">Startups and funding</h3>
         <ol class="stories" role="list">
-          <li class="story">
-            <h4 class="story-title"><a href="https://disruptafrica.com/2026/11/30/egyptian-logistics-startup-trella-raises-22m-pre-series-c-funding-round/" target="_blank" rel="noopener noreferrer">Egypt&#x27;s Trella raises $22M pre-Series C and says it is profitable<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>The round was co-led by Beltone Venture Capital and Verod-Kepple Africa Ventures, with RAED Ventures and Maersk participating. Trella has raised about US$67 million in total, and loads in Egypt grew more than 40 per cent year-on-year through 2026. Funds go to expansion and its Bosla enterprise logistics software.</p>
-            <p><strong>Why it matters:</strong> A profitable African logistics-software business is hiring-relevant proof that B2B workflow software is attracting growth capital on the continent.</p>
-            <p class="story-meta">Disrupt Africa, 30 Nov 2026</p>
-          </li>
-          <li class="story">
-            <h4 class="story-title"><a href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/" target="_blank" rel="noopener noreferrer">Nuvacore raises over $200M Series A at a valuation above $2.2B for AI-era CPUs<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Coatue led the round for the chip startup, founded eight months ago by former Apple engineers; Arm is a strategic investor. The founders argue AI agents that search the web and execute code will push inference demand toward CPUs.</p>
-            <p><strong>Why it matters:</strong> Investors are betting agent workloads change the compute stack, a signal that agentic AI remains the funded growth area.</p>
-            <p class="story-meta">TechCrunch, 30 Nov 2026</p>
-          </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://disruptafrica.com/2026/11/30/egyptian-logistics-startup-trella-raises-22m-pre-series-c-funding-round/" target="_blank" rel="noopener noreferrer">Egypt&#x27;s Trella raises $22M pre-Series C and says it is profitable<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>The round was co-led by Beltone Venture Capital and Verod-Kepple Africa Ventures, with RAED Ventures and Maersk participating. Trella has raised about US$67 million in total, and loads in Egypt grew more than 40 per cent year-on-year through 2026. Funds go to expansion and its Bosla enterprise logistics software.</p>
+              <p><strong>Why it matters:</strong> A profitable African logistics-software business is hiring-relevant proof that B2B workflow software is attracting growth capital on the continent.</p>
+              <p class="story-meta">Disrupt Africa, 30 Nov 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/" target="_blank" rel="noopener noreferrer">Nuvacore raises over $200M Series A at a valuation above $2.2B for AI-era CPUs<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Coatue led the round for the chip startup, founded eight months ago by former Apple engineers; Arm is a strategic investor. The founders argue AI agents that search the web and execute code will push inference demand toward CPUs.</p>
+              <p><strong>Why it matters:</strong> Investors are betting agent workloads change the compute stack, a signal that agentic AI remains the funded growth area.</p>
+              <p class="story-meta">TechCrunch, 30 Nov 2026</p>
+            </li>
         </ol>
-      </div>
-      <div class="news-group ng-hiring">
+      </section>
+      <section class="news-group ng-hiring" aria-labelledby="news-hiring">
         <h3 id="news-hiring">Hiring market</h3>
         <ol class="stories" role="list">
-          <li class="story">
-            <h4 class="story-title"><a href="https://www.hrdive.com/news/more-employers-say-ai-is-driving-not-reducing-job-growth/875893/" target="_blank" rel="noopener noreferrer">ZipRecruiter survey: more employers expect AI to drive headcount growth and entry-level hiring<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>30% of employers expect AI to be the leading reason for headcount growth in 2027 versus 21% expecting it to reduce staffing; 67% expect headcount to rise. 36% expect entry-level workers to be a larger share of new hires (32% last year), and 41% will pay more for candidates with AI skills.</p>
-            <p><strong>Why it matters:</strong> A rare positive signal for junior hiring, and it backs putting AI skills front and centre on your CV.</p>
-            <p class="story-meta">HR Dive, 30 Nov 2026</p>
-          </li>
-          <li class="story">
-            <h4 class="story-title"><a href="https://www.indiatoday.in/jobs/deep-dive/story/129-lakh-tech-job-cuts-by-september-could-december-and-january-bring-another-wave-educ-3049483-2026-11-30" target="_blank" rel="noopener noreferrer">Tech layoffs: SAP weighs 10,000 cuts as Google Cloud and Salesforce trim roles<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>1,29,488 tech employees across 296 companies had been laid off globally by September 7, 2026. SAP is reportedly weighing at least 10,000 cuts (about 9% of staff), which is unconfirmed; Google Cloud confirmed around 30 roles cut in India.</p>
-            <p><strong>Why it matters:</strong> Restructuring continues alongside AI investment, so remote roles at big tech remain competitive, and AI, cloud and automation skills are the safer lane.</p>
-            <p class="story-meta">India Today, 30 Nov 2026</p>
-          </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://www.hrdive.com/news/more-employers-say-ai-is-driving-not-reducing-job-growth/875893/" target="_blank" rel="noopener noreferrer">ZipRecruiter survey: more employers expect AI to drive headcount growth and entry-level hiring<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>30% of employers expect AI to be the leading reason for headcount growth in 2027 versus 21% expecting it to reduce staffing; 67% expect headcount to rise. 36% expect entry-level workers to be a larger share of new hires (32% last year), and 41% will pay more for candidates with AI skills.</p>
+              <p><strong>Why it matters:</strong> A rare positive signal for junior hiring, and it backs putting AI skills front and centre on your CV.</p>
+              <p class="story-meta">HR Dive, 30 Nov 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://www.indiatoday.in/jobs/deep-dive/story/129-lakh-tech-job-cuts-by-september-could-december-and-january-bring-another-wave-educ-3049483-2026-11-30" target="_blank" rel="noopener noreferrer">Tech layoffs: SAP weighs 10,000 cuts as Google Cloud and Salesforce trim roles<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>1,29,488 tech employees across 296 companies had been laid off globally by September 7, 2026. SAP is reportedly weighing at least 10,000 cuts (about 9% of staff), which is unconfirmed; Google Cloud confirmed around 30 roles cut in India.</p>
+              <p><strong>Why it matters:</strong> Restructuring continues alongside AI investment, so remote roles at big tech remain competitive, and AI, cloud and automation skills are the safer lane.</p>
+              <p class="story-meta">India Today, 30 Nov 2026</p>
+            </li>
         </ol>
-      </div>
-      <div class="news-group ng-kenya">
+      </section>
+      <section class="news-group ng-kenya" aria-labelledby="news-kenya">
         <h3 id="news-kenya">Kenya fintech</h3>
         <ol class="stories" role="list">
-          <li class="story">
-            <h4 class="story-title"><a href="https://techcabal.com/2026/11/29/the-next-wave-vodacom-wants-to-build-kenyas-ai-infrastructure-who-will-pay-for-it/" target="_blank" rel="noopener noreferrer">Vodacom plans AI data centres in Kenya but has not named a site, partner or budget<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Vodacom CEO Shameel Joosub said Egypt, Kenya and South Africa are its bigger markets and that it will bring in partners. Its CTO said Kenya would be the second market to offer GPUs as a service. Airtel&#x27;s Nxtra is building a 44MW data centre at Tatu City, due in Q1 2027.</p>
-            <p><strong>Why it matters:</strong> Local GPU and cloud capacity could make AI hosting in Kenya cheaper and give Nairobi engineers AI infrastructure work.</p>
-            <p class="story-meta">TechCabal, 29 Nov 2026</p>
-          </li>
-          <li class="story">
-            <h4 class="story-title"><a href="https://www.businessdailyafrica.com/bd/corporate/technology/ecitizen-hack-puts-32-million-kenyans-at-risk-of-extortion-5688792" target="_blank" rel="noopener noreferrer">eCitizen hack: records of 32,128,394 Kenyans reportedly leaked<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Files seen by Business Daily show ByteToBreach took records including fingerprints, ID and passport copies, KRA PINs and SHA health IDs. The hackers reportedly exploited a file-upload vulnerability and deployed a web shell. The Interior Ministry is investigating and says eCitizen services remain available.</p>
-            <p><strong>Why it matters:</strong> Biometric and KYC leaks raise fraud risk for wallets and lenders, so secure uploads and identity verification are in-demand skills for Kenyan fintech builders.</p>
-            <p class="story-meta">Business Daily, 29 Nov 2026</p>
-          </li>
-          <li class="story">
-            <h4 class="story-title"><a href="https://www.businessdailyafrica.com/bd/corporate/technology/kenyan-firms-target-european-market-as-data-regulations-ease-5688870" target="_blank" rel="noopener noreferrer">Kenya and EU conclude data adequacy talks, easing data flows for Kenyan tech and BPO firms<span class="visually-hidden"> (opens in new tab)</span></a></h4>
-            <p>Technical negotiations on a mutual personal data adequacy arrangement have concluded, which would remove standard contractual clauses for covered transfers. It is not yet operational; both sides must still complete formal adoption. Kenya would be the first African country with such a decision from the EU.</p>
-            <p><strong>Why it matters:</strong> Could widen EU contracts for Kenyan software, SaaS and fintech firms, which is good for remote and agency work.</p>
-            <p class="story-meta">Business Daily, 29 Nov 2026</p>
-          </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://techcabal.com/2026/11/29/the-next-wave-vodacom-wants-to-build-kenyas-ai-infrastructure-who-will-pay-for-it/" target="_blank" rel="noopener noreferrer">Vodacom plans AI data centres in Kenya but has not named a site, partner or budget<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Vodacom CEO Shameel Joosub said Egypt, Kenya and South Africa are its bigger markets and that it will bring in partners. Its CTO said Kenya would be the second market to offer GPUs as a service. Airtel&#x27;s Nxtra is building a 44MW data centre at Tatu City, due in Q1 2027.</p>
+              <p><strong>Why it matters:</strong> Local GPU and cloud capacity could make AI hosting in Kenya cheaper and give Nairobi engineers AI infrastructure work.</p>
+              <p class="story-meta">TechCabal, 29 Nov 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://www.businessdailyafrica.com/bd/corporate/technology/ecitizen-hack-puts-32-million-kenyans-at-risk-of-extortion-5688792" target="_blank" rel="noopener noreferrer">eCitizen hack: records of 32,128,394 Kenyans reportedly leaked<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Files seen by Business Daily show ByteToBreach took records including fingerprints, ID and passport copies, KRA PINs and SHA health IDs. The hackers reportedly exploited a file-upload vulnerability and deployed a web shell. The Interior Ministry is investigating and says eCitizen services remain available.</p>
+              <p><strong>Why it matters:</strong> Biometric and KYC leaks raise fraud risk for wallets and lenders, so secure uploads and identity verification are in-demand skills for Kenyan fintech builders.</p>
+              <p class="story-meta">Business Daily, 29 Nov 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://www.businessdailyafrica.com/bd/corporate/technology/kenyan-firms-target-european-market-as-data-regulations-ease-5688870" target="_blank" rel="noopener noreferrer">Kenya and EU conclude data adequacy talks, easing data flows for Kenyan tech and BPO firms<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Technical negotiations on a mutual personal data adequacy arrangement have concluded, which would remove standard contractual clauses for covered transfers. It is not yet operational; both sides must still complete formal adoption. Kenya would be the first African country with such a decision from the EU.</p>
+              <p><strong>Why it matters:</strong> Could widen EU contracts for Kenyan software, SaaS and fintech firms, which is good for remote and agency work.</p>
+              <p class="story-meta">Business Daily, 29 Nov 2026</p>
+            </li>
         </ol>
-      </div>
+      </section>
     </div>
   </section>
 </main>
 
-<footer class="site-footer details-line">
+<footer class="site-footer">
   <div class="wrap">
-    <details class="details">
-      <summary>Details</summary>
-      <p>The live search pulled 3,415 postings; 2,495 were older than 7 days, 88 were reposts over 30 days old, 255 senior or excluded titles, 311 not target roles and 184 failed Kenya eligibility. The signed-in browser pass covered Fuzu, MyJobMag personalised and Wellfound. Two roles passed hand checks.</p>
-      <p>Job sources: Remotive, RemoteOK, Himalayas, Jobicy, WeWorkRemotely, WorkingNomads, RemotiveAfrica, Arc, Greenhouse, Ashby, Lever, Workable, LinkedIn, Jobgether, micro1, Fuzu (signed-in browser), MyJobMag personalised (signed-in browser), Wellfound (signed-in browser), and Canonical Greenhouse. News sources: Business Daily, CNBC, Disrupt Africa, Grok (xAI), HR Dive, India Today, OpenAI, TechCabal, and TechCrunch.</p>
-      <p>Compared with the 30 November briefing: 31 new, <a href="#gone">7 no longer listed</a>.</p>
-      <table class="dropped">
-        <caption>11 roles reviewed and dropped</caption>
-        <thead><tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Reason</th></tr></thead>
-        <tbody>
-            <tr>
-              <th scope="row"><a href="https://www.linkedin.com/jobs/view/ai-automation-engineer-at-burn-4496367550" target="_blank" rel="noopener noreferrer">AI &amp; Automation Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">BURN</td>
-              <td data-label="Reason">Skills and experience section asks for at least 3 years; he has about 1 year.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://jobs.micro1.ai/post/49f8dcd8-ebf2-4608-a9c3-0b63b20e3df5" target="_blank" rel="noopener noreferrer">Simulation Engineer, Physics Calibration &amp; Sim-to-Real Validation<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">micro1</td>
-              <td data-label="Reason">Robotics physics-simulation specialist role, off his Python/web/LLM profile (new on micro1 today; title and live-search filter only, posting is a script-loaded page).</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.fuzu.com/kenya/jobs/junior-software-developer-adrian-group" target="_blank" rel="noopener noreferrer">Junior Software Developer<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">Adrian Group (RIANA Group)</td>
-              <td data-label="Reason">RIANA Group, which he dropped on 30 Nov; role is on-site Laravel, React and C#.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.fuzu.com/kenya/jobs/python-and-kubernetes-software-engineer-data-workflows-ai-ml-analytics-canonical" target="_blank" rel="noopener noreferrer">Python and Kubernetes Software Engineer, Data, Workflows, AI/ML &amp; Analytics<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">Canonical</td>
-              <td data-label="Reason">Kubernetes-heavy senior-leaning data platform role.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.fuzu.com/kenya/jobs/juju-software-engineer-go-canonical-2ac71b3d" target="_blank" rel="noopener noreferrer">Juju Software Engineer (Go)<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">Canonical</td>
-              <td data-label="Reason">Go is not on his CV.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://himalayas.app/companies/rise-data-labs/jobs/ai-training-python-coding-specialist" target="_blank" rel="noopener noreferrer">AI Training Python Coding Specialist<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">Rise Data Labs</td>
-              <td data-label="Reason">Contract data annotation work, not an engineering role.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://wellfound.com/jobs/5147895-software-developer-technical-problem-solving-clone" target="_blank" rel="noopener noreferrer">Software Developer - Technical Problem Solving<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">CloakHQ</td>
-              <td data-label="Reason">Browser-automation anti-detection work; read only in the browser results list, not verified further.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://wellfound.com/jobs/5145466-founding-ai-engineer-teach-the-network-to-act" target="_blank" rel="noopener noreferrer">Founding AI Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">iAM</td>
-              <td data-label="Reason">Founding-level role, equity 1-2%; too senior.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://wellfound.com/jobs/5145459-lead-full-stack-engineer-advanced-ai" target="_blank" rel="noopener noreferrer">Lead Full-Stack Engineer - Advanced AI<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">AppGenie</td>
-              <td data-label="Reason">Lead title.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://wellfound.com/jobs/3349941-startup-full-stack-engineer-founding-member" target="_blank" rel="noopener noreferrer">Startup - Full Stack Engineer (Founding Member)<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">Metry AI</td>
-              <td data-label="Reason">Founding-member role, equity only (0.2-0.5%), no salary shown.</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.myjobmag.co.ke/job/it-intern-valley-hospital" target="_blank" rel="noopener noreferrer">IT Intern<span class="visually-hidden"> (opens in new tab)</span></a></th>
-              <td data-label="Company">Valley Hospital</td>
-              <td data-label="Reason">Not eligible: open only to current students (internship or attachment); Ben has graduated.</td>
-            </tr>
-        </tbody>
-      </table>
-      <p> <a href="../../">Latest briefing</a> · <a href="../../archive/" class="archive-link">Past briefings</a> · This run’s data: <a href="../../data/runs/2026-12-01.json">2026-12-01.json</a></p>
-    </details>
+    <h2>Sources and method</h2>
+    <dl>
+      <dt>Job sources</dt>
+      <dd>Remotive, RemoteOK, Himalayas, Jobicy, WeWorkRemotely, WorkingNomads, RemotiveAfrica, Arc, Greenhouse, Ashby, Lever, Workable, LinkedIn, Jobgether, micro1, Fuzu (signed-in browser), MyJobMag personalised (signed-in browser), Wellfound (signed-in browser), and Canonical Greenhouse.</dd>
+      <dt>Filtering</dt>
+      <dd>The live search pulled 3,415 postings; 2,495 were older than 7 days, 88 were reposts over 30 days old, 255 senior or excluded titles, 311 not target roles and 184 failed Kenya eligibility. The signed-in browser pass covered Fuzu, MyJobMag personalised and Wellfound. Two roles passed hand checks.</dd>
+      <dt>News sources</dt>
+      <dd>Business Daily, CNBC, Disrupt Africa, Grok (xAI), HR Dive, India Today, OpenAI, TechCabal, and TechCrunch.</dd>
+      <dt>Past briefings</dt>
+      <dd><a href="../../archive/" class="archive-link">Every run, newest first</a>. This run’s data: <a href="../../data/runs/2026-12-01.json">2026-12-01.json</a>.</dd>
+    </dl>
   </div>
 </footer>
+
+<script>
+(function () {
+  var jobs = [].slice.call(document.querySelectorAll('.job'));
+  var groups = [].slice.call(document.querySelectorAll('.tier'));
+  var buttons = [].slice.call(document.querySelectorAll('.segmented button'));
+  var input = document.getElementById('job-search');
+  var status = document.getElementById('result-status');
+  var empty = document.getElementById('empty');
+  var emptyText = document.getElementById('empty-text');
+  var labels = { all: '', top: 'Top fit', evergreen: 'Evergreen', stretch: 'Stretch' };
+  var filter = 'all';
+
+  function apply() {
+    var term = input.value.trim().toLowerCase();
+    var shown = 0;
+    jobs.forEach(function (job) {
+      var match = (filter === 'all' || job.dataset.tier === filter) &&
+                  (!term || job.dataset.search.indexOf(term) !== -1);
+      job.hidden = !match;
+      if (match) shown++;
+    });
+    groups.forEach(function (g) {
+      g.hidden = !g.querySelector('.job:not([hidden])');
+    });
+    var scope = filter === 'all' ? '' : ' in ' + labels[filter];
+    var query = term ? ' matching \u201c' + input.value.trim() + '\u201d' : '';
+    status.textContent = shown === jobs.length ? 'All ' + jobs.length + ' roles'
+      : shown + ' of ' + jobs.length + ' roles' + scope + query;
+    empty.hidden = shown !== 0;
+    if (shown === 0) emptyText.textContent = term
+      ? 'Nothing matches that search' + scope + '. Try a broader term, such as a language or company name.'
+      : 'No roles in this group.';
+  }
+
+  function setFilter(value) {
+    filter = value;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === value)); });
+    apply();
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setFilter(b.dataset.filter); });
+  });
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && input.value) { input.value = ''; apply(); }
+  });
+  document.getElementById('clear-filters').addEventListener('click', function () {
+    input.value = '';
+    setFilter('all');
+    input.focus();
+  });
+
+  // Section nav: mark the section currently in view.
+  var navLinks = [].slice.call(document.querySelectorAll('.section-nav a'));
+  var sections = [].slice.call(document.querySelectorAll('main > .section[data-section]'));
+  function markCurrent() {
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    var current = 'jobs';
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.dataset.section;
+    });
+    if (atEnd && sections.length) current = sections[sections.length - 1].dataset.section;
+    document.querySelector('.section-nav').setAttribute('data-current', current);
+    navLinks.forEach(function (a) {
+      if (a.dataset.section === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', markCurrent, { passive: true });
+  window.addEventListener('hashchange', markCurrent);
+  markCurrent();
+  apply();
+})();
+</script>
 </body>
 </html>

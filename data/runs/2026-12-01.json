@@ -565,8 +565,8 @@
       "gaps": "Unchecked: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
       "unchecked": true,
       "rank": 9,
-      "local": true,
-      "kenya_reason": "posting location is in Kenya",
+      "local": false,
+      "kenya_reason": null,
       "fit_group": "maybe",
       "id": "j-a4d95d0769d1"
     },
