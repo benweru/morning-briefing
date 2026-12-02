@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -9590,6 +9590,379 @@
    ],
    "sections": [
     "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5137182-ai-implementation-intern-remote-india-ist",
+   "company": "A3 Tech India",
+   "title": "AI Implementation Intern",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/data-engineer-apa-life-assurance-company-ltd-1",
+   "company": "APA Life Assurance Company Ltd",
+   "title": "Data Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5153760-backend-devops-engineer",
+   "company": "Azodha",
+   "title": "Backend + DevOps Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5153860-software-engineer",
+   "company": "Caspor AI",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5154538-software-engineer",
+   "company": "Cleanview",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/entry-level-graduates-at-cleave-global-e-services-4495009502",
+   "company": "Cleave global e services",
+   "title": "Entry Level Graduates",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-data-qa-specialist-4494816610",
+   "company": "Company not named in posting",
+   "title": "AI Data & QA Specialist",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/sales-executive-%E2%80%93-software-solutions-hiremoat-4494544379",
+   "company": "Company not named in posting",
+   "title": "Sales Executive – Software Solutions (HireMoat)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/data-science-and-ai-engineer-diamond-trust-bank-dtb",
+   "company": "Diamond Trust Bank (DTB)",
+   "title": "Data Science & AI Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/digital-and-web-development-assistant-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496614776",
+   "company": "Entry-level Jobs in Kenya - campusbiz.co.ke",
+   "title": "Digital and Web Development Assistant",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://jobwebkenya.com/jobs/analytics-engineer-jacaranda-health/",
+   "company": "Jacaranda Health",
+   "title": "Analytics Engineer at Jacaranda Health",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5156252-integration-developer-cemi",
+   "company": "Johns Hopkins Carey Net Impact",
+   "title": "Integration Developer (CEMI)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/software-development-technical-support-intern-9k88d5",
+   "company": "Kaluari Limited",
+   "title": "Software Development & Technical Support Intern",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5138075-net-core-backend-developer-social-impact-startup-volunteer-clone",
+   "company": "LifeBonder",
+   "title": "Part-Time .NET Core Backend Developer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technical-sales-specialist-cyber-security-tss-liquid-intelligent-technologies-1",
+   "company": "Liquid Intelligent Technologies",
+   "title": "Technical Sales Specialist - Cyber Security (TSS)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/customer-and-technical-support-officer-application-medbook-kenya-limited",
+   "company": "Medbook Kenya Limited",
+   "title": "Customer & Technical Support Officer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/associate-ai-cloud-technical-architect-at-ntt-data-inc-4494885527",
+   "company": "NTT DATA, Inc.",
+   "title": "Associate AI & Cloud Technical Architect",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/business-solutions-architect-loyalty-and-crm-naivas",
+   "company": "Naivas",
+   "title": "Business Solutions Architect - Loyalty and CRM",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/ict-officer-ii-national-lottery-board",
+   "company": "National Lottery Board",
+   "title": "ICT Officer II",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/cloud-engineer-3-positions-onfon-mobile-limited",
+   "company": "Onfon Mobile Limited",
+   "title": "Cloud Engineer (3 Positions)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/advanced-analytics-engineer-plan-international",
+   "company": "Plan International",
+   "title": "Advanced Analytics Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5144879-lead-ai-engineer-full-stack",
+   "company": "Platinumlist",
+   "title": "Lead AI Engineer (Full-Stack)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5137619-founding-engineer-contract-part-time-ai-products-for-real-estate",
+   "company": "Produktively",
+   "title": "Founding Engineer (contract, part-time)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5143305-founding-ai-engineer-rl-environments-evals",
+   "company": "Projection Labs",
+   "title": "Founding AI Engineer (RL Environments & Evals)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/system-administrator-pwani-university",
+   "company": "Pwani University",
+   "title": "System Administrator",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/application-developer-at-solvo-global-careers-4494893599",
+   "company": "Solvo Global Careers",
+   "title": "Application Developer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/future-talent-processing-sales-engineer-at-tetra-pak-4497033456",
+   "company": "Tetra Pak",
+   "title": "Future Talent - Processing Sales Engineer",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://tramia.io/careers.html#job=frontend-engineer",
+   "company": "Tramia",
+   "title": "Careers at Tramia",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/client-success-manager-at-trustonic-4494856521",
+   "company": "Trustonic",
+   "title": "Client Success Manager",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5086091-full-stack-developer-react-next-js-c-net",
+   "company": "Veilky",
+   "title": "Full Stack Developer (React/Next.js + C#/.NET)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5137598-ai-automation-specialist",
+   "company": "WebIndiaInc",
+   "title": "AI Automation Specialist",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ssa-data-analyst-noa-kinshasa-at-world-health-organization-4497040370",
+   "company": "World Health Organization",
+   "title": "SSA - Data Analyst - NOA (Kinshasa)",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/e-commerce-operations-analyst-intern",
+   "company": "a Reputable Company",
+   "title": "E-Commerce Operations Analyst - Intern",
+   "dates": [
+    "2026-12-02"
+   ],
+   "sections": [
+    "kenya"
    ]
   }
  ]
