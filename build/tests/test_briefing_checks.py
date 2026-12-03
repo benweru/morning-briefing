@@ -181,6 +181,241 @@ class PublishedRunsTests(unittest.TestCase):
             self.assertEqual(errs, [], f)
 
 
+
+# ---------------------------------------------------------------- 2026-12-03 data-quality fixes
+def _kept(title, company, url, **kw):
+    d = dict(title=title, company=company, url=url, source='Himalayas', location='Worldwide', loc_status='worldwide',
+             posted='2026-12-02', fit_score=2, fit_terms=dict(plus=['python'], minus=[]), desc='Remote role', shortlist=True)
+    d.update(kw)
+    return d
+
+
+class TitleSuffixTest(unittest.TestCase):
+    def test_title_suffixes_are_different_roles(self):
+        a = bl._ct_key('Rise Data Labs', 'AI Training Specialist - Arabic Fluency Required')
+        b = bl._ct_key('Rise Data Labs', 'AI Training Specialist - Python Developer')
+        self.assertNotEqual(a, b)
+        self.assertFalse(bl._ct_match(b, [a]))
+        self.assertTrue(bl._ct_match(a, [a]))
+
+    def test_place_and_mode_words_and_brackets_are_still_ignored(self):
+        k = bl._ct_key('Acme', 'Python Developer')
+        for t in ('Python Developer - Nairobi, Kenya', 'Python Developer (Remote)', 'Python Developer [Contract]',
+                  'Python Developer II'):
+            self.assertTrue(bl._ct_match(bl._ct_key('Acme Inc', t), [k]), t)
+
+    def test_accented_titles_fold(self):
+        self.assertEqual(bl._norm_title('Engenheiro de Software Sênior'), bl._norm_title('Engenheiro de Software Senior'))
+
+    def test_build_and_live_title_keys_stay_in_step(self):
+        sys.path.insert(0, '/workspace/job-search-plus/live')
+        argv, sys.argv = sys.argv, ['remote_live.py', '2026-12-03', '--skip-kenya']
+        os.environ.setdefault('REMOTE_LIVE_DRY', '1')
+        try:
+            import remote_live as rl
+        except ImportError:
+            self.skipTest('remote_live not importable')
+        finally:
+            sys.argv = argv
+        for t in ('AI Training Specialist - Python Developer', 'Python Developer (Remote) - Kenya', 'Engenheiro Sênior | TF | Remoto',
+                  'Backend Engineer, AI Catalog', 'Jr. Developer'):
+            self.assertEqual(rl.norm_title(t), bl._norm_title(t), t)
+
+
+class SeniorAccentTest(unittest.TestCase):
+    def test_senior_spellings(self):
+        for t in ('Desenvolvedor Python Sênior', 'Ingeniero Sénior', 'SENIOR Engineer', 'Sr Developer', 'Sr. Developer',
+                  'Snr Developer', 'Python Developer (Senior)'):
+            self.assertTrue(bl.is_senior_title(t), t)
+        for t in ('Junior Python Developer', 'Machine Learning Engineer', 'Software Engineer'):
+            self.assertFalse(bl.is_senior_title(t), t)
+
+    def test_fit_group_treats_accented_senior_as_not_strong(self):
+        self.assertNotEqual(bl.fit_group(dict(title='Desenvolvedor Python Sênior', gaps='', fit='', experience_asked='Not stated')), 'strong')
+
+
+class LiveKeptAccountingTest(unittest.TestCase):
+    """Every kept live role must end as a card, a feed/Kenya row, a dropped row with a reason, or an already-shown role."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = d = self.tmp.name
+        os.makedirs(os.path.join(d, 'data', 'runs'))
+        self.log = os.path.join(d, 'applied.csv')
+        with open(self.log, 'w') as f:
+            f.write('date,title,company,url,status\n2026-11-03,Software QA Intern,BURN,https://e.com/burn-qa,submitted\n')
+        with open(os.path.join(d, 'reviewed.txt'), 'w') as f:
+            f.write('')
+        self.old = bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH
+        bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = self.log, os.path.join(d, 'reviewed.txt')
+        self.kept = [
+            _kept('Python Developer', 'Provectus', 'https://himalayas.app/p1'),                          # card
+            _kept('Machine Learning Engineer', 'Numrah', 'https://himalayas.app/n1'),                    # card
+            _kept('Python Support Developer', 'Misc', 'https://himalayas.app/m1', fit_score=-2,
+                  fit_terms=dict(plus=[], minus=['support'])),                                           # no fit
+            _kept('Python Developer', 'Lockco', 'https://himalayas.app/l1', loc_status='unconfirmed',
+                  location='Poland'),                                                                    # location
+            _kept('Python Developer', 'UsOnly', 'https://himalayas.app/u1',
+                  desc='Location: Remote - United States'),                                     # US lock
+            _kept('Software QA Intern', 'BURN', 'https://himalayas.app/b1'),                             # applied
+        ]
+        self.live = os.path.join(d, 'remote-live-2026-12-03.json')
+        with open(self.live, 'w') as f:
+            json.dump(dict(kept=self.kept), f)
+
+    def tearDown(self):
+        bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = self.old
+        self.tmp.cleanup()
+
+    def _run(self):
+        run = base_run(run_date='2026-12-03', jobs=[])
+        seen = bl.already_surfaced(self.repo, '2026-12-03')
+        note = bl.attach_unchecked_new(run, self.live, seen)
+        return run, seen, note
+
+    def test_every_kept_role_is_a_card_or_a_dropped_row_with_a_reason(self):
+        run, seen, note = self._run()
+        cards = {j['company'] for j in run['jobs']}
+        dropped = {d['company']: d for d in run['dropped']}
+        self.assertEqual(cards, {'Provectus', 'Numrah'})
+        self.assertEqual(set(dropped), {'Misc', 'Lockco', 'UsOnly'})
+        self.assertEqual(dropped['Misc']['reason_code'], 'stack')
+        self.assertIn('support', dropped['Misc']['reason'])
+        self.assertEqual(dropped['Lockco']['reason_code'], 'location')
+        self.assertEqual(dropped['UsOnly']['reason_code'], 'location')
+        for d in dropped.values():
+            self.assertTrue(d['reason'] and d['reason_code'] in bl.DROP_REASONS and d['company'] and d['url'])
+        self.assertIn('1 already shown or applied to', note)
+        self.assertEqual(bl.reconcile_live_kept(run, self.live, seen).split(':')[0], 'live roles accounted for')
+        # the invariant: no kept role is unaccounted for
+        self.assertNotIn('WARNING', bl.reconcile_live_kept(run, self.live, seen))
+
+    def test_hand_written_unchecked_row_below_the_bar_becomes_a_dropped_row(self):
+        run = base_run(run_date='2026-12-03', jobs=[
+            job('Python Support Developer', 'Misc', 'https://himalayas.app/m1', unchecked=True),
+            job('Python Developer', 'Ghost', 'https://himalayas.app/ghost', unchecked=True)])
+        bl.attach_unchecked_new(run, self.live, bl.already_surfaced(self.repo, '2026-12-03'))
+        urls = {d['url']: d for d in run['dropped']}
+        self.assertEqual(urls['https://himalayas.app/m1']['reason_code'], 'stack')
+        self.assertIn('live-search kept list', urls['https://himalayas.app/ghost']['reason'])
+        self.assertEqual(sum(d['url'] == 'https://himalayas.app/m1' for d in run['dropped']), 1)   # not twice
+
+    def test_reconcile_catches_a_role_a_later_step_removed_without_a_reason(self):
+        run, seen, _ = self._run()
+        run['jobs'] = [j for j in run['jobs'] if j['company'] != 'Numrah']          # a later step loses a card
+        msg = bl.reconcile_live_kept(run, self.live, seen)
+        self.assertTrue(msg.startswith('WARNING'))
+        self.assertIn('Numrah', msg)
+        row = [d for d in run['dropped'] if d['company'] == 'Numrah'][0]
+        self.assertEqual(row['reason_code'], 'other')
+        self.assertIn('no reason', row['reason'])
+        self.assertNotIn('WARNING', bl.reconcile_live_kept(run, self.live, seen))   # second pass: now accounted for
+
+    def test_suffix_variant_is_not_hidden_by_an_earlier_different_role(self):
+        os.makedirs(os.path.join(self.repo, 'data', 'runs'), exist_ok=True)
+        with open(os.path.join(self.repo, 'data', 'runs', '2026-11-30.json'), 'w') as f:
+            json.dump(base_run(run_date='2026-11-30', jobs=[
+                job('AI Training Specialist - Arabic Fluency Required', 'Rise Data Labs', 'https://himalayas.app/rise-ar')]), f)
+        bl.write_ledger(self.repo, '2026-12-03')
+        seen = bl.already_surfaced(self.repo, '2026-12-03')
+        self.assertFalse(bl.seen_blocks(seen, ['https://himalayas.app/rise-py'], 'Rise Data Labs',
+                                        'AI Training Specialist - Python Developer', '2026-12-02')[0])
+        self.assertTrue(bl.seen_blocks(seen, ['https://himalayas.app/rise-ar'], 'Rise Data Labs',
+                                       'AI Training Specialist - Arabic Fluency Required', '2026-11-30')[0])
+
+
+
+class AiTrainerFamilyDropTest(unittest.TestCase):
+    """Rise Data Labs 'AI Training Specialist - \u2026' and similar annotation/AI-trainer roles go to a
+    single grouped dropped row, not the cards (2026-12-03)."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = d = self.tmp.name
+        os.makedirs(os.path.join(d, 'data', 'runs'))
+        self.log = os.path.join(d, 'applied.csv')
+        with open(self.log, 'w') as f:
+            f.write('date,title,company,url,status\n')
+        open(os.path.join(d, 'reviewed.txt'), 'w').close()
+        self.old = bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH
+        bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = self.log, os.path.join(d, 'reviewed.txt')
+
+    def tearDown(self):
+        bl.APPLIED_LOG_PATH, bl.REVIEWED_PATH = self.old
+        self.tmp.cleanup()
+
+    def _live(self, kept):
+        path = os.path.join(self.tmp.name, 'remote-live-2026-12-03.json')
+        with open(path, 'w') as f:
+            json.dump(dict(kept=kept), f)
+        return path
+
+    def test_pattern_matches_the_family_and_not_engineering_roles(self):
+        for t in ('AI Training Specialist - Python Developer', 'Mathematics AI Training Specialist',
+                  'AI Data Annotation and SQL Specialist', 'Generative AI Content Reviewer',
+                  'Video Production Specialist for AI Training', 'AI Sound Engineering Trainer',
+                  'Legal Document Analysis for AI Training', 'Entry-Level Remote Job - Generative AI Content Reviewer',
+                  'Radiologist — Medical Imaging AI Evaluation', 'AI Sound Engineering Specialist',
+                  'Radiological Health AI Specialist'):
+            self.assertTrue(bl.is_ai_trainer_or_annotation_title(t), t)
+        for t in ('Junior AI/ML Engineer (GenAI, AWS)', 'Machine Learning Engineer',
+                  'Remote FullStack Engineer \u2013 React + Django \u2013 AI Systems',
+                  'Software Engineer \u2014 AI Code Ranking', 'Python Developer', 'Forward Deployed Engineer'):
+            self.assertFalse(bl.is_ai_trainer_or_annotation_title(t), t)
+
+    def test_family_at_one_company_is_one_dropped_row_not_cards(self):
+        kept = [
+            _kept('Junior AI/ML Engineer (GenAI, AWS)', 'Provectus', 'https://himalayas.app/p1'),
+            _kept('AI Training Specialist - Python Developer', 'Rise Data Labs', 'https://himalayas.app/rise-py'),
+            _kept('AI Training Specialist - Arabic Fluency Required', 'Rise Data Labs', 'https://himalayas.app/rise-ar'),
+            _kept('AI Data Annotation and SQL Specialist', 'Rise Data Labs', 'https://himalayas.app/rise-ann'),
+            _kept('Machine Learning Engineer', 'Numrah', 'https://himalayas.app/n1'),
+        ]
+        run = base_run(run_date='2026-12-03', jobs=[])
+        seen = bl.already_surfaced(self.repo, '2026-12-03')
+        note = bl.attach_unchecked_new(run, self._live(kept), seen)
+        companies = {j['company'] for j in run['jobs']}
+        self.assertEqual(companies, {'Provectus', 'Numrah'})
+        rise_cards = [j for j in run['jobs'] if 'Rise' in (j.get('company') or '')]
+        self.assertEqual(rise_cards, [])
+        groups = [d for d in run['dropped'] if d.get('company') == 'Rise Data Labs']
+        self.assertEqual(len(groups), 1)
+        g = groups[0]
+        self.assertEqual(g['reason_code'], 'stack')
+        self.assertIn('not an engineering role', g['reason'].lower())
+        self.assertEqual(g['grouped_count'], 3)
+        self.assertTrue(g['grouped'])
+        self.assertEqual(len(g['also_on']), 2)
+        # every member URL is accounted for so the silent-path check stays quiet
+        msg = bl.reconcile_live_kept(run, self._live(kept), seen)
+        self.assertNotIn('WARNING', msg)
+        self.assertIn('3 AI-training/annotation listing(s)', note)
+
+    def test_grouped_row_stops_members_coming_back_the_next_day(self):
+        kept = [
+            _kept('AI Training Specialist - Python Developer', 'Rise Data Labs', 'https://himalayas.app/rise-py'),
+            _kept('AI Training Specialist - JavaScript Focus', 'Rise Data Labs', 'https://himalayas.app/rise-js'),
+        ]
+        run = base_run(run_date='2026-12-03', jobs=[])
+        bl.attach_unchecked_new(run, self._live(kept), bl.already_surfaced(self.repo, '2026-12-03'))
+        with open(os.path.join(self.repo, 'data', 'runs', '2026-12-03.json'), 'w') as f:
+            json.dump(run, f)
+        bl.write_ledger(self.repo, '2026-12-04')
+        seen = bl.already_surfaced(self.repo, '2026-12-04')
+        self.assertTrue(bl.seen_blocks(seen, ['https://himalayas.app/rise-py'], 'Rise Data Labs',
+                                       'AI Training Specialist - Python Developer', '2026-12-02')[0])
+        self.assertTrue(bl.seen_blocks(seen, ['https://himalayas.app/rise-js'], 'Rise Data Labs',
+                                       'AI Training Specialist - JavaScript Focus', '2026-12-02')[0])
+
+    def test_a_lone_listing_is_still_dropped_with_the_same_reason(self):
+        kept = [_kept('AI Training Specialist - STEM Focus', 'Acme', 'https://himalayas.app/acme-stem')]
+        run = base_run(run_date='2026-12-03', jobs=[])
+        bl.attach_unchecked_new(run, self._live(kept), bl.already_surfaced(self.repo, '2026-12-03'))
+        self.assertEqual(run['jobs'], [])
+        self.assertEqual(len(run['dropped']), 1)
+        self.assertEqual(run['dropped'][0]['title'], 'AI Training Specialist - STEM Focus')
+        self.assertIn('not an engineering role', run['dropped'][0]['reason'].lower())
+        self.assertFalse(run['dropped'][0].get('grouped'))
+
+
 if __name__ == '__main__':
     unittest.main()
 
@@ -589,7 +824,10 @@ class LedgerTest(unittest.TestCase):
                        jobs=[job(t, 'Canonical', 'https://e.com/c1', posted='2026-09-30'), job('New Role', 'New Co', 'https://e.com/n')],
                        local_jobs={'status': 'ok', 'jobs': [dict(title='Role', company='Z', url='https://e.com/seen-20', posted='2026-11-01')]},
                        feed_jobs=[dict(title=t, company='Canonical', url='https://e.com/c2', posted='2026-12-01')])
-        note = bl.apply_ledger(run, seen)
+        # The feed repost is confirmed by reading its page; without this stub apply_ledger tried the real network
+        # (and the real enrich cache) and the repost stayed unconfirmed, so feed_jobs came back empty.
+        fetch = _fake_fetch({'https://e.com/c2': {'status': 'verified', 'ats_links': ['canonical.com/careers/9999999']}})
+        note = bl.apply_ledger(run, seen, fetch=fetch)
         self.assertEqual([j['company'] for j in run['jobs']], ['New Co'])
         self.assertEqual(run['jobs'][0]['rank'], 1)
         self.assertEqual(run['local_jobs']['jobs'], [])

@@ -140,6 +140,8 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
                 # 2026-12-01: no role shown in an earlier briefing comes back (any section) unless reposted;
                 # then Fit / Gaps for every entry from its posting's stated requirements
                 say(bl.apply_ledger(r, bl.already_surfaced(repo, d)))
+                # 2026-12-03: no kept live role vanishes: each is a card, a Kenya/feed row or a dropped row with a reason
+                say(bl.reconcile_live_kept(r, seen=bl.already_surfaced(repo, d)))
                 say(bl.explain_fit(r))
         r = bl.normalise_run(r)
         errs, warns = bl.validate_run(r, d)

@@ -14,6 +14,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 e = html.escape
@@ -442,13 +443,18 @@ _TITLE_PLACE = re.compile(r'\b(remote|hybrid|onsite|on-site|full[- ]?time|part[-
                           r'ksa|uae|latam|apac|americas|canada|india|nigeria|south africa|ghana|egypt)\b')
 
 
+def _fold(s):
+    """Accents removed ("S\u00eanior" -> "Senior") so filters and keys treat spellings alike (2026-12-03)."""
+    return ''.join(c for c in unicodedata.normalize('NFKD', s or '') if not unicodedata.combining(c))
+
+
 def _norm_title(t):
-    """Core title for company+title matching. Brackets and " - location" tails are removed, but a team after a
-    comma or colon is kept (2026-11-26: "Backend Engineer, Plan" and "Backend Engineer, AI Catalog" at GitLab are
-    different roles); place/work-mode words are removed wherever they appear."""
-    t = (t or '').lower().replace('jr.', 'junior ').replace('sr.', 'senior ')
+    """Full normalised title for company+title matching. Accents are folded and brackets and place / work-mode
+    words are removed wherever they appear, but every tail is KEPT (2026-12-03). It used to cut the title at the
+    first " - ", so "AI Training Specialist - Python Developer" was treated as the "AI Training Specialist - Arabic
+    Fluency Required" shown earlier and hidden for three days. Same rules as remote_live.norm_title."""
+    t = _fold(t).lower().replace('jr.', 'junior ').replace('sr.', 'senior ')
     t = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', t)
-    t = re.split(r'\s[-\u2013\u2014|]\s', t)[0]
     t = _TITLE_PLACE.sub(' ', t)
     return re.sub(r'[^a-z0-9]', '', t)
 
@@ -531,10 +537,13 @@ def already_surfaced(repo, today):
         # feed_jobs count too (2026-11-26): Ben's rule is that a role is shown once, whatever section showed it
         for j in (r.get('jobs') or []) + (r.get('dropped') or []) + (lj.get('jobs') or []) + (r.get('feed_jobs') or []):
             if isinstance(j, dict):
-                for u in _feed_urls(j):
-                    _note_shown(seen, os.path.basename(f)[:10], None, None, u)
-                _note_shown(seen, os.path.basename(f)[:10], j.get('company'), j.get('title'), None)
-                seen.history.append((os.path.basename(f)[:10], 'surfaced', j.get('company') or '', j.get('title') or '', j.get('url') or ''))
+                day = os.path.basename(f)[:10]
+                for co, title, url in _listed_roles(j):
+                    if url:
+                        _note_shown(seen, day, None, None, url)
+                    if co or title:
+                        _note_shown(seen, day, co, title, None)
+                    seen.history.append((day, 'surfaced', co, title, url or ''))
     # 2026-12-01: the shown-roles ledger (data/shown_ledger.json) and every archive page, dated before today
     for r in build_ledger(repo, upto=_day_before(today)).values():
         for d in r['dates']:
@@ -674,12 +683,87 @@ def _job_keys(run):
     for j in rows:
         if not isinstance(j, dict):
             continue
-        if j.get('url'):
-            urls.add(_url_key(j['url']))
-        k = _ct_key(j.get('company'), j.get('title'))
-        if k:
-            cts.add(k)
+        for co, title, url in _listed_roles(j):
+            if url:
+                urls.add(_url_key(url))
+            k = _ct_key(co, title)
+            if k:
+                cts.add(k)
     return urls, cts
+
+
+def live_drop_row(j, reason, code):
+    """Dropped row for a role the live search kept but the page does not list (2026-12-03)."""
+    return dict(
+        url=j['url'], title=j['title'], company=j.get('company') or 'Company not named in posting',
+        location_as_stated=j.get('location') or 'Not stated',
+        reason=reason, reason_code=code,
+        posted=j.get('posted') or j.get('posted_real'),
+        found_via=f"{j.get('source') or 'Live search'} (live search)",
+        verified="Listing text in today's live-search result; not opened on the employer page.",
+        unchecked=True,
+    )
+
+
+def fit_drop_reason(j):
+    """(reason, code) for a kept role with no positive title fit, a non-target title or a banned word."""
+    title = j.get('title') or ''
+    bad = UNCHECKED_TITLE_BAD.search(title)
+    if bad:
+        return (f'The title names "{bad.group()}", which is outside Ben\u2019s target roles '
+                f'(Python, React/TypeScript, full-stack, AI/LLM, automation).'), 'stack'
+    if not UNCHECKED_TITLE_OK.search(title):
+        return ('The title is not a software, AI, automation or solutions role, so it is not one of Ben\u2019s '
+                'target roles.'), 'stack'
+    minus = (j.get('fit_terms') or {}).get('minus') or []
+    if minus:
+        return (f'The title signals {", ".join(minus)} work, which the fit score counts against Ben\u2019s stack '
+                f'(net score {j.get("fit_score")}).'), 'stack'
+    return ('The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no '
+            f'fit for Ben\u2019s stack (score {j.get("fit_score") or 0}).'), 'stack'
+
+
+def reconcile_live_kept(run, live_path=None, seen=None):
+    """Guarantee (2026-12-03): every role in today's live-search kept list that was not shown before or applied to
+    ends up as a card, a Kenya / feed row or a dropped row. Anything a later build step removed without recording a
+    reason becomes a dropped row that says so, and the note starts with WARNING so it cannot pass unseen."""
+    date = run.get('run_date')
+    path = live_path or os.path.join(REMOTE_LIVE_DIR, f'remote-live-{date}.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            live = json.load(f)
+    except (OSError, ValueError):
+        return f'live roles accounted for: no live-search file at {path}'
+    have_urls, have_cts = _job_keys(run)
+    for j in (run.get('feed_jobs') or []) + (run.get('feed_excluded') or []) + (run.get('repeats_removed') or []):
+        if isinstance(j, dict):
+            if j.get('url'):
+                have_urls.add(_url_key(j['url']))
+            k = _ct_key(j.get('company'), j.get('title'))
+            if k:
+                have_cts.add(k)
+    placed = shown = 0
+    missing = []
+    for j in live.get('kept') or []:
+        if not isinstance(j, dict) or not j.get('url') or not j.get('title'):
+            continue
+        key, ct = _url_key(j['url']), _ct_key(j.get('company'), j.get('title'))
+        if key in have_urls or _ct_match(ct, have_cts):
+            placed += 1
+        elif seen_blocks(seen, [j['url']], j.get('company'), j.get('title'), j.get('posted'))[0]:
+            shown += 1
+        else:
+            missing.append(j)
+    for j in missing:
+        run.setdefault('dropped', []).append(live_drop_row(
+            j, 'Passed the live-search filters but was removed by a later build step that recorded no reason; '
+               'check the build log.', 'other'))
+    total = placed + shown + len(missing)
+    msg = f'live roles accounted for: {total} kept, {placed} on the page or in dropped, {shown} already shown or applied to'
+    if missing:
+        msg = 'WARNING ' + msg + f'; {len(missing)} had no recorded reason and were added to dropped: ' + \
+              '; '.join(f'{j.get("company")} {j.get("title")}' for j in missing)
+    return msg
 
 
 def unchecked_job_from_kept(j):
@@ -727,19 +811,42 @@ def attach_unchecked_new(run, live_path=None, seen=None):
     if not date or not os.path.exists(path):
         return f'unchecked new roles: no live-search file at {path}'
     try:
-        live = json.load(open(path, encoding='utf-8'))
+        with open(path, encoding='utf-8') as f:
+            live = json.load(f)
     except (OSError, ValueError) as err:
         return f'unchecked new roles: could not read {path} ({err})'
     fit_of = {_url_key(j['url']): j for j in live.get('kept') or [] if isinstance(j, dict) and j.get('url')}
     # unchecked rows written by hand must meet the same bar as generated ones
     pre = run.get('jobs') or []
-    kept_rows = []
+    kept_rows, hand_dropped = [], []
+    trainer_buckets = {}   # normalised company -> [kept-style dicts] for the AI-trainer family
     for row in pre:
+        if row.get('unchecked') and not row.get('local') and is_ai_trainer_or_annotation_title(row.get('title')):
+            k = fit_of.get(_url_key(row.get('url'))) or {}
+            item = dict(k, url=row['url'], title=row.get('title') or row['url'],
+                        company=row.get('company') or k.get('company') or '',
+                        location=row.get('location_as_stated') or k.get('location'),
+                        posted=row.get('posted') or k.get('posted'),
+                        source=k.get('source') or 'Live search')
+            trainer_buckets.setdefault(_norm_company(item['company']) or item['company'], []).append(item)
+            continue
         if row.get('unchecked') and not row.get('local'):   # local=True rows come from Kenya board leads (2026-11-30)
             k = fit_of.get(_url_key(row.get('url')))
             if (not k or (k.get('fit_score') or 0) <= 0 or not UNCHECKED_TITLE_OK.search(row.get('title') or '')
                     or UNCHECKED_TITLE_BAD.search(row.get('title') or '')
                     or (k.get('loc_status') is not None and k.get('loc_status') not in ('kenya', 'worldwide', 'africa'))):
+                # 2026-12-03: removing a hand-written unchecked row is no longer silent; it becomes a dropped row.
+                if not k:
+                    why, code = ('The row was added without being in today\u2019s live-search kept list, so the live '
+                                 'filters (location, seniority, fit) could not be confirmed.'), 'other'
+                elif k.get('loc_status') not in (None, 'kenya', 'worldwide', 'africa'):
+                    why, code = f'Kenya eligibility not confirmed: the live-search location tag is "{k.get("location") or "not stated"}".', 'location'
+                else:
+                    why, code = fit_drop_reason(k)
+                hand_dropped.append(live_drop_row(dict(k or {}, url=row['url'], title=row.get('title') or row['url'],
+                                                       company=row.get('company') or (k or {}).get('company'),
+                                                       location=row.get('location_as_stated') or (k or {}).get('location'),
+                                                       posted=row.get('posted') or (k or {}).get('posted')), why, code))
                 continue
         kept_rows.append(row)
     removed_hand = len(pre) - len(kept_rows)
@@ -749,12 +856,18 @@ def attach_unchecked_new(run, live_path=None, seen=None):
             row['rank'] = i
     prev_urls = _previous_live_kept_urls(date)
     have_urls, have_ct = _job_keys(run)
-    added, auto_dropped = [], []
+    added, auto_dropped = [], list(hand_dropped)
+    for r_ in hand_dropped:
+        have_urls.add(_url_key(r_['url']))
+        k_ = _ct_key(r_.get('company'), r_.get('title'))
+        if k_:
+            have_ct.add(k_)
     skipped_fit = 0
     try:
         day_before = (dt.date.fromisoformat(date) - dt.timedelta(days=1)).isoformat()
     except ValueError:
         day_before = date
+    already_shown = 0
     for j in live.get('kept') or []:
         if not isinstance(j, dict) or not j.get('url') or not j.get('title'):
             continue
@@ -763,35 +876,40 @@ def attach_unchecked_new(run, live_path=None, seen=None):
         if key in have_urls or _ct_match(ct, have_ct):
             continue
         if seen_blocks(seen, [j['url']], j.get('company'), j.get('title'), j.get('posted'))[0]:
+            already_shown += 1       # shown in an earlier briefing or applied to: the ledger accounts for it
             continue
+        if is_ai_trainer_or_annotation_title(j.get('title')):
+            trainer_buckets.setdefault(_norm_company(j.get('company')) or (j.get('company') or ''), []).append(j)
+            continue
+
+        def drop(reason, code):
+            """2026-12-03: a kept role that is not listed always becomes a dropped row with its reason."""
+            auto_dropped.append(live_drop_row(j, reason, code))
+            have_urls.add(key)
+            if ct:
+                have_ct.add(ct)
         # 2026-11-26: any never-surfaced role that passes the filters is listed, not only ones first seen
         # today/yesterday (that rule let filter-passing roles disappear without ever being shown).
         st = j.get('loc_status')
-        if st is not None and st not in ('kenya', 'worldwide', 'africa'):
-            continue
-        if st is None and not _worldwide_or_kenya(j.get('location')):
+        if (st is not None and st not in ('kenya', 'worldwide', 'africa')) or (st is None and not _worldwide_or_kenya(j.get('location'))):
+            drop(f'Kenya eligibility not confirmed: the source tag is "{j.get("location") or "not stated"}" '
+                 f'and the listing text names neither Kenya, Africa nor worldwide.', 'location')
             continue
         # 2026-11-26: only roles with a positive title fit and a core target title, never blockchain titles
         if (j.get('fit_score') or 0) <= 0 or not UNCHECKED_TITLE_OK.search(j.get('title') or '') \
                 or UNCHECKED_TITLE_BAD.search(j.get('title') or ''):
             skipped_fit += 1
+            drop(*fit_drop_reason(j))
             continue
         if seen is not None and micro1_repeat(j, seen, date):
+            drop('micro1 re-lists a role with the same core title that was shown or applied to in the last 30 days.', 'other')
             continue
-        if ineligible_reason(j.get('title'), j.get('desc')):
+        why = ineligible_reason(j.get('title'), j.get('desc'))
+        if why:
+            drop(f'Not eligible: {why}.', 'requirement')
             continue
         if _desc_locks_out_kenya(j.get('desc')):
-            auto_dropped.append(dict(
-                url=j['url'], title=j['title'], company=j['company'],
-                location_as_stated=j.get('location') or 'Not stated',
-                reason=('The source tag is worldwide, but the listing text restricts '
-                        'the role to the United States, so Kenya is not eligible.'),
-                reason_code='location',
-                posted=j.get('posted') or j.get('posted_real'),
-                found_via=f"{j.get('source') or 'Live search'} (live search)",
-                verified="Listing text in today's live-search result; not opened on the employer page.",
-                unchecked=True,
-            ))
+            drop('The source tag is worldwide, but the listing text restricts the role to the United States, so Kenya is not eligible.', 'location')
             continue
         row = unchecked_job_from_kept(j)
         row['_fit'] = j.get('fit_score') or 0
@@ -800,6 +918,28 @@ def attach_unchecked_new(run, live_path=None, seen=None):
         have_urls.add(key)
         if ct:
             have_ct.add(ct)
+    trainer_groups = 0
+    trainer_listings = 0
+    for _co, group in trainer_buckets.items():
+        # de-dupe by URL in case a hand-written row and the live list both named the same listing
+        uniq, seen_u = [], set()
+        for item in group:
+            k = _url_key(item['url'])
+            if k in have_urls or k in seen_u:
+                continue
+            seen_u.add(k); uniq.append(item)
+        if not uniq:
+            continue
+        row = grouped_ai_trainer_drop(uniq)
+        auto_dropped.append(row)
+        trainer_groups += 1
+        trainer_listings += row['grouped_count']
+        for co, title, url in _listed_roles(row):
+            if url:
+                have_urls.add(_url_key(url))
+            k = _ct_key(co, title)
+            if k:
+                have_ct.add(k)
     if auto_dropped:
         run.setdefault('dropped', []).extend(auto_dropped)
     added.sort(key=lambda r: r['_posted'], reverse=True)
@@ -813,11 +953,14 @@ def attach_unchecked_new(run, live_path=None, seen=None):
         run.setdefault('jobs', []).extend(added)
         health = run.setdefault('search_health', {})
         health['fresh_shortlisted'] = health.get('fresh_shortlisted', 0) + len(added)
-    bits = [f'added {len(added)} unchecked new role(s)', f'left out {skipped_fit} with no title fit']
+    bits = [f'added {len(added)} unchecked new role(s)', f'{skipped_fit} with no title fit moved to dropped with a reason',
+            f'{already_shown} already shown or applied to (ledger)']
     if removed_hand:
         bits.append(f'removed {removed_hand} hand-written unchecked row(s) below the bar')
+    if trainer_listings:
+        bits.append(f'{trainer_listings} AI-training/annotation listing(s) at {trainer_groups} company(ies) grouped into dropped')
     if auto_dropped:
-        bits.append(f'moved {len(auto_dropped)} US-locked listing(s) to dropped')
+        bits.append(f'{len(auto_dropped)} dropped row(s) in total')
     return 'unchecked new roles: ' + '; '.join(bits)
 
 
@@ -829,6 +972,69 @@ UNCHECKED_TITLE_OK = re.compile(
     r'\bai\b|llm|machine learning|\bml engineer|automation|forward[\s-]?deployed|solutions? (engineer|consultant)|'
     r'sales engineer|pre-?sales|integration|data analyst|bi analyst|analytics engineer|programmer|web engineer', re.I)
 UNCHECKED_TITLE_BAD = re.compile(r'validator|smart contract|blockchain|solidity|web3|crypto|defi\b|compensation|payroll', re.I)
+
+# Contract AI-training / data-annotation work (Rise Data Labs "AI Training Specialist - …" and the same
+# family at any company). Dropped on 1 Dec 2026 as "not an engineering role"; kept out of the cards from 3 Dec.
+AI_TRAINER_TITLE = re.compile(
+    r'ai[\s-]?training|'
+    r'ai[\s-]?trainer|'
+    r'for ai[\s-]?training|'
+    r'data[\s-]?annotat|'
+    r'\bannotat(?:or|ion)s?\b|'
+    r'generative ai content review|'
+    r'(?:^|[\s\-/])(?:ai )?content reviewer',
+    re.I)
+AI_TRAINER_DROP_REASON = (
+    'Not an engineering role: contract AI-training / data-annotation work, not software or ML engineering. '
+    'The same family was dropped on 1 December for this reason.'
+)
+
+
+def is_ai_trainer_or_annotation_title(title):
+    """True for AI-training specialist / trainer / data-annotation / AI content-reviewer titles,
+    and the same company's contract 'AI Specialist' / 'AI Evaluation' listings that are not
+    software or ML engineering roles."""
+    t = title or ''
+    if AI_TRAINER_TITLE.search(t):
+        return True
+    # "AI Sound Engineering Trainer" has "AI" and "trainer" but not the phrase "AI trainer"
+    if re.search(r'\bai\b', t, re.I) and re.search(r'\btrainers?\b', t, re.I):
+        return True
+    if re.search(r'ai evaluation|\bai specialist\b|sound engineering specialist', t, re.I):
+        # keep real software/ML engineering titles out of this family
+        return not re.search(r'software|developer|full[\s-]?stack|machine learning|\bml\b|python|react', t, re.I)
+    return False
+
+
+def _listed_roles(j):
+    """(company, title, url) for a row and any also_on members (grouped dropped rows, 2026-12-03)."""
+    co = j.get('company') or ''
+    out = [(co, j.get('title') or '', j.get('url') or '')]
+    for a in j.get('also_on') or []:
+        if isinstance(a, dict):
+            out.append((a.get('company') or co, a.get('title') or '', a.get('url') or ''))
+    return out
+
+
+def grouped_ai_trainer_drop(jobs):
+    """One dropped appendix row for a company's AI-training / data-annotation listings."""
+    jobs = sorted((j for j in jobs if j.get('url') and j.get('title')),
+                  key=lambda j: (j.get('posted') or '', j['title'], j['url']))
+    first, n = jobs[0], len(jobs)
+    examples = [j['title'] for j in jobs[:2]]
+    if n == 1:
+        title = first['title']
+    else:
+        extra = ' and others' if n > 2 else ''
+        title = f'{n} AI training / data-annotation listings (including {", ".join(examples)}{extra})'
+    row = live_drop_row(dict(first, title=title), AI_TRAINER_DROP_REASON, 'stack')
+    row['grouped'] = n > 1
+    row['grouped_count'] = n
+    if n > 1:
+        row['also_on'] = [dict(url=j['url'], title=j['title'], company=j.get('company') or first.get('company'),
+                               posted=j.get('posted')) for j in jobs[1:]]
+    return row
+
 
 # Kenya eligibility: Ben graduated (BSc, Aug 2026) and has about a year of work experience, so student-only
 # programmes and "no work experience since graduating" internships are out.
@@ -3146,7 +3352,13 @@ STRONG_TITLE = re.compile(r'laravel|\bphp\b|full[\s-]?stack|\bai\b|\bllm|machine
                           r'front[\s-]?end|forward[\s-]?deployed|solutions? engineer|application developer|developer\b', re.I)
 NOT_STRONG_TITLE = re.compile(r'\b(devops|cloud|sre|infrastructure|network|security|cyber|qa|test|support|technician|officer|'
                               r'teacher|trainer|lecturer|analyst|administrator|mlops|intern|internship)\b', re.I)
-SENIOR_TITLE = re.compile(r'senior|\bsr\.?\b|staff\b|principal|prinicipal|\blead\b|manager|head of|director|architect|\biii\b', re.I)
+SENIOR_TITLE = re.compile(r'senior|\bsr\.?\b|\bsnr\.?\b|staff\b|principal|prinicipal|\blead\b|manager|head of|director|architect|\biii\b', re.I)
+
+
+def is_senior_title(title):
+    """True for Senior, S\u00eanior, S\u00e9nior, Sr, Sr. and Snr (accent-folded), plus staff / principal / lead / manager wording."""
+    return bool(SENIOR_TITLE.search(_fold(title)))
+
 STUDENT_TITLE = re.compile(r'\battachment\b|industrial attachment|student (intern|placement)|for (current|continuing) students', re.I)
 STUDENT_TEXT = re.compile(r'(currently|presently) (enrolled|pursuing|a student)|continuing students?|must be (a )?(current |registered )?'
                           r'students?|students? (currently )?(in|on|undertaking|seeking) (their |an? )?(industrial )?attachment|'
@@ -3187,7 +3399,7 @@ def fit_group(j):
     title with no senior, lead, principal or manager wording, and the posting asks for 2 years or less. A Laravel or
     PHP backend developer role with no experience stated (and no senior wording) is also strong. 3+ years: maybe."""
     title = j.get('title') or ''
-    if SENIOR_TITLE.search(title) or not STRONG_TITLE.search(title) or NOT_STRONG_TITLE.search(title):
+    if is_senior_title(title) or not STRONG_TITLE.search(title) or NOT_STRONG_TITLE.search(title):
         return 'maybe'
     months = j.get('experience_months')
     if months is None:
@@ -3472,8 +3684,9 @@ def build_ledger(repo, upto=None):
         for sec, lst in (('card', r.get('jobs')), ('dropped', r.get('dropped')), ('kenya', lj.get('jobs')), ('feed', r.get('feed_jobs'))):
             for j in lst or []:
                 if isinstance(j, dict):
-                    for u in (_feed_urls(j) if sec == 'feed' else [j.get('url')]):
-                        add(d, sec, j.get('company'), j.get('title'), u)
+                    for co, title, url in _listed_roles(j):
+                        add(d, sec, co, title, url)
+                    # feed rows also record also_on board URLs (already in _listed_roles when also_on is set)
     for f in sorted(glob.glob(os.path.join(repo, 'archive', '????-??-??', 'index.html'))):
         d = os.path.basename(os.path.dirname(f))
         with open(f, encoding='utf-8') as fh:
