@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -9962,6 +9962,143 @@
     "2026-12-02"
    ],
    "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-digital-engineer-at-amex-healthcare-4495174340",
+   "company": "AMEX Healthcare",
+   "title": "AI/Digital Engineer",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/linux-devices-software-engineer-hardware-centric-linux-qa-engineers-gm9wj0",
+   "company": "Canonical",
+   "title": "Linux Devices Software Engineer (Hardware-Centric Linux QA Engineers)",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/assistant-ict-officer-i-job-sunset-hotel-corporate-staffing-services",
+   "company": "Corporate Staffing Services",
+   "title": "Assistant ICT Officer I Job Sunset Hotel",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/meal-and-data-analytics-assistant-kakuma-danchurchaid-dca",
+   "company": "DanChurchAid (DCA)",
+   "title": "MEAL and Data Analytics Assistant – Kakuma",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/2027-future-talent-program-processing-sales-engineer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4496933153",
+   "company": "Entry-level Jobs in Kenya - campusbiz.co.ke",
+   "title": "2027 Future Talent Program - Processing Sales Engineer",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/consultant-research-and-data-analyst-indepthresearch",
+   "company": "Indepth Research Services (IRES)",
+   "title": "Consultant - Research and Data Analyst",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/associate-ai-and-cloud-technical-architect-ntt-ltd",
+   "company": "NTT Ltd",
+   "title": "Associate AI & Cloud Technical Architect",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/application-developer-solvo-global",
+   "company": "Solvo Global",
+   "title": "Application Developer",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/information-technology-specialist-at-solvo-global-careers-4495421851",
+   "company": "Solvo Global Careers",
+   "title": "Information Technology Specialist",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/forward-deployed-engineer-growth-at-tamupos-4497673839",
+   "company": "TamuPOS",
+   "title": "Forward Deployed Engineer (Growth)",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/tfsports-com/jobs/engenheiro-full-stack-senior-tfsports-remoto",
+   "company": "Track & Field",
+   "title": "Engenheiro Full Stack Sênior | TFSports | Remoto",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/assistant-ict-officer-instructional-designer-pg6m7r",
+   "company": "University of Embu",
+   "title": "Assistant ICT Officer (Instructional Designer)",
+   "dates": [
+    "2026-12-03"
+   ],
+   "sections": [
+    "card",
     "kenya"
    ]
   }
