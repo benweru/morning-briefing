@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -10100,6 +10100,636 @@
    "sections": [
     "card",
     "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/alignerr/jobs/ai-data-quality-analyst",
+   "company": "Alignerr",
+   "title": "AI Data Quality Analyst",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/alignerr/jobs/ai-red-team-tester",
+   "company": "Alignerr",
+   "title": "AI Red Team Tester",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/alignerr/jobs/business-teacher-postsecondary-ai-training",
+   "company": "Alignerr",
+   "title": "Business Teacher (Postsecondary – AI Training)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/alignerr/jobs/conversation-quality-analyst",
+   "company": "Alignerr",
+   "title": "Conversation Quality Analyst",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/anyone-ai/jobs/python-developer-ecuador-1901815810",
+   "company": "Anyone AI",
+   "title": "Python Developer (Ecuador)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/j/q48n4xjo4d",
+   "company": "Arc",
+   "title": "Remote Jobs (December 2026) - Arc",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/bridge-talent-management/jobs/sales-engineer",
+   "company": "Bridge Talent Management",
+   "title": "Sales Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/165131-software-engineer-python-and-k8s",
+   "company": "Canonical",
+   "title": "Software Engineer &#8211; Python and K8s",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/165128-software-engineer-cloud-sustaining-engineering",
+   "company": "Canonical",
+   "title": "Software Engineer, Cloud - Sustaining Engineering",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/165135-web-engineer-js-ts-flutter",
+   "company": "Canonical",
+   "title": "Web Engineer - JS, TS, Flutter",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/carrot-software-engineer",
+   "company": "Carrot",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technical-customer-support-analyst-cigna-5",
+   "company": "Cigna",
+   "title": "Technical Customer Support Analyst",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/technical-customer-support-analyst-cigna-healthcare-at-cigna-healthcare-4495470860",
+   "company": "Cigna Healthcare",
+   "title": "Technical Customer Support Analyst- Cigna Healthcare",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/ict-risk-officer-co-operative-bank-of-kenya-4",
+   "company": "Co-operative Bank of Kenya",
+   "title": "ICT Risk Officer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/j/q4710cnx5s",
+   "company": "Company not named in posting",
+   "title": "Freelance Developer WW-PT",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/danaher/jobs/automation-hw-installation-specialist",
+   "company": "Danaher",
+   "title": "Automation HW Installation Specialist",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-support-engineer-euler-1138415",
+   "company": "EULER",
+   "title": "Support Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/software-developer-intern-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4497368917",
+   "company": "Entry-level Jobs in Kenya - campusbiz.co.ke",
+   "title": "Software Developer Intern",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/full-stack-software-developer-farsight-africa-group",
+   "company": "Farsight Africa Group",
+   "title": "Full Stack Software Developer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/flexspring/jobs/en-fr-bilingual-application-support-engineer",
+   "company": "Flexspring",
+   "title": "(EN/FR) Bilingual Application Support Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/gitlab-data-scientist-enterprise-analytics",
+   "company": "GitLab",
+   "title": "Data Scientist, Enterprise Analytics",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/highticket-io/jobs/ai-video-editor-paid-ads",
+   "company": "HighTicket.io",
+   "title": "AI Video Editor (Paid Ads)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-engineer-at-historical-4497316651",
+   "company": "Historical",
+   "title": "AI Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/honeycomb/jobs/forward-deploy-engineer-emea",
+   "company": "Honeycomb",
+   "title": "Forward Deploy Engineer - EMEA",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-operations-and-systems-specialist-impala-glass-industries",
+   "company": "Impala Glass Industries",
+   "title": "IT Operations & Systems Specialist",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/jama-software/jobs/developer-support-engineer",
+   "company": "Jama Software",
+   "title": "Developer Support Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/security-engineer-at-jhpiego-4496369341",
+   "company": "Jhpiego",
+   "title": "Security Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/keeper-security-qa-analyst-keeper-app-backend-platform",
+   "company": "Keeper Security",
+   "title": "QA Analyst, Keeper App (Backend & Platform)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://kopokopo.co.ke/software-engineer-job-posting/#job=software-engineer-back-end",
+   "company": "Kopo Kopo",
+   "title": "Software Engineer (Back End) Job Posting",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/full-stack-software-developer-at-reliefweb-4498116167",
+   "company": "ReliefWeb",
+   "title": "FULL STACK SOFTWARE DEVELOPER",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/meal-and-data-analytics-assistant-%E2%80%93-kakuma-at-reliefweb-4496379753",
+   "company": "ReliefWeb",
+   "title": "MEAL and Data Analytics Assistant – Kakuma",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/revenuebase-inc/jobs/data-engineer-707653785",
+   "company": "RevenueBase Inc",
+   "title": "Data Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/evaluation-specialists-methodologists-and-data-analysts-socha",
+   "company": "SoCha",
+   "title": "Evaluation Specialists, Methodologists and Data Analysts",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/data-analyst-socha-llc",
+   "company": "SoCha LLC",
+   "title": "Data Analyst",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/dotnet-developer-at-solvo-global-careers-4494893599",
+   "company": "Solvo Global Careers",
+   "title": "Dotnet Developer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/human-resources-information-technology-at-solvo-global-careers-4495421851",
+   "company": "Solvo Global Careers",
+   "title": "Human Resources Information Technology",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-cyber-support-analyst-spirit-omega-inc-1138429",
+   "company": "Spirit Omega Inc.",
+   "title": "Cyber Support Analyst",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/spotter-labs/jobs/remote-fullstack-engineer-react-django-ai-systems-5341916289",
+   "company": "Spotter Labs",
+   "title": "Remote FullStack Engineer – React + Django – AI Systems",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/stefanini/jobs/arquitecto-de-aplicaciones-lt-ai-driven-software-engineering",
+   "company": "Stefanini",
+   "title": "Arquitecto de Aplicaciones/LT – AI-Driven Software Engineering",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/stripe-integration-engineer-chicago",
+   "company": "Stripe",
+   "title": "Integration Engineer (Chicago)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/165134-software-engineer-functions-compute",
+   "company": "Supabase",
+   "title": "Software Engineer - Functions (Compute)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d",
+   "company": "Supabase",
+   "title": "Software Engineer - Pipelines",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/165132-storage-platform-engineer",
+   "company": "Supabase",
+   "title": "Storage Platform Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/thehivecareers/jobs/developer-6789251541",
+   "company": "TheHiveCareers",
+   "title": "Developer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/data-analysis-consultant-at-un-environment-programme-4497120150",
+   "company": "UN Environment Programme",
+   "title": "DATA ANALYSIS CONSULTANT",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/digital-policy-and-ai-consultant-at-un-environment-programme-4497121107",
+   "company": "UN Environment Programme",
+   "title": "DIGITAL POLICY AND AI CONSULTANT",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/information-technology-services-consultant-at-un-environment-programme-4497109572",
+   "company": "UN Environment Programme",
+   "title": "INFORMATION TECHNOLOGY SERVICES CONSULTANT",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/information-technology-support-associate-at-un-environment-programme-4497122111",
+   "company": "UN Environment Programme",
+   "title": "INFORMATION TECHNOLOGY SUPPORT ASSOCIATE",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/information-technology-support-associate-unep",
+   "company": "UNEP",
+   "title": "Information Technology Support Associate",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/information-technology-support-associate-united-nations-environment-programme-unep",
+   "company": "United Nations Environment Programme (UNEP)",
+   "title": "Information Technology Support Associate",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/embedded-software-engineering-intern-at-university-of-alaska-fairbanks-petroleum-engineering-4497895225",
+   "company": "University of Alaska Fairbanks Petroleum Engineering",
+   "title": "Embedded Software Engineering Intern",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobgether.com/offer/6b118b6cf8f48c0a9990b47b-backend-engineer-retail-media",
+   "company": "constructor",
+   "title": "Backend Engineer: Retail Media",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/micro1/jobs/computational-neuroscientist-ai-training",
+   "company": "micro1",
+   "title": "Computational Neuroscientist (AI Training)",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/90d85253-97f4-4a31-bb5c-11352ae7fe38",
+   "company": "micro1",
+   "title": "GRC Engineer",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/d159c27a-f44c-47eb-b915-86d23e3dd028",
+   "company": "micro1 Job Portal",
+   "title": "Life Sciences Research Expert (Python) | Apply on Job",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/6d21038d-2c8a-4ad9-afd8-080ab4c72f36",
+   "company": "micro1 Job Portal",
+   "title": "Security Engineer – AI & Autonomous Security Operations | Apply on Job",
+   "dates": [
+    "2026-12-04"
+   ],
+   "sections": [
+    "card"
    ]
   }
  ]
