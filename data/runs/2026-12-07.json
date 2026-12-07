@@ -1,0 +1,1460 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-07",
+  "checked_at": "2026-12-07T19:45:10+03:00",
+  "sources": {
+    "jobs": [
+      "Remotive",
+      "RemoteOK",
+      "Himalayas",
+      "Jobicy",
+      "WeWorkRemotely",
+      "WorkingNomads",
+      "RemotiveAfrica",
+      "Arc",
+      "Greenhouse",
+      "Ashby",
+      "Lever",
+      "Workable",
+      "LinkedIn",
+      "Jobgether",
+      "micro1",
+      "Remote.com",
+      "MyJobMag personalised (signed-in browser)",
+      "Fuzu (signed-in browser)",
+      "Wellfound (signed-in browser, remote everywhere)"
+    ],
+    "news": [
+      "CNBC",
+      "Capital FM",
+      "Cursor changelog",
+      "ET EnterpriseAI",
+      "TechCabal",
+      "TechCrunch",
+      "TechTrendsKE",
+      "tech-ish"
+    ]
+  },
+  "search_health": {
+    "window_days": 7,
+    "pulled": 18399,
+    "kept_after_filters": 94,
+    "fresh_shortlisted": 6,
+    "generated_by": "job-search-plus/live/remote_live.py + browser pass",
+    "sources": [
+      {
+        "name": "Remotive",
+        "ok": true,
+        "pulled": 112,
+        "fresh": 16,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemoteOK",
+        "ok": true,
+        "pulled": 99,
+        "fresh": 99,
+        "kept": 3,
+        "error": null
+      },
+      {
+        "name": "Himalayas",
+        "ok": true,
+        "pulled": 15191,
+        "fresh": 15170,
+        "kept": 64,
+        "error": null
+      },
+      {
+        "name": "Jobicy",
+        "ok": true,
+        "pulled": 50,
+        "fresh": 25,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "WeWorkRemotely",
+        "ok": true,
+        "pulled": 495,
+        "fresh": 193,
+        "kept": 7,
+        "error": null
+      },
+      {
+        "name": "WorkingNomads",
+        "ok": true,
+        "pulled": 37,
+        "fresh": 3,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemotiveAfrica",
+        "ok": true,
+        "pulled": 28,
+        "fresh": 8,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Arc",
+        "ok": true,
+        "pulled": 156,
+        "fresh": 13,
+        "kept": 2,
+        "error": null
+      },
+      {
+        "name": "Greenhouse",
+        "ok": true,
+        "pulled": 991,
+        "fresh": 70,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Ashby",
+        "ok": true,
+        "pulled": 500,
+        "fresh": 64,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Lever",
+        "ok": true,
+        "pulled": 17,
+        "fresh": 2,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Workable",
+        "ok": true,
+        "pulled": 10,
+        "fresh": 10,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "LinkedIn",
+        "ok": true,
+        "pulled": 75,
+        "fresh": 75,
+        "kept": 12,
+        "error": null
+      },
+      {
+        "name": "Jobgether",
+        "ok": true,
+        "pulled": 568,
+        "fresh": 217,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "micro1",
+        "ok": true,
+        "pulled": 70,
+        "fresh": 13,
+        "kept": 4,
+        "error": null
+      },
+      {
+        "name": "Remote.com",
+        "ok": true,
+        "pulled": 0,
+        "fresh": 0,
+        "kept": 0,
+        "error": null
+      }
+    ],
+    "coverage": [
+      {
+        "source": "LinkedIn (Nairobi + remote in Kenya)",
+        "read": 7,
+        "total": 7,
+        "unit": "searches read to the last page",
+        "complete": true,
+        "pages": 25,
+        "results": 89,
+        "http_429": 0,
+        "note": null
+      },
+      {
+        "source": "MyJobMag (public listings)",
+        "read": 16,
+        "total": 16,
+        "unit": "listings read to the last page",
+        "complete": true,
+        "pages": 57,
+        "results": 740,
+        "note": null
+      },
+      {
+        "source": "Fuzu (public IT category, last week)",
+        "read": 22,
+        "total": 22,
+        "unit": "listings",
+        "complete": true,
+        "pages": 3,
+        "results": 19,
+        "note": null
+      },
+      {
+        "source": "Remotive",
+        "read": 112,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "RemoteOK",
+        "read": 99,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Himalayas",
+        "read": 15191,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null,
+        "pages": 770,
+        "results": 15191,
+        "browse_pages": 754,
+        "browse_back_to": "2026-11-30T23:25:27+00:00",
+        "search_requests": 16
+      },
+      {
+        "source": "Jobicy",
+        "read": 50,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "WeWorkRemotely",
+        "read": 495,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "WorkingNomads",
+        "read": 37,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "RemotiveAfrica",
+        "read": 28,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Arc",
+        "read": 156,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Greenhouse",
+        "read": 991,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Ashby",
+        "read": 500,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Lever",
+        "read": 17,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Workable",
+        "read": 10,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Jobgether",
+        "read": 568,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "micro1",
+        "read": 70,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Remote.com",
+        "read": 0,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "MyJobMag personalised (browser)",
+        "read": 5,
+        "total": 5,
+        "unit": "pages",
+        "complete": true,
+        "note": "Pages 6 to 11 were also read; mostly non-tech roles"
+      },
+      {
+        "source": "Fuzu (browser)",
+        "read": 3,
+        "total": 3,
+        "unit": "pages",
+        "complete": true,
+        "note": "IT category read to the last page"
+      },
+      {
+        "source": "Wellfound (browser)",
+        "read": 75,
+        "total": null,
+        "unit": "results",
+        "complete": false,
+        "note": "Search read newest-first to the 7-day boundary (about 75 of 421 results, which are not date-filtered), but the individual job pages were not opened, so no Wellfound role is listed today"
+      }
+    ]
+  },
+  "counts": {
+    "pulled": 18399,
+    "pulled_is_approximate": false,
+    "filtered_out": {
+      "older_than_window": 2375,
+      "older_than_30_days": 46,
+      "senior_title": 2479,
+      "not_target_role": 11616,
+      "location_or_timezone": 1744
+    },
+    "filtered_out_is_approximate": false,
+    "shortlisted": 5,
+    "dropped": 52,
+    "reviewed_closely": 57,
+    "dropped_by_reason": {
+      "location": 22,
+      "experience": 1,
+      "stack": 29
+    },
+    "stories": 9
+  },
+  "method": {
+    "filtering_summary": "The live search pulled 18,399 postings; 2,375 were older than 7 days, 46 were reposts over 30 days old, 2479 senior or excluded titles, 11,616 not target roles and 1,744 failed Kenya eligibility. Himalayas was read back to 30 November because no briefing ran on 5 to 7 December."
+  },
+  "jobs": [
+    {
+      "tier": "top",
+      "local": true,
+      "url": "https://jobwebkenya.com/jobs/business-intelligence-bi-developer-madison-group-limited/",
+      "title": "Business Intelligence (BI) Developer at Madison Group Limited",
+      "company": "Madison Group Limited",
+      "location_as_stated": "Nairobi, KE",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "2 years (from the posting text)",
+      "found_via": "KenyaBlog-jobwebkenya.com (render.py collectors)",
+      "verified": "Posting page opened 2026-12-07 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants AI/ML and automation: matches Agentic AI Workflow Engine; AI & Automation work at Kwara; Kwara (AI & Automation Engineer). Nice to have: Python and SQL (matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; PostgreSQL at Kwara and in the wallet ledger).",
+      "gaps": "Asks 2+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Mentions ITIL: not on your CV. Wants Power BI/Tableau (you have the Data Science certificate only) and ITIL (not on your CV).",
+      "rank": 1,
+      "experience_months": 24,
+      "employer_deadline": "2026-12-17",
+      "page_open_until": "2026-12-17",
+      "hand_checked": "Posting checked 7 Dec",
+      "fit_group": "strong",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-4c8c5129206f"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/turing/jobs/python-machine-learning-engineer",
+      "title": "Python Machine Learning Engineer",
+      "company": "Turing",
+      "location_as_stated": "Bangladesh, Egypt, Ghana, India, Kenya, Mexico, Nigeria, Pakistan, Turkey",
+      "posted": "2026-12-04",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 2,
+      "fit_group": "maybe",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-17afad1cec35"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/techfund/jobs/ai-security-engineer",
+      "title": "AI Security Engineer",
+      "company": "TECHFUND",
+      "location_as_stated": "Worldwide",
+      "posted": "2026-12-05",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 3,
+      "fit_group": "maybe",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-5cd9861445b6"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/vame-ltd/jobs/technical-sales-engineer-8174467039",
+      "title": "Technical Sales Engineer",
+      "company": "VAme Ltd",
+      "location_as_stated": "Worldwide",
+      "posted": "2026-12-05",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 4,
+      "fit_group": "maybe",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-5015ebc18bc1"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/wirexapp/jobs/integration-engineer",
+      "title": "Integration Engineer",
+      "company": "Wirex",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "posted": "2026-12-04",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not read (unchecked)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Not hand-checked; taken from today's live-search filters only.",
+      "fit": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: could not open the posting page (HTTP Error 403: Forbidden). The source location tag has not been confirmed on the employer page.",
+      "unchecked": true,
+      "rank": 5,
+      "fit_group": "maybe",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-ec22a1eff5a9"
+    }
+  ],
+  "dropped": [
+    {
+      "url": "https://himalayas.app/companies/rz-hr-studio/jobs/video-editor-direct-response-ai-driven-creative",
+      "title": "Video Editor | Direct Response & AI-Driven Creative",
+      "company": "RZ HR Studio",
+      "location_as_stated": "Worldwide",
+      "reason": "Video editing for paid ads, not a software or AI engineering role.",
+      "reason_code": "stack",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-9bec886585fa"
+    },
+    {
+      "url": "https://himalayas.app/companies/micro1/jobs/ai-video-evaluator",
+      "title": "AI Video Evaluator",
+      "company": "micro1",
+      "location_as_stated": "Worldwide",
+      "reason": "Contract video-evaluation work for a robotics project, not software or ML engineering.",
+      "reason_code": "stack",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-e4b7eda0f5b2"
+    },
+    {
+      "url": "https://himalayas.app/companies/turing/jobs/mle-bench-data-analyst",
+      "title": "MLE Bench - Data Analyst",
+      "company": "Turing",
+      "location_as_stated": "Bangladesh, Brazil, Egypt, Ghana, India, Kenya, Mexico, Nigeria, Pakistan, Turkey",
+      "reason": "Asks for experienced data analysts on benchmark evaluation projects, not a software or AI engineering role.",
+      "reason_code": "stack",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-1c2ed3a565a7"
+    },
+    {
+      "url": "https://weworkremotely.com/remote-jobs/gitlab-backendengineer-source-code-repository-services-ruby",
+      "title": "BackendEngineer, Source Code: Repository Services (Ruby)",
+      "company": "GitLab",
+      "location_as_stated": "United Kingdom (GeoLocked on We Work Remotely)",
+      "reason": "We Work Remotely marks the job GeoLocked to the United Kingdom, so Kenya is not eligible.",
+      "reason_code": "location",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-0dc29e058e71"
+    },
+    {
+      "url": "https://weworkremotely.com/remote-jobs/anthropic-research-engineer-machine-learning-rl-velocity",
+      "title": "Research Engineer, Machine Learning (RL Velocity)",
+      "company": "Anthropic",
+      "location_as_stated": "Remote (posting lists countries; Kenya is not among them)",
+      "reason": "The posting does not list Kenya, expects staff in an office at least 25% of the time, and asks for large-scale distributed training / ML infrastructure experience.",
+      "reason_code": "location",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-945cef98a7c3"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/aerospace-product-support-engineer-at-wipaire-449884011",
+      "title": "Aerospace Product Support Engineer",
+      "company": "Wipaire",
+      "location_as_stated": "Remote (LinkedIn tag: Kenya)",
+      "reason": "Aerospace product support, not a software or AI role.",
+      "reason_code": "stack",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-c95ef1366bbd"
+    },
+    {
+      "url": "https://www.myjobmag.co.ke/job/data-analyst-grade-11-office-of-the-registrar-academic-kenyatta-university",
+      "title": "Data Analyst Grade 11: Office of the Registrar (Academic)",
+      "company": "Kenyatta University",
+      "location_as_stated": "Nairobi",
+      "reason": "Asks 8 years of experience and a public-service grade; you have about 1 year.",
+      "reason_code": "experience",
+      "posted": "",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "",
+      "verified": "",
+      "note": "",
+      "id": "j-b0393ab7dffd"
+    },
+    {
+      "url": "https://remoteOK.com/remote-jobs/remote-developer-relations-clera-1138631",
+      "title": "Developer Relations",
+      "company": "Clera",
+      "location_as_stated": "Palo Alto",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Palo Alto\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-06",
+      "found_via": "RemoteOK (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-b00d31b674ac"
+    },
+    {
+      "url": "https://himalayas.app/companies/hivex/jobs/flutter-developer-933154849",
+      "title": "Flutter Developer",
+      "company": "Hivex",
+      "location_as_stated": "Worldwide",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-bbd0fe3ebdaa"
+    },
+    {
+      "url": "https://himalayas.app/companies/hercules/jobs/technical-customer-support-engineer-emea-4638281643",
+      "title": "Technical Customer Support Engineer, EMEA",
+      "company": "Hercules",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-1604bb059392"
+    },
+    {
+      "url": "https://himalayas.app/companies/medtronic/jobs/global-support-engineer-hugo-robotics",
+      "title": "Global Support Engineer - Hugo Robotics",
+      "company": "Medtronic",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-62301e8c8641"
+    },
+    {
+      "url": "https://himalayas.app/companies/interpetrol-group/jobs/business-developer-trade-finance",
+      "title": "Business Developer - Trade Finance",
+      "company": "Interpetrol Group",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-2c27aa6d8112"
+    },
+    {
+      "url": "https://himalayas.app/companies/travel-diaries/jobs/new-business-developer-b2b-expansion",
+      "title": "New Business Developer: B2B expansion",
+      "company": "Travel Diaries",
+      "location_as_stated": "Albania, Algeria, Andorra, Angola, Anguilla, Antigua and Barbuda, Argentina, Aruba, Austria, Bahamas, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Brazil, British Indian Ocean Territory, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Canada, Cayman Islands, Central African Republic, Chad, Chile, Colombia, Comoros, Congo, Congo, The Democratic Republic of the, Costa Rica, Croatia, Cuba, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Finland, France, French Guiana, Gabon, Gambia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Holy See (Vatican City State), Honduras, Hungary, Iceland, Ireland, Isle of Man, Italy, Jamaica, Jersey, Kenya, Kosovo, Latvia, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Moldova, Monaco, Montenegro, Montserrat, Morocco, Mozambique, Namibia, Netherlands, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Panama, Paraguay, Peru, Poland, Portugal, Puerto Rico, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, San Marino, Sao Tome and Principe, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Switzerland, Tanzania, Togo, Trinidad and Tobago, Tunisia, Turks and Caicos Islands, Uganda, Ukraine, United Kingdom, United States, United States Minor Outlying Islands, Uruguay, Venezuela, Virgin Islands, British, Virgin Islands, U.S., Western Sahara, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-119fc150543c"
+    },
+    {
+      "url": "https://himalayas.app/companies/pleased-technologies/jobs/software-development-engineer-in-test",
+      "title": "Software Development Engineer in Test",
+      "company": "Pleased Technologies",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title signals test work, which the fit score counts against Ben’s stack (net score -2).",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-0a68247f17d6"
+    },
+    {
+      "url": "https://himalayas.app/companies/sporty-group/jobs/offensive-security-engineer",
+      "title": "Offensive Security Engineer",
+      "company": "Sporty Group",
+      "location_as_stated": "Worldwide",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-e40ebad64a33"
+    },
+    {
+      "url": "https://himalayas.app/companies/clinton-health-access-initiative/jobs/quantification-analytics-tool-technical-advisor-digital-health",
+      "title": "Quantification Analytics Tool Technical Advisor, Digital Health",
+      "company": "Clinton Health Access Initiative",
+      "location_as_stated": "Ghana, Kenya, Rwanda, Senegal",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-722212e6f192"
+    },
+    {
+      "url": "https://himalayas.app/companies/indero/jobs/software-analyst-madagascar",
+      "title": "Software Analyst, Madagascar",
+      "company": "Indero",
+      "location_as_stated": "Madagascar",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Madagascar\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-9d4d665d18c5"
+    },
+    {
+      "url": "https://himalayas.app/companies/oneocean/jobs/technical-services-engineer",
+      "title": "Technical Services Engineer",
+      "company": "OneOcean",
+      "location_as_stated": "Afghanistan, Albania, Algeria, American Samoa, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina, Armenia, Aruba, Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bhutan, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Bouvet Island, Brazil, British Indian Ocean Territory, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Canada, Cayman Islands, Central African Republic, Chad, Chile, China, Christmas Island, Cocos (Keeling) Islands, Colombia, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Costa Rica, Croatia, Cuba, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Fiji, Finland, France, French Guiana, French Polynesia, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guam, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Heard Island and McDonald Islands, Holy See (Vatican City State), Honduras, Hong Kong, Hungary, Iceland, India, Indonesia, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jamaica, Japan, Jersey, Jordan, Kazakhstan, Kenya, Kiribati, Kosovo, Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Macao, Madagascar, Malawi, Malaysia, Maldives, Mali, Malta, Marshall Islands, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Micronesia, Federated States of, Moldova, Monaco, Mongolia, Montenegro, Montserrat, Morocco, Mozambique, Myanmar, Namibia, Nauru, Nepal, Netherlands, New Caledonia, New Zealand, Nicaragua, Niger, Nigeria, Niue, Norfolk Island, North Macedonia, Northern Mariana Islands, Norway, Oman, Pakistan, Palau, Palestine, State of, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Pitcairn, Poland, Portugal, Puerto Rico, Qatar, Romania, Russian Federation, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, Samoa, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Sint Maarten (Dutch part), Slovakia, Slovenia, Solomon Islands, Somalia, South Africa, South Korea, South Sudan, Spain, Sri Lanka, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Taiwan, Tajikistan, Tanzania, Thailand, Timor-Leste, Togo, Tokelau, Tonga, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Tuvalu, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, United States Minor Outlying Islands, Uruguay, Uzbekistan, Vanuatu, Venezuela, Vietnam, Virgin Islands, British, Virgin Islands, U.S., Wallis and Futuna, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-06",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-adb0c57c9eda"
+    },
+    {
+      "url": "https://remoteOK.com/remote-jobs/remote-forward-deployed-engineer-brisbane-assignar-1138623",
+      "title": "Forward Deployed Engineer (Brisbane)",
+      "company": "Assignar",
+      "location_as_stated": "Oceania",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Oceania\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "RemoteOK (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-4f8297a80756"
+    },
+    {
+      "url": "https://himalayas.app/companies/micro1/jobs/it-operations-engineer",
+      "title": "IT Operations Engineer",
+      "company": "micro1",
+      "location_as_stated": "Worldwide",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-07a10e8707ef"
+    },
+    {
+      "url": "https://himalayas.app/companies/onafriq/jobs/data-engineer",
+      "title": "Data Engineer",
+      "company": "Onafriq",
+      "location_as_stated": "Ghana, Kenya, Nigeria, South Africa, Uganda",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-08868c2b9c53"
+    },
+    {
+      "url": "https://himalayas.app/companies/turing/jobs/swe-bench-data-engineer-data-scientist",
+      "title": "SWE Bench – Data Engineer/Data Scientist",
+      "company": "Turing",
+      "location_as_stated": "Bangladesh, Brazil, Egypt, Ghana, India, Kenya, Mexico, Nigeria, Pakistan, Turkey",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-f0f9970cffae"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/devops-engineer-8366645735",
+      "title": "DevOps Engineer",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Jamaica",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Jamaica\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-5f0ec23e312e"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/back-end-developer-4415658905",
+      "title": "Back-End Developer",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Jamaica",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Jamaica\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-1a38020b98b1"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/data-governance-analyst-7115424466",
+      "title": "DATA GOVERNANCE ANALYST",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Barbados",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Barbados\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-815b8d631b49"
+    },
+    {
+      "url": "https://himalayas.app/companies/fortinet/jobs/systems-engineer-9689977147",
+      "title": "Systems Engineer",
+      "company": "Fortinet",
+      "location_as_stated": "Iceland",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Iceland\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-500ffd316785"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/cloud-engineer-2580474235",
+      "title": "Cloud Engineer",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Jamaica",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Jamaica\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-c412245cb02b"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/information-security-analyst-645131660",
+      "title": "Information Security Analyst",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Trinidad and Tobago",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Trinidad and Tobago\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-a1ee137d19cd"
+    },
+    {
+      "url": "https://himalayas.app/companies/kaleidos/jobs/software-engineer-penpot-by-kaleidos",
+      "title": "Software Engineer - Penpot by Kaleidos",
+      "company": "Kaleidos",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-0e48d691c3dc"
+    },
+    {
+      "url": "https://himalayas.app/companies/acumen-fund-inc/jobs/ai-product-engineer-acumen-academy-12-month-contract",
+      "title": "AI Product Engineer , Acumen Academy (12 month contract)",
+      "company": "Acumen Fund, Inc.",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Anguilla, Antigua and Barbuda, Argentina, Armenia, Aruba, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bhutan, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Brazil, British Indian Ocean Territory, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Canada, Cayman Islands, Central African Republic, Chad, Chile, China, Colombia, Comoros, Congo, Congo, The Democratic Republic of the, Costa Rica, Croatia, Cuba, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Finland, France, French Guiana, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Holy See (Vatican City State), Honduras, Hong Kong, Hungary, Iceland, India, Indonesia, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jamaica, Japan, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Macao, Madagascar, Malawi, Malaysia, Maldives, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Moldova, Monaco, Mongolia, Montenegro, Montserrat, Morocco, Mozambique, Myanmar, Namibia, Nepal, Netherlands, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman, Pakistan, Palestine, State of, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Puerto Rico, Qatar, Romania, Russian Federation, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Korea, South Sudan, Spain, Sri Lanka, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Taiwan, Tajikistan, Tanzania, Thailand, Timor-Leste, Togo, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Uganda, Ukraine, United Arab Emirates, United Kingdom, United States, United States Minor Outlying Islands, Uruguay, Uzbekistan, Venezuela, Vietnam, Virgin Islands, British, Virgin Islands, U.S., Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title signals contract work, which the fit score counts against Ben’s stack (net score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-c1759af091b7"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/front-end-developer-360856494",
+      "title": "Front End Developer",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Jamaica",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Jamaica\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-d7a15b8613c8"
+    },
+    {
+      "url": "https://himalayas.app/companies/verint/jobs/revenue-operations-analyst-8434677766",
+      "title": "Revenue Operations Analyst",
+      "company": "Verint",
+      "location_as_stated": "North Macedonia",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"North Macedonia\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-db4f4685d0f0"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/pre-sales-proposal-analyst-technical-projects-9869270160",
+      "title": "Pre-Sales Proposal Analyst (Technical Projects)",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Trinidad and Tobago",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Trinidad and Tobago\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-770edf9a0726"
+    },
+    {
+      "url": "https://himalayas.app/companies/verint/jobs/order-operations-analyst",
+      "title": "Order Operations Analyst",
+      "company": "Verint",
+      "location_as_stated": "North Macedonia",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"North Macedonia\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-ebf69eab8189"
+    },
+    {
+      "url": "https://himalayas.app/companies/scopic/jobs/remote-meteorology-software-qa",
+      "title": "Remote Meteorology Software QA",
+      "company": "Scopic",
+      "location_as_stated": "Worldwide",
+      "reason": "The title signals qa work, which the fit score counts against Ben’s stack (net score -2).",
+      "reason_code": "stack",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-310df132f2d3"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/web-developer-7296259974",
+      "title": "Web Developer",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Trinidad and Tobago",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Trinidad and Tobago\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-11fc04f0ec32"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/systems-analyst-4992738245",
+      "title": "Systems Analyst",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Trinidad and Tobago",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Trinidad and Tobago\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-a0933c97c1f9"
+    },
+    {
+      "url": "https://himalayas.app/companies/microcom/jobs/ai-engineer-llm-rag-python-remote-mauritius",
+      "title": "AI Engineer – LLM, RAG, Python (Remote, Mauritius)",
+      "company": "Microcom",
+      "location_as_stated": "Mauritius",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Mauritius\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-05",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-ec58006d89a2"
+    },
+    {
+      "url": "https://remoteOK.com/remote-jobs/remote-infrastructure-engineer-maximum-technologies-inc-1138532",
+      "title": "Infrastructure Engineer",
+      "company": "Maximum Technologies, Inc.",
+      "location_as_stated": "Toronto",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Toronto\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-04",
+      "found_via": "RemoteOK (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-bf2ed1a501ae"
+    },
+    {
+      "url": "https://himalayas.app/companies/turing/jobs/dockerfile-data-validation-engineer",
+      "title": "Dockerfile Data Validation Engineer",
+      "company": "Turing",
+      "location_as_stated": "Bangladesh, Brazil, Egypt, Ghana, India, Kenya, Mexico, Nigeria, Pakistan, Turkey",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-784b631b2c4c"
+    },
+    {
+      "url": "https://himalayas.app/companies/turing/jobs/qc-packaging-engineer",
+      "title": "QC Packaging Engineer",
+      "company": "Turing",
+      "location_as_stated": "Bangladesh, Egypt, Ghana, India, Kenya, Mexico, Nigeria, Pakistan, Turkey",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-4b660ea57c20"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/it-support-engineer-it-operations-software-automation",
+      "title": "IT Support Engineer – IT Operations, Software & Automation",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Jamaica",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Jamaica\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-df1073688954"
+    },
+    {
+      "url": "https://himalayas.app/companies/thehivecareers/jobs/data-engineer-815067825",
+      "title": "Data Engineer",
+      "company": "TheHiveCareers",
+      "location_as_stated": "Trinidad and Tobago",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Trinidad and Tobago\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-5b88e07ab2f7"
+    },
+    {
+      "url": "https://himalayas.app/companies/appsilon/jobs/r-developer-with-bio-background",
+      "title": "R Developer with Bio Background",
+      "company": "Appsilon",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Anguilla, Antarctica, Antigua and Barbuda, Argentina, Armenia, Aruba, Austria, Azerbaijan, Bahamas, Bahrain, Barbados, Belarus, Belgium, Belize, Benin, Bermuda, Bolivia, Bonaire, Sint Eustatius and Saba, Bosnia and Herzegovina, Botswana, Bouvet Island, Brazil, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Cayman Islands, Central African Republic, Chad, Chile, Colombia, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Costa Rica, Croatia, Cuba, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Falkland Islands (Malvinas), Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Grenada, Guadeloupe, Guatemala, Guernsey, Guinea, Guinea-Bissau, Guyana, Haiti, Heard Island and McDonald Islands, Holy See (Vatican City State), Honduras, Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jamaica, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Mexico, Moldova, Monaco, Montenegro, Montserrat, Morocco, Mozambique, Namibia, Netherlands, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Panama, Paraguay, Peru, Poland, Portugal, Puerto Rico, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Georgia and the South Sandwich Islands, South Sudan, Spain, Sudan, Suriname, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Trinidad and Tobago, Tunisia, Turkey, Turkmenistan, Turks and Caicos Islands, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uruguay, Uzbekistan, Venezuela, Virgin Islands, British, Virgin Islands, U.S., Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-adf0691ca9de"
+    },
+    {
+      "url": "https://himalayas.app/companies/ergomedplc/jobs/data-analyst-commercial-business-development-operations-842659018",
+      "title": "Data Analyst - Commercial (Business Development -Operations)",
+      "company": "Ergomed",
+      "location_as_stated": "Bosnia and Herzegovina",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Bosnia and Herzegovina\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-cb3160909a32"
+    },
+    {
+      "url": "https://weworkremotely.com/remote-jobs/everpure-designated-services-engineer-shift-friday-monday-7-00-pm-8-00-am-mountain-time?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+      "title": "Designated Services Engineer (Shift: Friday - Monday, 7:00 PM - 8:00 AM Mountain Time)",
+      "company": "Everpure",
+      "location_as_stated": "Anywhere in the World",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "We Work Remotely (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-256c354a20c3"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/field-operations-analyst-at-burn-4498806649",
+      "title": "Field Operations Analyst",
+      "company": "BURN",
+      "location_as_stated": "Remote — Nairobi, Nairobi County, Kenya",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-d56b76d04c52"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/core-banking-support-analyst-at-absa-group-4495794426",
+      "title": "Core Banking Support Analyst",
+      "company": "Absa Group",
+      "location_as_stated": "Remote — Kenya",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-e2ae7104a97f"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/group-benefits-analyst-%F0%9F%93%8A%F0%9F%9B%A1%EF%B8%8F%F0%9F%8D%81-employee-benefits-specialist-group-benefits-administrator-group-benefits-coordinator-excel-microsoft-365-docusign-remote-at-goodwork-4497564649",
+      "title": "Group Benefits Analyst 📊🛡️🍁 (Employee Benefits Specialist, Group Benefits Administrator, Group Benefits Coordinator | Excel, Microsoft 365, DocuSign | Remote)",
+      "company": "Goodwork",
+      "location_as_stated": "Remote — Kenya",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-8f2528c737ab"
+    },
+    {
+      "url": "https://himalayas.app/companies/scarpel-telecom/jobs/sms-routing-specialist-telecom-traffic-analyst",
+      "title": "SMS Routing Specialist / Telecom Traffic Analyst",
+      "company": "Scarpel Telecom",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-01",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-139403a27e67"
+    },
+    {
+      "url": "https://himalayas.app/companies/g2i-inc/jobs/devops-engineer",
+      "title": "DevOps Engineer",
+      "company": "G2i Inc.",
+      "location_as_stated": "Worldwide",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-01",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-5cd589b49c5e"
+    },
+    {
+      "url": "https://himalayas.app/companies/handshake/jobs/bangla-ai-evaluation-specialist",
+      "title": "5 AI training / data-annotation listings (including Bangla AI Evaluation Specialist, Hindi AI Evaluation Specialist (Singaporean Dialect) and others)",
+      "company": "Handshake",
+      "location_as_stated": "Worldwide",
+      "reason": "Not an engineering role: contract AI-training / data-annotation work, not software or ML engineering. The same family was dropped on 1 December for this reason.",
+      "reason_code": "stack",
+      "posted": "2026-12-04",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "grouped": true,
+      "grouped_count": 5,
+      "also_on": [
+        {
+          "url": "https://himalayas.app/companies/handshake/jobs/hindi-ai-evaluation-specialist-singaporean-dialect",
+          "title": "Hindi AI Evaluation Specialist (Singaporean Dialect)",
+          "company": "Handshake",
+          "posted": "2026-12-04"
+        },
+        {
+          "url": "https://himalayas.app/companies/handshake/jobs/malay-ai-evaluation-specialist-singaporean-dialect",
+          "title": "Malay AI Evaluation Specialist (Singaporean Dialect)",
+          "company": "Handshake",
+          "posted": "2026-12-04"
+        },
+        {
+          "url": "https://himalayas.app/companies/handshake/jobs/mandarin-ai-evaluation-specialist-singaporean-dialect",
+          "title": "Mandarin AI Evaluation Specialist (Singaporean Dialect)",
+          "company": "Handshake",
+          "posted": "2026-12-04"
+        },
+        {
+          "url": "https://himalayas.app/companies/handshake/jobs/tamil-ai-evaluation-specialist-singaporean-dialect",
+          "title": "Tamil AI Evaluation Specialist (Singaporean Dialect)",
+          "company": "Handshake",
+          "posted": "2026-12-05"
+        }
+      ],
+      "id": "j-a3fd81b06014"
+    }
+  ],
+  "news": {
+    "groups": [
+      {
+        "id": "ai",
+        "name": "AI and LLMs",
+        "stories": [
+          {
+            "title": "Grok Build adds multiplayer cloud agents: teammates steer one agent from Slack, Teams, Linear, GitHub and Jira",
+            "summary": "Mention @Build in a channel, thread, epic or PR and teammates can add context or steer the running agent. Agents started on shared surfaces run under a team-owned service account, while each follow-up uses the sender's own auth, attribution, PR and commit credit, and billing. The Slack and Jira handle changes to @Build on Dec 7.",
+            "why": "Agents that several people steer at once, with permissions and attribution handled per person, are the kind of workflow design that AI engineering and forward-deployed roles ask about.",
+            "source": "Cursor changelog",
+            "date": "2026-12-07",
+            "url": "https://cursor.com/changelog/multiplayer-slack",
+            "id": "s-be75c40092e5"
+          },
+          {
+            "title": "OpenAI asks courts to dismiss Tumbler Ridge shooting lawsuits after a judge refuses to seal ChatGPT logs",
+            "summary": "OpenAI argues it had no legal duty to alert law enforcement about the shooter's ChatGPT use, and says ChatGPT refused her prompts more than 1,800 times and suggested professional help more than 500 times. The motion follows a ruling by U.S. District Judge Jacqueline Corley that the logs in the lawsuits can be made public with limited redactions.",
+            "why": "Whether chatbot makers owe users and the public a duty of care is being decided in court, which is shaping safety and logging requirements for anyone building LLM products.",
+            "source": "TechCrunch",
+            "date": "2026-12-07",
+            "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+            "id": "s-dde32f4c696f"
+          }
+        ]
+      },
+      {
+        "id": "startups",
+        "name": "Startups and funding",
+        "stories": [
+          {
+            "title": "SpaceX and Tesla end merger talks after a valuation clash",
+            "summary": "Both companies said in filings on Monday that they had terminated discussions after failing to agree terms including valuation. Tesla shares fell more than 10% and SpaceX shares dipped less than 1%. SpaceX said it will continue with its stand-alone strategy.",
+            "why": "SpaceX is the parent of SpaceXSI, the company behind Grok, so the end of the Tesla deal keeps Grok's maker a separate company heading into a possible public-market story.",
+            "source": "CNBC",
+            "date": "2026-12-07",
+            "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+            "id": "s-4c766018e178"
+          },
+          {
+            "title": "Shekel Mobility secures $40 million in financing facilities for African car dealers, including from Absa Bank Kenya",
+            "summary": "The Y Combinator-backed company got a $20 million forward-flow receivables purchase facility from SixPoint Capital and $20 million in credit facilities from institutions including Absa Bank Kenya. It says it has facilitated more than $300 million in transactions across over 14,100 vehicles, with more than 2,000 dealers in Nigeria and Kenya.",
+            "why": "A lending platform with an underwriting engine and dealer-management tools that is expanding in Kenya is the kind of fintech engineering team that hires developers.",
+            "source": "TechCabal",
+            "date": "2026-12-07",
+            "url": "https://techcabal.com/2026/12/07/shekel-mobility-40-million-financing/",
+            "id": "s-d09be3fb4568"
+          }
+        ]
+      },
+      {
+        "id": "hiring",
+        "name": "Hiring market",
+        "stories": [
+          {
+            "title": "IIT campus hiring for traditional software roles falls about 30% this season as recruiters shift to AI, data and cloud",
+            "summary": "IIT-Bombay's software development engineer offers are down about 30% year on year, and one estimate puts the fall in roles from large recruiters at about 30% across IITs. At IIT-Kanpur, demand for data science and AI engineers is estimated at 20-30% higher than last year. SAP says it is emphasising AI engineering, machine learning, full-stack development and cloud-native skills.",
+            "why": "Entry-level hiring is moving from generic software roles to roles that combine engineering with AI and data skills, which matches where your CV is pointed.",
+            "source": "ET EnterpriseAI",
+            "date": "2026-12-06",
+            "url": "https://enterpriseai.economictimes.indiatimes.com/news/industry/ai-reshapes-iit-placements-as-traditional-software-engineering-jobs-decline-by-30/136496190",
+            "id": "s-84fcd9769b70"
+          },
+          {
+            "title": "55% of Kenyan employers expect core skills to change as AI is adopted, WEF says",
+            "summary": "The World Economic Forum's Future of Jobs Report 2027 says 69% of Kenyan employers expect generative and agentic AI to drive the changes. AI literacy and the application of AI and data are the leading core skills in Kenya, cited by 68% of employers against 20% globally. 52% prioritise reskilling and upskilling.",
+            "why": "Kenyan employers rank AI skills far higher than the global average, which supports putting your Kwara LLM integrations and the capstone near the top of local applications.",
+            "source": "Capital FM",
+            "date": "2026-12-07",
+            "url": "https://capitalfm.africa/over-half-of-kenyan-employers-expect-core-skills-to-change-amid-ai-adoption/",
+            "id": "s-0de7c4c89d47"
+          }
+        ]
+      },
+      {
+        "id": "kenya",
+        "name": "Kenya fintech",
+        "stories": [
+          {
+            "title": "Safaricom and GoPay bring M-PESA QR fare payments to matatus",
+            "summary": "Under the arrangement presented at Safaricom's Financial Services Media Immersion on 7 December, participating vehicles get dedicated M-PESA Tills and passengers scan the vehicle's code to pay. Fares can be split across the Sacco, vehicle owner and crew, and GoPay's platform adds trip, driver, conductor and fuel data.",
+            "why": "Till-based payments with automatic revenue splits and operational data are a concrete example of the integrations and SACCO-style software Kenyan fintechs build.",
+            "source": "TechTrendsKE",
+            "date": "2026-12-07",
+            "url": "https://techtrendske.co.ke/2026/12/07/safaricom-gopay-matatu-mpesa-payments/",
+            "id": "s-067ad01fbd49"
+          },
+          {
+            "title": "Safaricom outlines My OneApp Lite, a browser version of its unified app, with app migration due by 31 January 2027",
+            "summary": "My OneApp Lite is browser-based for devices that cannot run the full app, which combines services previously in the M-PESA and MySafaricom apps. Safaricom aims to finish migrating customers from the standalone apps by 31 January 2027.",
+            "why": "Safaricom is consolidating its customer-facing apps into one platform, which changes how developers integrate with and build around M-PESA.",
+            "source": "TechTrendsKE",
+            "date": "2026-12-07",
+            "url": "https://techtrendske.co.ke/2026/12/07/safaricom-my-oneapp-lite/",
+            "id": "s-4b738eaf01cb"
+          },
+          {
+            "title": "Standard Chartered Kenya's mobile app returns after about 31 hours, website online banking still off",
+            "summary": "The bank said at 3.05pm on 6 December that SC Mobile was restored. Online banking on the website remains off while it implements additional security measures, and the contact centre, ATMs and *722# were still available. The bank gave no reason for the outage.",
+            "why": "A day-long banking outage with no stated cause is a reminder of why reliability and incident communication matter in the fintech systems you are applying to build.",
+            "source": "tech-ish",
+            "date": "2026-12-06",
+            "url": "https://tech-ish.com/2026/12/06/stanchart-kenya-sc-mobile-back-online-banking-down/",
+            "id": "s-736ed2fe1dd4"
+          }
+        ]
+      }
+    ]
+  },
+  "feed_jobs": [],
+  "feed_health": {
+    "MyJobMag personalised": {
+      "pulled": 125,
+      "pulled_is_approximate": true,
+      "kept": 3,
+      "signed_in": true,
+      "error": null
+    },
+    "Fuzu": {
+      "pulled": 75,
+      "pulled_is_approximate": true,
+      "kept": 1,
+      "signed_in": true,
+      "error": null
+    }
+  },
+  "local_jobs": {
+    "status": "ok",
+    "date": "2026-12-07",
+    "generated_at": "2026-12-07T07:30:00+03:00",
+    "sources_checked": [
+      "MyJobMag",
+      "LinkedIn"
+    ],
+    "errors": [],
+    "jobs": [
+      {
+        "title": "NPO Engineer",
+        "company": "Nokia",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/npo-engineer-nokia-4",
+        "posted": "2026-12-04",
+        "fit_note": "Wants networking (CCNA): matches CCNA (2024). Nice to have: automation and data analysis (matches Kwara (AI & Automation Engineer); Data Science certificate (2022)). Asks 0-2 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+        "verified": "posting page opened 2026-12-07 over plain HTTP",
+        "experience_months": 0,
+        "experience_asked": "0 years (from the posting text)",
+        "deadline": "2027-01-03",
+        "source_fit_note": "Entry-level engineering role (0–2 yrs); technical and data-driven",
+        "fit_source": "posting",
+        "gap_note": "Nice to have but not on your CV: Power BI/Tableau.",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Junior Associate, Software Support",
+        "company": "Zeno",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/junior-associate-software-support-zeno-1",
+        "posted": "2026-12-04",
+        "fit_note": "Wants fintech / payments, M-PESA and testing / UAT: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA; Fintech Wallet Prototype. Nice to have: SQL (matches PostgreSQL at Kwara and in the wallet ledger). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+        "verified": "posting page opened 2026-12-07 over plain HTTP",
+        "experience_months": 24.0,
+        "experience_asked": "2 years (from the posting)",
+        "deadline": "2027-01-03",
+        "source_fit_note": "Software support role (2 yrs); matches his tech support and SQL/Python background",
+        "fit_source": "posting",
+        "gap_note": "Asks 2 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "STEM Apprentice-Nairobi",
+        "company": "Diageo",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/stem-apprentice-nairobi-diageo",
+        "posted": "2026-12-04",
+        "fit_note": "The posting names no tools or stack to compare with your CV; it asks for: \"Recent graduate (0-3 years) and holder of Degree or Higher Diploma in Electrical, Mechanical, Chemical Engineering, Applied Sciences or a related ...\".",
+        "verified": "posting page opened 2026-12-07 over plain HTTP",
+        "deadline": "2027-01-01",
+        "source_fit_note": "Graduate apprenticeship (0–3 yrs) open to STEM grads",
+        "fit_source": "posting",
+        "gap_note": "Asks for a diploma, not a degree: you hold a BSc Informatics and Computer Science (Strathmore, 2026); check that degree holders are accepted.",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Sage 300 People Consultant",
+        "company": "SoftNet Business Systems",
+        "location": "Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/sage-300-people-consultant-at-softnet-business-systems-4496106642",
+        "posted": "2026-12-04",
+        "fit_note": "Wants testing / UAT, REST APIs, SQL and automation: matches UAT loan simulator at Kwara; Kwara APIs and webhooks; PostgreSQL at Kwara and in the wallet ledger. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+        "verified": "posting page opened 2026-12-07 over plain HTTP",
+        "experience_months": 24,
+        "experience_asked": "2 years (from the posting text)",
+        "source_fit_note": "Technical consultant role on business software; fits his solutions and integration skills",
+        "fit_source": "posting",
+        "gap_note": "Asks 2-3 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Linux administration and Salesforce/SAP/ERP (not on your CV).",
+        "gap_source": "posting"
+      }
+    ],
+    "mjm_personalised": {
+      "ok": true,
+      "count": 75,
+      "method": "cdp-cookies:9228",
+      "error": null
+    }
+  },
+  "feed_excluded": [
+    {
+      "title": "Junior AI Product Development Specialist",
+      "company": "KiliMax Software",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/junior-ai-product-development-specialist-kilimax-software",
+      "reason": "already applied"
+    },
+    {
+      "title": "Software Developer Intern",
+      "company": "Softclans Technologies Limited",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/software-developer-intern-softclans-technologies-limited-8",
+      "reason": "already applied"
+    },
+    {
+      "title": "Associate Programmer - Graduate Training Programme",
+      "company": "Tamu Group",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/associate-programmer-graduate-training-programme-tamu-group",
+      "reason": "already applied"
+    },
+    {
+      "title": "AI & Automation Engineer",
+      "company": "BURN Manufacturing",
+      "source": "Fuzu",
+      "url": "https://www.fuzu.com/kenya/job/computers-software-development?filters[country_id]=1&filters[job_id]=1077750&page=2",
+      "reason": "already applied"
+    }
+  ],
+  "repeats_removed": [
+    {
+      "section": "card",
+      "company": "Spotter Labs",
+      "title": "Remote Backend Django Engineer – AI & Algorithmic Systems",
+      "url": "https://himalayas.app/companies/spotter-labs/jobs/remote-backend-django-engineer-ai-algorithmic-systems-6993091807",
+      "last_shown": "2026-10-07"
+    }
+  ]
+}
