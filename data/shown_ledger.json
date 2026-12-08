@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -11536,6 +11536,299 @@
    ],
    "sections": [
     "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5206416-data-analyst-clone",
+   "company": "AI Interview Assistant",
+   "title": "Full Stack Developer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5206317-aws-certified-developer-ai-ml-engineer",
+   "company": "Appicenter",
+   "title": "AWS Certified Developer / AI-ML Engineer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-software-engineer-bhg-financial-1138680",
+   "company": "BHG Financial",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/sustainability-data-analyst-bata",
+   "company": "Bata",
+   "title": "Sustainability Data Analyst",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/p2p-dispute-analyst-africa-at-binance-4498670502",
+   "company": "Binance",
+   "title": "P2P Dispute Analyst (Africa)",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/canonical/jobs/mlops-field-engineer",
+   "company": "Canonical",
+   "title": "MLOps Field Engineer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/field-it-and-telecommunication-support-engineer-gulf-energy",
+   "company": "Gulf Energy",
+   "title": "Field IT & Telecommunication Support Engineer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/hfm/jobs/market-analyst",
+   "company": "HFM",
+   "title": "Market Analyst",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/biometric-enrollment-officer-ideon-limited",
+   "company": "Ideon Limited",
+   "title": "Biometric Enrollment Officer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/data-analyst-lake-dental-clinic",
+   "company": "Lake Dental Clinic",
+   "title": "Data Analyst",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/le-chene/jobs/infrastructure-industry-specialist-engineering-planning",
+   "company": "Le Chene",
+   "title": "Infrastructure Industry Specialist – Engineering / Planning",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/ict-intern-meru-national-polytechnic-1",
+   "company": "Meru National Polytechnic",
+   "title": "ICT Intern",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/market-developer-mini-group-2",
+   "company": "Mini Group",
+   "title": "Market Developer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/domain-consultant-presales-at-palo-alto-networks-4416859929",
+   "company": "Palo Alto Networks",
+   "title": "Domain Consultant (Presales)",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://pezesha.com/careers/junior-data-scientist/",
+   "company": "Pezesha",
+   "title": "Junior Data Scientist — Pezesha",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/technology-and-product-analyst-at-ryze-4499225739",
+   "company": "Ryze",
+   "title": "Technology and Product Analyst",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-engineer-at-spoon-consulting-4496466081",
+   "company": "Spoon Consulting",
+   "title": "AI Engineer",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/159374-sdk-engineer-python",
+   "company": "Supabase",
+   "title": "SDK Engineer &#8211; Python",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/information-communication-technology-officer-ii-unclaimed-financial-assets-authority-ufaa",
+   "company": "Unclaimed Financial Assets Authority (UFAA)",
+   "title": "Information Communication Technology Officer II",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/management-information-systems-officer-ii-unclaimed-financial-assets-authority-ufaa",
+   "company": "Unclaimed Financial Assets Authority (UFAA)",
+   "title": "Management Information Systems Officer II",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/veeva-systems/jobs/data-scientist-analytics-business-consulting",
+   "company": "Veeva Systems",
+   "title": "Data Scientist - Analytics Business Consulting",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/monitoring-support-associate-commercial-at-dlocal-4498400951",
+   "company": "dLocal",
+   "title": "Monitoring & Support Associate (Commercial)",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/treasury-operations-analyst-emea-at-dlocal-4498624639",
+   "company": "dLocal",
+   "title": "Treasury Operations Analyst - EMEA",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/digetiers/jobs/knowledge-engineer-ontologist-m-w-d",
+   "company": "digetiers",
+   "title": "Knowledge Engineer / Ontologist (m/w/d)",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4546260-senior-full-stack-product-engineer-react-native-node-js-next-js",
+   "company": "lestolabs.com",
+   "title": "Senior Full-Stack Product Engineer (React Native, Node.js, Next.js)",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/5039b01e-5774-4f66-988f-3964c27b8d2d",
+   "company": "micro1 Job Portal",
+   "title": "Gmail & Google Calendar AI Assistant Evaluator | Apply on Job",
+   "dates": [
+    "2026-12-08"
+   ],
+   "sections": [
+    "card"
    ]
   }
  ]

@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Ben’s Morning Briefing — 8 December 2026</title>
+<meta name="description" content="Remote roles open to Kenya, matched to Ben Maina’s CV, and the day’s tech news.">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  /* Type: two families, six sizes */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-sm: 0.875rem;  /* 14px meta */
+  --fs-base: 1rem;    /* 16px body */
+  --fs-md: 1.125rem;  /* 18px item titles */
+  --fs-lg: 1.375rem;  /* 22px group headings */
+  --fs-xl: 1.875rem;  /* 30px section headings */
+  --fs-xxl: clamp(2.25rem, 1.6rem + 2.6vw, 2.75rem); /* 36-44px masthead */
+  --lh-tight: 1.2;
+  --lh-body: 1.55;
+
+  /* Space: 4px base */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* Color: warm neutrals + one accent */
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1b1a17;
+  --ink-muted: #57544d;
+  --rule: #e2ded5;          /* decorative hairlines */
+  --rule-strong: #85817a;   /* control borders, >= 3:1 on paper */
+  --rule-jobs: #e3d9c8;     /* hairlines on the warm jobs band */
+  --rule-news: #d3dbe2;     /* hairlines on the cool news band */
+  --rule-appendix: #d6d3cb; /* hairlines on the appendix band */
+  --accent: #1f4e8c;        /* links + primary actions */
+  --accent-strong: #163a69; /* hover / pressed */
+  --accent-wash: #eef2f8;   /* hover fill on light controls */
+
+  /* Wayfinding colour. Every hue below has one job; all text uses pass AA (>= 4.5:1)
+     on every band they appear on. Values are muted (low chroma, ~L35) so they read as
+     ink, not decoration. */
+  /* Section bands: full-bleed background tints that tell you which part you're in. */
+  --band-jobs: #f7f1e6;      /* Jobs section: light warm tint */
+  --band-news: #edf2f6;      /* Today in tech: light cool tint */
+  --band-appendix: #ecebe6;  /* Dropped roles appendix: quiet neutral */
+  /* Section identity: opening rule, eyebrow label, active nav indicator. */
+  --sec-jobs: #7a4520;       /* warm umber, pairs with --band-jobs */
+  --sec-news: #1f5470;       /* cool deep blue-teal, pairs with --band-news */
+  /* Job tiers: heading rule, row marker, filter swatch. */
+  --tier-top: #2e6a3e;       /* muted green = strongest match */
+  --tier-evergreen: #4a5870; /* slate = always-open, neutral */
+  --tier-stretch: #82560e;   /* ochre = reach, proceed with care */
+  /* Fit / gaps lead-ins on each role. */
+  --fit: var(--tier-top);    /* green = matches his CV (same meaning as Top fit) */
+  --gap: #9a3d22;            /* rust = missing skill or requirement */
+  /* News groups: one hue per topic, same lightness and low chroma so they harmonise. */
+  --news-ai: #3f4c88;        /* indigo: AI and LLMs */
+  --news-startups: #1d6561;  /* teal: startups and funding */
+  --news-hiring: #6c4570;    /* plum: hiring market */
+  --news-kenya: #8a4a2c;     /* terracotta: Kenya fintech */
+  /* Kenya jobs section (local search: MyJobMag + LinkedIn, Nairobi roles). */
+  --band-local: #f0f2e8;     /* light olive tint, distinct from the warm jobs and cool news bands */
+  --sec-local: #4d5a22;      /* olive: opening rule, eyebrow, active nav indicator */
+  --rule-local: #d9ddc8;     /* hairlines on the Kenya band */
+
+  --radius: 2px;
+  --measure: 68ch;
+  --page: 1120px;
+  --nav-h: 48px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--fs-base)/var(--lh-body) var(--font-sans);
+  font-kerning: normal;
+}
+h1, h2, h3, h4 { font-family: var(--font-serif); line-height: var(--lh-tight); margin: 0; font-weight: 700; }
+p, ol, ul, dl, dd { margin: 0; }
+ol[role="list"], ul[role="list"] { list-style: none; padding: 0; }
+a { color: var(--accent); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.quiet { color: var(--ink-muted); }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--s-5); }
+
+.skip-link {
+  position: absolute; left: var(--s-4); top: calc(-1 * var(--s-8));
+  background: var(--ink); color: var(--paper); padding: var(--s-2) var(--s-4); z-index: 20;
+}
+.skip-link:focus { top: var(--s-2); color: var(--paper); }
+
+/* ---------- Masthead ---------- */
+.masthead { padding-block: var(--s-7) var(--s-5); border-bottom: 2px solid var(--ink); }
+.masthead .dateline { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-2); }
+.masthead h1 { font-size: var(--fs-xxl); letter-spacing: -0.01em; }
+.masthead .dek { font-family: var(--font-serif); font-size: var(--fs-lg); line-height: 1.35; margin-top: var(--s-2); }
+.masthead .facts { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-muted); }
+
+/* ---------- Section nav ---------- */
+.section-nav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.section-nav[data-current="jobs"] { background: var(--band-jobs); }
+.section-nav[data-current="news"] { background: var(--band-news); }
+.section-nav[data-current="local"] { background: var(--band-local); }
+.section-nav ul { display: flex; gap: var(--s-5); height: var(--nav-h); }
+.section-nav a {
+  display: flex; align-items: center; height: 100%;
+  color: var(--ink-muted); font-weight: 600; text-decoration: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.section-nav a:hover { color: var(--ink); }
+.section-nav a { --sec: var(--accent); }
+.section-nav a[data-section="jobs"] { --sec: var(--sec-jobs); }
+.section-nav a[data-section="news"] { --sec: var(--sec-news); }
+.section-nav a[data-section="local"] { --sec: var(--sec-local); }
+.section-nav a[aria-current="true"] { color: var(--sec); border-bottom: 3px solid var(--sec); margin-bottom: -1px; }
+.section-nav .n { font-weight: 400; margin-left: var(--s-2); color: var(--ink-muted); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--s-7) var(--s-6); scroll-margin-top: var(--nav-h); border-top: 4px solid var(--sec); }
+.section-jobs { --sec: var(--sec-jobs); background: var(--band-jobs); padding-bottom: 0; }
+.section-news { --sec: var(--sec-news); background: var(--band-news); }
+.section-head .eyebrow { font-size: var(--fs-sm); font-weight: 600; color: var(--sec); margin-bottom: var(--s-2); }
+.section-head { max-width: var(--measure); margin-bottom: var(--s-5); }
+.section-head h2 { color: var(--ink); }
+.section-head h2 { font-size: var(--fs-xl); letter-spacing: -0.005em; }
+.section-head p { margin-top: var(--s-2); color: var(--ink-muted); }
+
+/* ---------- Controls ---------- */
+.section-jobs .controls { border-color: var(--rule-jobs); }
+.controls {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--s-4); padding-block: var(--s-4); border-block: 1px solid var(--rule);
+}
+.filter-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filter-group legend, .search label { display: block; font-size: var(--fs-sm); font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-2); padding: 0; }
+.segmented { display: flex; flex-wrap: wrap; }
+.segmented button {
+  font: 600 var(--fs-sm)/1 var(--font-sans);
+  min-height: 40px; padding: 0 var(--s-4);
+  color: var(--ink); background: var(--surface);
+  border: 1px solid var(--rule-strong); border-radius: 0; margin-left: -1px; cursor: pointer;
+}
+.segmented button:first-child { margin-left: 0; border-radius: var(--radius) 0 0 var(--radius); }
+.segmented button:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+.segmented button:hover { background: var(--accent-wash); }
+.segmented button:active { background: var(--rule); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
+.segmented button:focus-visible { position: relative; z-index: 1; }
+.segmented .n { font-weight: 400; margin-left: var(--s-1); }
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: var(--s-2); background: var(--tier); flex: none; }
+.segmented button { display: inline-flex; align-items: center; }
+.segmented button[aria-pressed="true"] .swatch { box-shadow: 0 0 0 1px var(--paper); }
+[data-filter="top"], .tier-top, .job[data-tier="top"] { --tier: var(--tier-top); }
+[data-filter="evergreen"], .tier-evergreen, .job[data-tier="evergreen"] { --tier: var(--tier-evergreen); }
+[data-filter="stretch"], .tier-stretch, .job[data-tier="stretch"] { --tier: var(--tier-stretch); }
+.search { flex: 0 1 320px; }
+.search input {
+  width: 100%; min-height: 40px; padding: 0 var(--s-3);
+  font: 400 var(--fs-base)/1 var(--font-sans); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+}
+.search input::placeholder { color: var(--ink-muted); opacity: 1; }
+.search input:focus-visible { outline-offset: 0; border-color: var(--accent); }
+.result-status { font-size: var(--fs-sm); color: var(--ink-muted); padding-top: var(--s-4); }
+
+/* ---------- Job tiers & rows ---------- */
+.tier { margin-top: var(--s-6); }
+.tier-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); padding: var(--s-2) 0 var(--s-3) var(--s-3); border-left: 6px solid var(--tier); border-bottom: 2px solid var(--tier); }
+.tier-head h3 { font-size: var(--fs-lg); color: var(--tier); }
+.tier-head .count { font-family: var(--font-sans); font-size: var(--fs-base); font-weight: 400; color: var(--ink-muted); margin-left: var(--s-1); }
+.tier-head p { font-size: var(--fs-sm); color: var(--ink-muted); }
+.section-jobs .job { border-bottom-color: var(--rule-jobs); }
+.job {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) 176px;
+  gap: var(--s-6); padding-block: var(--s-5); border-bottom: 1px solid var(--rule);
+}
+.job-title { font-size: var(--fs-md); }
+.tier-tag { display: flex; align-items: center; font-size: var(--fs-sm); font-weight: 600; color: var(--tier); margin-bottom: var(--s-2); }
+.job-company { font-weight: 600; color: var(--ink-muted); margin-top: var(--s-1); margin-bottom: var(--s-3); }
+.job-note + .job-note { margin-top: var(--s-2); }
+.job-note strong { font-weight: 700; }
+.note-fit strong { color: var(--fit); }
+.note-gap strong { color: var(--gap); }
+.note-fit, .note-gap { padding-left: var(--s-3); border-left: 2px solid var(--note); }
+.note-fit { --note: var(--fit); }
+.note-gap { --note: var(--gap); }
+.job-facts { display: grid; gap: var(--s-2); font-size: var(--fs-sm); align-content: start; }
+.job-facts div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s-3); }
+.job-facts dt { font-weight: 600; color: var(--ink-muted); }
+.job-action { display: flex; flex-direction: column; gap: var(--s-3); align-items: stretch; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 var(--s-4);
+  font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
+  color: var(--surface); background: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius);
+}
+.button:hover { color: var(--surface); background: var(--accent-strong); border-color: var(--accent-strong); text-decoration: none; }
+.button:active { background: var(--ink); border-color: var(--ink); }
+.job-source { font-size: var(--fs-sm); color: var(--ink-muted); }
+
+.empty { padding-block: var(--s-5) 0; }
+.empty p + p { margin-top: var(--s-2); }
+.link-button {
+  font: inherit; color: var(--accent); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer;
+}
+.link-button:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+
+/* ---------- Dropped roles ---------- */
+.appendix { background: var(--band-appendix); border-top: 1px solid var(--rule-strong); margin-top: var(--s-7); padding-block: var(--s-2) var(--s-5); }
+.dropped { scroll-margin-top: var(--nav-h); }
+.dropped summary {
+  display: grid; grid-template-columns: 1ch auto minmax(0, 1fr); align-items: baseline; gap: var(--s-1) var(--s-3); padding-block: var(--s-4);
+  cursor: pointer; list-style: none;
+}
+.dropped summary::-webkit-details-marker { display: none; }
+.dropped summary::before { content: "+"; font-family: var(--font-sans); font-weight: 600; width: 1ch; color: var(--ink-muted); }
+.dropped[open] summary::before { content: "\2212"; }
+.dropped summary h3 { font-size: var(--fs-lg); display: inline; }
+.dropped summary span { font-size: var(--fs-sm); color: var(--ink-muted); }
+.dropped table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.dropped th, .dropped td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-top: 1px solid var(--rule-appendix); }
+.dropped thead th { font-weight: 600; color: var(--ink-muted); border-top: 0; padding-top: 0; }
+.dropped tbody th { font-weight: 600; }
+.dropped td:last-child, .dropped th:last-child { padding-right: 0; }
+
+/* ---------- News ---------- */
+.news-group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-5); border-top: 3px solid var(--group); }
+.news-group h3 { font-size: var(--fs-lg); color: var(--group); }
+.ng-ai { --group: var(--news-ai); }
+.ng-startups { --group: var(--news-startups); }
+.ng-hiring { --group: var(--news-hiring); }
+.ng-kenya { --group: var(--news-kenya); }
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-6); }
+.story { padding-bottom: var(--s-5); max-width: var(--measure); }
+.story:nth-child(n+3) { padding-top: var(--s-5); border-top: 1px solid var(--rule-news); }
+.story-title { font-size: var(--fs-md); margin-bottom: var(--s-2); }
+.story-title a { color: var(--ink); text-decoration: none; }
+.story-title a:hover { color: var(--accent); text-decoration: underline; }
+.story p + p { margin-top: var(--s-2); }
+.story-meta { font-size: var(--fs-sm); color: var(--ink-muted); }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 2px solid var(--ink); background: var(--paper); padding-block: var(--s-6) var(--s-7); font-size: var(--fs-sm); color: var(--ink-muted); }
+.site-footer h2 { font-size: var(--fs-lg); color: var(--ink); margin-bottom: var(--s-3); }
+.site-footer dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--s-2) var(--s-5); max-width: 880px; }
+.site-footer dt { font-weight: 600; color: var(--ink); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .job { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .job-main { grid-column: 1 / -1; }
+  .news-group { grid-template-columns: 1fr; gap: var(--s-4); }
+}
+@media (max-width: 640px) {
+  .wrap { padding-inline: var(--s-4); }
+  .masthead { padding-block: var(--s-6) var(--s-4); }
+  .section { padding-block: var(--s-6) var(--s-5); }
+  .controls { flex-direction: column; align-items: stretch; }
+  .search { flex-basis: auto; }
+  .segmented button { flex: 1 1 auto; padding: 0 var(--s-3); }
+  .job { grid-template-columns: 1fr; gap: var(--s-4); }
+  .stories { grid-template-columns: 1fr; }
+  .story:nth-child(n+2) { padding-top: var(--s-5); border-top: 1px solid var(--rule-news); }
+  .dropped thead { display: none; }
+  .dropped tr { display: block; padding-block: var(--s-3); border-top: 1px solid var(--rule-appendix); }
+  .dropped th, .dropped td { display: block; border: 0; padding: 0; }
+  .dropped td { color: var(--ink-muted); }
+  .dropped td[data-label="Reason"] { color: var(--ink); margin-top: var(--s-1); }
+  .site-footer dl { grid-template-columns: 1fr; gap: var(--s-1); }
+  .dropped summary span { grid-column: 2 / -1; }
+  .site-footer dd + dt { margin-top: var(--s-3); }
+}
+@media print {
+  .section-nav, .controls, .skip-link { display: none; }
+  .job, .story { break-inside: avoid; }
+}
+/* ---------- Run history (existing tokens only) ---------- */
+.section-nav .nav-aside { margin-left: auto; }
+.section-nav .nav-aside a { font-size: var(--fs-sm); font-weight: 400; }
+.section-nav .nav-aside a:hover { text-decoration: underline; }
+.section-nav a[aria-current="page"] { color: var(--ink); border-bottom: 3px solid var(--ink); }
+.masthead .facts + .facts { margin-top: var(--s-1); }
+.new-tag {
+  margin-left: var(--s-2); padding: 0 var(--s-1);
+  font-size: var(--fs-sm); font-weight: 600; line-height: var(--lh-body);
+  color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius);
+}
+.gone { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--rule-jobs); scroll-margin-top: var(--nav-h); }
+.gone h3 { font-size: var(--fs-md); }
+.gone > p { margin-top: var(--s-1); font-size: var(--fs-sm); color: var(--ink-muted); }
+.gone ul { display: grid; gap: var(--s-2); margin-top: var(--s-3); font-size: var(--fs-sm); }
+.gone li .quiet { display: block; }
+.section-archive { --sec: var(--ink); background: var(--paper); border-top: 0; }
+.runs { width: 100%; border-collapse: collapse; }
+.runs th, .runs td { text-align: left; vertical-align: baseline; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-top: 1px solid var(--rule); }
+.runs thead th { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-muted); border-top: 0; padding-top: 0; }
+.runs .num { text-align: right; font-variant-numeric: tabular-nums; }
+.runs td:last-child, .runs th:last-child { padding-right: 0; text-align: right; }
+.runs tbody tr:last-child > * { border-bottom: 1px solid var(--rule); }
+.runs tbody th { font-family: var(--font-serif); font-size: var(--fs-md); font-weight: 700; }
+.runs .latest { margin-left: var(--s-2); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 400; color: var(--ink-muted); }
+.runs .data-link { font-size: var(--fs-sm); }
+@media (max-width: 640px) {
+  .runs thead { display: none; }
+  .runs tr { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--rule); }
+  .runs tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+  .runs th, .runs td, .runs tbody tr:last-child > * { display: block; border: 0; padding: 0; text-align: left; }
+  .runs tbody th, .runs td:last-child { flex: 0 0 100%; text-align: left; }
+  .runs td.num { font-size: var(--fs-sm); white-space: nowrap; }
+  .runs td.num::before { content: attr(data-label) " "; color: var(--ink-muted); }
+}
+/* ---------- Kenya jobs (local search) ---------- */
+.section-local { --sec: var(--sec-local); background: var(--band-local); }
+.local-note { max-width: var(--measure); margin-bottom: var(--s-4); padding-left: var(--s-3); font-size: var(--fs-sm); color: var(--ink-muted); border-left: 2px solid var(--note, var(--rule-strong)); }
+.local-error { --note: var(--gap); }
+.local-example { --note: var(--sec-local); }
+.local-empty { max-width: var(--measure); padding-block: var(--s-2) var(--s-1); }
+.local-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-6); border-top: 1px solid var(--rule-local); }
+.local-job { padding-block: var(--s-4); border-bottom: 1px solid var(--rule-local); max-width: var(--measure); }
+.local-title { font-size: var(--fs-md); }
+.local-title a { color: var(--ink); text-decoration: none; }
+.local-title a:hover { color: var(--accent); text-decoration: underline; }
+.local-company { font-weight: 600; color: var(--ink-muted); margin-top: var(--s-1); }
+.local-meta { font-size: var(--fs-sm); color: var(--ink-muted); margin-top: var(--s-1); }
+.local-fit { margin-top: var(--s-2); }
+.local-title .quiet { font: 400 var(--fs-sm)/var(--lh-body) var(--font-sans); }
+/* ---------- From your feeds (inside the Kenya band; existing tokens only) ---------- */
+.feeds { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 2px solid var(--sec-local); scroll-margin-top: var(--nav-h); }
+.feeds-head { max-width: var(--measure); margin-bottom: var(--s-4); }
+.feeds-head h3 { font-size: var(--fs-lg); color: var(--ink); }
+.feeds-head p { margin-top: var(--s-2); color: var(--ink-muted); }
+.feed-job { padding-block: var(--s-4); border-bottom: 1px solid var(--rule-local); max-width: var(--measure); }
+.section-nav .nav-short { display: none; }
+@media (max-width: 640px) {
+  .local-jobs { grid-template-columns: 1fr; }
+  /* Four nav items: short labels on phones so "Past briefings" stays visible. */
+  .section-nav ul { gap: var(--s-4); }
+  .section-nav li { flex: none; }
+  .section-nav .nav-short { display: inline; }
+  .section-nav .nav-full {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#jobs">Skip to jobs</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="dateline">Tuesday, 8 December 2026</p>
+    <h1>Ben’s Morning Briefing</h1>
+    <p class="dek">Remote roles open to Kenya, Nairobi roles, and today in tech.</p>
+    <p class="facts">2 shortlisted roles, 12 reviewed and dropped, 12 Kenya roles, 0 from your feeds, 12 stories. Jobs checked Dec 8, 2026, 11:29 AM EAT.</p>
+    <p class="facts">MyJobMag personalised feed: read OK (75 jobs in your feed today, filtered for fit below).</p>
+    <p class="facts">Live remote search: 18 of 18 sources answered, 7857 postings pulled, 61 fit after filters (posted in the last 7 days). <strong>Source problems (partial coverage):</strong> Wellfound (browser) partial (33 of 244 results; Read newest-first to the 7-day boundary; Wellfound shows 244 results with no date filter, so the older ones were not read); Fuzu (signed-in browser) partial (0 pages, total unknown; Not read this run; the public Fuzu IT category was read to the end by the search script).</p>
+    <p class="facts">Permanent copy of the 8 December 2026 briefing. <a href="../../">Latest briefing</a> · <a href="../../archive/">Past briefings</a></p>
+  </div>
+</header>
+
+<nav class="section-nav" aria-label="Sections" data-current="jobs">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="#jobs" data-section="jobs" aria-current="true">Jobs<span class="n">2</span></a></li>
+      <li><a href="#kenya" data-section="local"><span class="nav-full">Kenya jobs</span><span class="nav-short" aria-hidden="true">Kenya</span><span class="n">12</span></a></li>
+      <li><a href="#news" data-section="news"><span class="nav-full">Today in tech</span><span class="nav-short" aria-hidden="true">Tech</span><span class="n">12</span></a></li>
+      <li class="nav-aside"><a href="../../archive/" class="archive-link">Past briefings</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section id="jobs" class="section section-jobs" data-section="jobs" aria-labelledby="jobs-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Part one: Jobs</p>
+        <h2 id="jobs-heading">Remote roles open to Kenya</h2>
+        <p>Matched to Ben Maina’s CV: Python APIs, LLM integrations, React/TypeScript, PostgreSQL. Each posting was checked on the employer’s careers page or the board that hosts it on Dec 8, 2026, 11:29 AM EAT. Location rules and salaries are quoted as the source showed them.</p>
+        <p class="run-diff">Compared with the 7 December briefing: 2 new, <a href="#gone">10 no longer listed</a>.</p>
+      </header>
+
+      <div class="controls">
+        <fieldset class="filter-group">
+          <legend>Show</legend>
+          <div class="segmented">
+            <button type="button" data-filter="all" aria-pressed="true">All<span class="n">2</span></button>
+            <button type="button" data-filter="top" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Top fit<span class="n">0</span></button>
+            <button type="button" data-filter="evergreen" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Evergreen<span class="n">0</span></button>
+            <button type="button" data-filter="stretch" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Stretch<span class="n">2</span></button>
+          </div>
+        </fieldset>
+        <div class="search">
+          <label for="job-search">Search roles</label>
+          <input id="job-search" type="search" placeholder="Title, company or skill" autocomplete="off" aria-describedby="result-status">
+        </div>
+      </div>
+      <p class="result-status" id="result-status" role="status" aria-live="polite">All 2 roles</p>
+
+      
+      <section class="tier tier-stretch" data-group="stretch" aria-labelledby="tier-stretch">
+        <header class="tier-head">
+          <h3 id="tier-stretch">Stretch <span class="count">2</span></h3>
+          <p>Open to Kenya, but they ask for skills or experience that aren’t on Ben’s CV yet.</p>
+        </header>
+        <ol class="jobs" role="list">
+        <li class="job" data-tier="stretch" data-id="j-daf82ef89541" data-search="gmail &amp; google calendar ai assistant evaluator | apply on job micro1 job portal remote (global) not stated on the posting not assessed: the posting page opened but its description could not be read (61 characters of text), so the requirements could not be compared with your cv. not assessed: the posting page opened but its description could not be read (61 characters of text). the source location tag has not been confirmed on the employer page.">
+          <div class="job-main">
+            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 7 December briefing</span></span> <span class="quiet">Posting checked 8 Dec</span></p>
+            <h4 class="job-title">Gmail &amp; Google Calendar AI Assistant Evaluator | Apply on Job</h4>
+            <p class="job-company">micro1 Job Portal</p>
+            <p class="job-note note-fit"><strong>Fit.</strong> Not assessed: the posting page opened but its description could not be read (61 characters of text), so the requirements could not be compared with your CV.</p>
+            <p class="job-note note-gap"><strong>Gaps.</strong> Not assessed: the posting page opened but its description could not be read (61 characters of text). The source location tag has not been confirmed on the employer page.</p>
+          </div>
+          <dl class="job-facts">
+            <div><dt>Location</dt><dd>Remote (global)</dd></div>
+            <div><dt>Posted</dt><dd>2026-12-07</dd></div>
+            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
+            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
+          </dl>
+          <div class="job-action">
+            <a class="button" href="https://jobs.micro1.ai/post/5039b01e-5774-4f66-988f-3964c27b8d2d" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
+            <p class="job-source">Found via micro1 (live search). Verified: Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (page markup)..</p>
+          </div>
+        </li>
+        <li class="job" data-tier="stretch" data-id="j-601feaad3931" data-search="sdk engineer &amp;#8211; python supabase remote not stated on the posting wants python, postgresql, ai agents and rest apis: matches kwara apis and the sacco loan pipeline; agentic ai workflow engine; kwara and the wallet double-entry ledger. none found: you have every skill the posting names (python, rest apis and postgresql). the source location tag has not been confirmed on the employer page.">
+          <div class="job-main">
+            <p class="tier-tag"><span class="swatch" aria-hidden="true"></span>Stretch<span class="new-tag">New<span class="visually-hidden"> since the 7 December briefing</span></span> <span class="quiet">Posting checked 8 Dec</span></p>
+            <h4 class="job-title">SDK Engineer &amp;#8211; Python</h4>
+            <p class="job-company">Supabase</p>
+            <p class="job-note note-fit"><strong>Fit.</strong> Wants Python, PostgreSQL, AI agents and REST APIs: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; Kwara and the wallet double-entry ledger.</p>
+            <p class="job-note note-gap"><strong>Gaps.</strong> None found: you have every skill the posting names (Python, REST APIs and PostgreSQL). The source location tag has not been confirmed on the employer page.</p>
+          </div>
+          <dl class="job-facts">
+            <div><dt>Location</dt><dd>Remote</dd></div>
+            <div><dt>Posted</dt><dd>2026-12-07</dd></div>
+            <div><dt>Salary</dt><dd><span class="quiet">Not shown</span></dd></div>
+            <div><dt>Experience</dt><dd>Not stated on the posting</dd></div>
+          </dl>
+          <div class="job-action">
+            <a class="button" href="https://jobicy.com/jobs/159374-sdk-engineer-python" target="_blank" rel="noopener noreferrer">View posting<span class="visually-hidden"> (opens in new tab)</span></a>
+            <p class="job-source">Found via Jobicy (live search). Verified: Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting)..</p>
+          </div>
+        </li>
+        </ol>
+      </section>
+
+      <div class="empty" id="empty" hidden>
+        <p id="empty-text">No roles match.</p>
+        <p><button type="button" class="link-button" id="clear-filters">Clear search and filters</button></p>
+      </div>
+
+      <section class="gone" id="gone" aria-labelledby="gone-heading">
+        <h3 id="gone-heading">No longer listed since 7 December</h3>
+        <p>On the 7 December shortlist, but not on this one.</p>
+        <ul role="list">
+          <li><a href="https://jobwebkenya.com/jobs/business-intelligence-bi-developer-madison-group-limited/" target="_blank" rel="noopener noreferrer">Business Intelligence (BI) Developer at Madison Group Limited<span class="visually-hidden"> (opens in new tab)</span></a>, Madison Group Limited.
+            <span class="quiet">Was Top fit on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://wellfound.com/jobs/5243232-python-developer" target="_blank" rel="noopener noreferrer">Python Developer<span class="visually-hidden"> (opens in new tab)</span></a>, WafyNet.
+            <span class="quiet">Was Top fit on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://wellfound.com/jobs/5238073-next-js-developer" target="_blank" rel="noopener noreferrer">Next.js Developer<span class="visually-hidden"> (opens in new tab)</span></a>, AIKing Solutions.
+            <span class="quiet">Was Top fit on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://wellfound.com/jobs/5158934-product-engineer" target="_blank" rel="noopener noreferrer">Product Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, SendURL.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://wellfound.com/jobs/5238410-founding-product-engineer-new-ai-venture-remote" target="_blank" rel="noopener noreferrer">Founding Product Engineer, New AI Venture (Remote)<span class="visually-hidden"> (opens in new tab)</span></a>, EcoPackables.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://wellfound.com/jobs/5175112-agentic-ai-developer" target="_blank" rel="noopener noreferrer">Agentic AI Developer<span class="visually-hidden"> (opens in new tab)</span></a>, DC Tech Consulting.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://himalayas.app/companies/turing/jobs/python-machine-learning-engineer" target="_blank" rel="noopener noreferrer">Python Machine Learning Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, Turing.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://himalayas.app/companies/techfund/jobs/ai-security-engineer" target="_blank" rel="noopener noreferrer">AI Security Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, TECHFUND.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://himalayas.app/companies/vame-ltd/jobs/technical-sales-engineer-8174467039" target="_blank" rel="noopener noreferrer">Technical Sales Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, VAme Ltd.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+          <li><a href="https://himalayas.app/companies/wirexapp/jobs/integration-engineer" target="_blank" rel="noopener noreferrer">Integration Engineer<span class="visually-hidden"> (opens in new tab)</span></a>, Wirex.
+            <span class="quiet">Was Stretch on 7 December. Not found in this run’s search.</span></li>
+        </ul>
+      </section>
+    </div>
+    <div class="appendix">
+      <div class="wrap">
+      <details class="dropped">
+        <summary><h3>Appendix: dropped roles</h3> <span>12 reviewed closely, with the reason each was rejected</span></summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Role</th><th scope="col">Company</th><th scope="col">Location as stated</th><th scope="col">Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/5206416-data-analyst-clone" target="_blank" rel="noopener noreferrer">Full Stack Developer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">AI Interview Assistant</td>
+              <td data-label="Location as stated">Remote only; hires remotely Everywhere</td>
+              <td data-label="Reason">Asks 3+ years of experience (you have about 1 year); the product is a tool that hides answers during live job interviews, which is an ethical risk to put on your CV.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/5206317-aws-certified-developer-ai-ml-engineer" target="_blank" rel="noopener noreferrer">AWS Certified Developer / AI-ML Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Appicenter</td>
+              <td data-label="Location as stated">Onsite or remote; Bengaluru; hires remotely Everywhere; contract</td>
+              <td data-label="Reason">Makes an AWS Developer or ML Engineer Associate certification mandatory, which you do not hold, and asks 1+ years of AWS serverless work.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://wellfound.com/jobs/4546260-senior-full-stack-product-engineer-react-native-node-js-next-js" target="_blank" rel="noopener noreferrer">Senior Full-Stack Product Engineer (React Native, Node.js, Next.js)<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">lestolabs.com</td>
+              <td data-label="Location as stated">Onsite or remote; Palo Alto; hires remotely Everywhere</td>
+              <td data-label="Reason">Asks 5+ years of experience at a senior level; you have about 1 year.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.linkedin.com/jobs/view/p2p-dispute-analyst-africa-at-binance-4498670502" target="_blank" rel="noopener noreferrer">P2P Dispute Analyst (Africa)<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Binance</td>
+              <td data-label="Location as stated">Remote — Kenya</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://himalayas.app/companies/hfm/jobs/market-analyst" target="_blank" rel="noopener noreferrer">Market Analyst<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">HFM</td>
+              <td data-label="Location as stated">Algeria, Angola, Benin, Botswana, British Indian Ocean Territory, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Côte d&#x27;Ivoire, Djibouti, Egypt, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Guinea, Guinea-Bissau, Kenya, Lesotho, Liberia, Libya, Madagascar, Malawi, Mali, Mauritania, Mauritius, Mayotte, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, Réunion, Saint Helena, Ascension and Tristan da Cunha, Sao Tome and Principe, Senegal, Seychelles, Sierra Leone, Somalia, South Africa, South Sudan, Sudan, Tanzania, Togo, Tunisia, Uganda, Western Sahara, Zambia, Zimbabwe</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://himalayas.app/companies/le-chene/jobs/infrastructure-industry-specialist-engineering-planning" target="_blank" rel="noopener noreferrer">Infrastructure Industry Specialist – Engineering / Planning<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Le Chene</td>
+              <td data-label="Location as stated">Fiji</td>
+              <td data-label="Reason">Kenya eligibility not confirmed: the source tag is &quot;Fiji&quot; and the listing text names neither Kenya, Africa nor worldwide.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://himalayas.app/companies/canonical/jobs/mlops-field-engineer" target="_blank" rel="noopener noreferrer">MLOps Field Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Canonical</td>
+              <td data-label="Location as stated">Worldwide</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://himalayas.app/companies/digetiers/jobs/knowledge-engineer-ontologist-m-w-d" target="_blank" rel="noopener noreferrer">Knowledge Engineer / Ontologist (m/w/d)<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">digetiers</td>
+              <td data-label="Location as stated">Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d&#x27;Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://himalayas.app/companies/veeva-systems/jobs/data-scientist-analytics-business-consulting" target="_blank" rel="noopener noreferrer">Data Scientist - Analytics Business Consulting<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Veeva Systems</td>
+              <td data-label="Location as stated">Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d&#x27;Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.linkedin.com/jobs/view/technology-and-product-analyst-at-ryze-4499225739" target="_blank" rel="noopener noreferrer">Technology and Product Analyst<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">Ryze</td>
+              <td data-label="Location as stated">Remote — Nairobi County, Kenya</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.linkedin.com/jobs/view/treasury-operations-analyst-emea-at-dlocal-4498624639" target="_blank" rel="noopener noreferrer">Treasury Operations Analyst - EMEA<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">dLocal</td>
+              <td data-label="Location as stated">Remote — Nairobi, Nairobi County, Kenya</td>
+              <td data-label="Reason">The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://remoteOK.com/remote-jobs/remote-software-engineer-bhg-financial-1138680" target="_blank" rel="noopener noreferrer">Software Engineer<span class="visually-hidden"> (opens in new tab)</span></a></th>
+              <td data-label="Company">BHG Financial</td>
+              <td data-label="Location as stated">Remote, Florida</td>
+              <td data-label="Reason">Kenya eligibility not confirmed: the source tag is &quot;Remote, Florida&quot; and the listing text names neither Kenya, Africa nor worldwide.</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kenya" class="section section-local" data-section="local" aria-labelledby="kenya-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Part two: Kenya jobs</p>
+        <h2 id="kenya-heading">Roles in Nairobi</h2>
+        <p>12 roles: 7 roles from the Kenya job boards and careers pages (each posting opened today unless marked Unchecked), and 5 from MyJobMag and LinkedIn found by the local search at 7:13 AM EAT. Each links to its own posting.</p>
+      </header>
+      <p class="local-note local-error">LinkedIn reported a problem this morning (coverage incomplete: remote_kenya:remote_ai not read to the end (HTTP 429 rate limits); all 5 Nairobi searches reached the end), so some of its roles may be missing.</p>
+      <ol class="local-jobs" role="list">
+          <li class="local-job kenya-card" data-id="j-518636efb237">
+            <h3 class="local-title"><a href="https://pezesha.com/careers/junior-data-scientist/" target="_blank" rel="noopener noreferrer">Junior Data Scientist — Pezesha<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Pezesha</p>
+            <p class="local-meta">Nairobi, Kenya · Careers-watchlist</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> Not assessed: the posting page opened but its description could not be read (67 characters of text), so the requirements could not be compared with your CV.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> Not assessed: the posting page opened but its description could not be read (67 characters of text).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-a4cde39e71bd">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/sustainability-data-analyst-bata" target="_blank" rel="noopener noreferrer">Sustainability Data Analyst<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Bata</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-12-08 · Board closing date 2026-12-09</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> Not assessed: the posting page opened but its description could not be read (284 characters of text), so the requirements could not be compared with your CV.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> Not assessed: the posting page opened but its description could not be read (284 characters of text).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-8d64596dfdd5">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/data-analyst-lake-dental-clinic" target="_blank" rel="noopener noreferrer">Data Analyst<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Lake Dental Clinic</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-12-07 · Board closing date 2026-12-18</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants data analysis and SQL: matches Data Science certificate (2022); PostgreSQL at Kwara and in the wallet ledger. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> Asks 3+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-418b6a8f8cd4">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/field-it-and-telecommunication-support-engineer-gulf-energy" target="_blank" rel="noopener noreferrer">Field IT &amp; Telecommunication Support Engineer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Gulf Energy</p>
+            <p class="local-meta">Turkana, KE · MyJobMag · Posted 2026-12-07 · Board closing date 2027-01-06</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants networking (CCNA) and automation: matches CCNA (2024); Kwara (AI &amp; Automation Engineer). Nice to have: testing / UAT (matches UAT loan simulator at Kwara). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026). Mentions CCNA: you hold CCNA (2024).</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> Asks 5+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Mentions COMPTIA NETWORK, COMPTIA SECURITY and ITIL: not on your CV. Wants embedded / hardware (no hardware or embedded work), security certifications (no security certification) and ITIL (not on your CV).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-7ef288bbe986">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/ict-intern-meru-national-polytechnic-1" target="_blank" rel="noopener noreferrer">ICT Intern<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Meru National Polytechnic</p>
+            <p class="local-meta">Meru, KE · MyJobMag · Posted 2026-12-07 · Board closing date 2026-12-18</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> Not assessed: the posting page opened but its description could not be read (218 characters of text), so the requirements could not be compared with your CV.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> Not assessed: the posting page opened but its description could not be read (218 characters of text).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-e1051f1adb20">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/biometric-enrollment-officer-ideon-limited" target="_blank" rel="noopener noreferrer">Biometric Enrollment Officer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Ideon Limited</p>
+            <p class="local-meta">Nairobi, KE · MyJobMag · Posted 2026-12-07 · Board closing date 2027-01-06</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants fintech / payments: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA. Asks 1-2 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> None found: you have every skill the posting names (fintech / payments).</p>
+          </li>
+          <li class="local-job kenya-card" data-id="j-608b380a0037">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/market-developer-mini-group-2" target="_blank" rel="noopener noreferrer">Market Developer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Mini Group</p>
+            <p class="local-meta">Mombasa, KE · MyJobMag · Posted 2026-12-07 · Board closing date 2026-12-18</p>
+            <p class="local-meta">Posting checked 8 Dec.</p>
+            <p class="local-fit"><strong>Fit:</strong> The posting names no tools or stack to compare with your CV; it asks for: &quot;&amp; Experience O-Level education or above. Basic experience in marketing, sales, or related activities. Understanding of distributor operations, retail ...&quot;.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> None found: the posting names no tool, degree level or years that you lack.</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/management-information-systems-officer-ii-unclaimed-financial-assets-authority-ufaa" target="_blank" rel="noopener noreferrer">Management Information Systems Officer II<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Unclaimed Financial Assets Authority (UFAA)</p>
+            <p class="local-meta">Nairobi · MyJobMag · Posted 2026-12-08</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants data analysis: matches Data Science certificate (2022).</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> None found: you have every skill the posting names (data analysis).</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.myjobmag.co.ke/job/information-communication-technology-officer-ii-unclaimed-financial-assets-authority-ufaa" target="_blank" rel="noopener noreferrer">Information Communication Technology Officer II<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Unclaimed Financial Assets Authority (UFAA)</p>
+            <p class="local-meta">Nairobi · MyJobMag · Posted 2026-12-08</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants networking (CCNA): matches CCNA (2024). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> None found: you have every skill the posting names (networking (CCNA)).</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.linkedin.com/jobs/view/ai-engineer-at-spoon-consulting-4496466081" target="_blank" rel="noopener noreferrer">AI Engineer<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Spoon Consulting</p>
+            <p class="local-meta">Nairobi County, Kenya · LinkedIn · Posted 2026-12-07</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants Python, LLMs, AI agents and AI/ML: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine (fine-tuned Hermes 2 Pro vs FLAN-T5); AI &amp; Automation work at Kwara.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> Wants French (your languages are English and Swahili) and MLOps (not on your CV).</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.linkedin.com/jobs/view/monitoring-support-associate-commercial-at-dlocal-4498400951" target="_blank" rel="noopener noreferrer">Monitoring &amp; Support Associate (Commercial)<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">dLocal</p>
+            <p class="local-meta">Nairobi, Nairobi County, Kenya · LinkedIn · Posted 2026-12-07</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants fintech / payments, SQL and automation: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA; PostgreSQL at Kwara and in the wallet ledger.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> None found: you have every skill the posting names (SQL, automation and fintech / payments).</p>
+          </li>
+          <li class="local-job">
+            <h3 class="local-title"><a href="https://www.linkedin.com/jobs/view/domain-consultant-presales-at-palo-alto-networks-4416859929" target="_blank" rel="noopener noreferrer">Domain Consultant (Presales)<span class="visually-hidden"> (opens in new tab)</span></a></h3>
+            <p class="local-company">Palo Alto Networks</p>
+            <p class="local-meta">Nairobi, Nairobi County, Kenya · LinkedIn · Posted 2026-12-07</p>
+            <p class="local-fit"><strong>Fit:</strong> Wants networking (CCNA) and AI/ML: matches CCNA (2024); Agentic AI Workflow Engine; AI &amp; Automation work at Kwara.</p>
+            <p class="local-fit local-gap"><strong>Gaps:</strong> None found: you have every skill the posting names (AI/ML and networking (CCNA)).</p>
+          </li>
+      </ol>
+      <section class="feeds" id="feeds" aria-labelledby="feeds-heading">
+        <header class="feeds-head">
+          <h3 id="feeds-heading">From your feeds</h3>
+          <p>No new roles from Ben’s own job feeds today after removing ones already applied to or already listed above. Checked in the signed-in browser: MyJobMag personalised (136 pulled, 13 kept) and Fuzu (0 pulled, 0 kept).</p>
+        </header>
+      <p class="local-note local-error feed-error">Fuzu wasn’t signed in this morning (The signed-in Fuzu pass was not read this run; the public Fuzu IT category was read by the search script.), so some of its roles may be missing.</p>
+      <p class="local-note feed-excluded">Left out: KiliMax Software Junior AI Product Development Specialist, Talent Match Africa AI Automation &amp; Operations Optimisation Specialist, and Bridge Talent Management Junior Software Developer (already applied); Unclaimed Financial Assets Authority (UFAA) Information Communication Technology Officer II, Unclaimed Financial Assets Authority (UFAA) Management Information Systems Officer II, and Unclaimed Financial Assets Authority (UFAA) Management Information Systems Officer I (already in the Kenya jobs above); Session Blue Contractors Assistant ICT, KIPPRA Contract Support - ICT Division, Britam Business Systems Analyst (1 Year Fixed Term Contract), Plan International Advanced Analytics Engineer, National Lottery Board ICT Officer II, Network International Application Support Engineer, and NTT Ltd Associate AI &amp; Cloud Technical Architect (shown in an earlier briefing).</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="news" class="section section-news" data-section="news" aria-labelledby="news-heading" tabindex="-1">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Part three: News</p>
+        <h2 id="news-heading">Today in tech</h2>
+        <p>12 stories from 6–7 December 2026, each with a note on why it matters for Ben.</p>
+      </header>
+      
+      <section class="news-group ng-ai" aria-labelledby="news-ai">
+        <h3 id="news-ai">AI and LLMs</h3>
+        <ol class="stories" role="list">
+            <li class="story">
+              <h4 class="story-title"><a href="https://teslanorth.com/2026/12/07/grok-university-opens-with-free-courses-on-ai-agents/" target="_blank" rel="noopener noreferrer">SpaceXSI opens Grok University in beta with free, self-paced courses on directing AI agents<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Grok University offers free, self-paced courses on Grok Bot, Grok Build and managing AI agents, and some courses award a shareable badge. The catalog includes AI Foundations, Introduction to Grok Bot, Getting Started With Grok Build and Directing Agents, which covers splitting a job among several agents and giving each one enough context.</p>
+              <p><strong>Why it matters:</strong> Free courses on directing agents in Grok Bot and Grok Build are a cheap way to build the agent-orchestration skills AI engineering roles ask about, and a badge gives you something concrete to show.</p>
+              <p class="story-meta">TeslaNorth, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer">Cohere releases open-weight Transcribe 2 and a 450M-parameter Transcribe 2 Nano<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Cohere says Transcribe 2 is the highest-ranked open-weight model on the Hugging Face Open ASR Leaderboard, with a 4.39% word error rate on the seven public English datasets. Transcribe 2 Nano has 450M parameters and matches the accuracy of the original Transcribe at a quarter of its size. Both add word-level timestamps, automatic language detection and verbatim or clean transcripts, and are released under Apache 2.0.</p>
+              <p><strong>Why it matters:</strong> Permissively licensed speech models you can run yourself make voice features such as transcription and voice notes cheaper to add to apps, which is useful for voice-driven fintech and agent products.</p>
+              <p class="story-meta">Cohere, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener noreferrer">Hugging Face shares recipes for training harness adapters that tune open-weight models to specific agent tools<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Harness adapters are small LoRA weights added to a language model to help it use a particular harness. On Terminal-Bench 2.1, the Inkling 2 Mini Pi adapter solved 70.8% of the 89 tasks in at least one of three attempts, against 56.2% for the base model. Hugging Face trained adapters for six harnesses, including Pi, Hermes Agent and Codex CLI, and says about 200 published runs carry the harness-adapter tag.</p>
+              <p><strong>Why it matters:</strong> Adapting an open-weight model to the agent tool it runs in is practical fine-tuning and evaluation work of the kind you are building toward with your capstone.</p>
+              <p class="story-meta">Hugging Face, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://huggingface.co/inclusionAI/Ling-3.2-flash" target="_blank" rel="noopener noreferrer">Ant Group&#x27;s inclusionAI publishes MIT-licensed weights for Ling-3.2-flash, a 560B multimodal MoE<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Ling-3.2-flash is a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token, taking text, image and video input in a 1M-token context window under the MIT licence. Its model card reports DeepSWE rising to 72.1% from 59.7% for Ling-3.1-flash-1019 and an Artificial Analysis Intelligence Index v5.0.2 score of 33, up from 30.</p>
+              <p><strong>Why it matters:</strong> Another large open-weight model under a permissive licence widens the options for self-hosted or fine-tuned agents, and knowing the open-model landscape helps in AI engineering interviews.</p>
+              <p class="story-meta">Hugging Face, 7 Dec 2026</p>
+            </li>
+        </ol>
+      </section>
+      <section class="news-group ng-startups" aria-labelledby="news-startups">
+        <h3 id="news-startups">Startups and funding</h3>
+        <ol class="stories" role="list">
+            <li class="story">
+              <h4 class="story-title"><a href="https://siliconangle.com/2026/12/07/ai-employee-startup-viktor-bags-100m-in-fresh-funding/" target="_blank" rel="noopener noreferrer">AI employee startup Viktor raises $100M Series B at a $2B valuation<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Viktor, an AI agent that lives in a company&#x27;s Slack or Microsoft Teams and works as a shared digital colleague, closed a $100 million Series B at a $2 billion valuation, 10 months after it was founded. DST Global led the round. Viktor says it has reached $50 million in annual recurring revenue, and it will use the funds to invest in its agent capabilities and expand its engineering, product, sales and operations teams.</p>
+              <p><strong>Why it matters:</strong> A fast-growing agentic-AI company that says it is expanding engineering is the kind of employer worth watching for remote AI engineering roles.</p>
+              <p class="story-meta">SiliconANGLE, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://disruptafrica.com/2026/12/07/delta40-opens-san-francisco-office-to-connect-african-startups-with-us-capital/" target="_blank" rel="noopener noreferrer">Africa-focused VC and venture studio Delta40 opens a San Francisco office<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Delta40, which has offices in Nairobi and Lagos and raised US$20 million earlier this year, opened a San Francisco office to connect African entrepreneurs with US capital, talent and technology. Planned activities include talent exchanges between Africa and Silicon Valley and chances to work with AI labs on new tools.</p>
+              <p><strong>Why it matters:</strong> A Nairobi-based studio building links to Silicon Valley investors and AI labs could become a route to funding or roles for Kenyan founders and engineers.</p>
+              <p class="story-meta">Disrupt Africa, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://techtrendske.co.ke/2026/12/07/kenya-catalytic-jobs-fund-opens-investor-nominations-to-help-startups-close-deals/" target="_blank" rel="noopener noreferrer">Kenya Catalytic Jobs Fund asks investors to nominate startups for help closing funding deals<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>The Kenya Catalytic Jobs Fund is asking angel investors, angel networks, syndicates and early-stage VC firms to nominate Kenyan tech ventures in their pipelines that need extra help to secure funding. Selected startups get technical assistance such as financial modelling, legal compliance, sales and marketing strategy, and product development, and startups cannot apply directly.</p>
+              <p><strong>Why it matters:</strong> It shows where Kenyan startup funding support is going, which matters if you join or build a startup, though founders have to be nominated by an investor.</p>
+              <p class="story-meta">TechTrendsKE, 7 Dec 2026</p>
+            </li>
+        </ol>
+      </section>
+      <section class="news-group ng-hiring" aria-labelledby="news-hiring">
+        <h3 id="news-hiring">Hiring market</h3>
+        <ol class="stories" role="list">
+            <li class="story">
+              <h4 class="story-title"><a href="https://techmoran.com/2026/12/07/kenyas-qhala-trust-selected-for-openai-foundations-100-million-ai-initiative/" target="_blank" rel="noopener noreferrer">Nairobi&#x27;s Qhala Trust picked as a host for the OpenAI Foundation Fellowship, which places paid AI engineers in nonprofits<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Qhala Trust is one of 30 nonprofits chosen to host the first cohort of the OpenAI Foundation Fellowship, which embeds experienced AI engineers in mission-driven organisations for two years as full-time, paid employees. Qhala Trust is among 11 host organisations with placements in Kenya. The fellowship is open to engineers with applied AI skills and at least two years of relevant technical experience, and applications close on January 6, 2027.</p>
+              <p><strong>Why it matters:</strong> It is a paid, two-year AI engineering route in Kenya with OpenAI mentorship, though it asks for at least two years of relevant experience, more than your roughly one year at Kwara.</p>
+              <p class="story-meta">TechMoran, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://techtrendske.co.ke/2026/12/07/working-professionals-make-up-a-third-of-moringas-latest-tech-graduates/" target="_blank" rel="noopener noreferrer">Working professionals made up 34% of Moringa&#x27;s latest class of 1,578 tech graduates<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Working professionals made up 34% of the 1,578 learners Moringa graduated on Friday from programmes in AI, data science, data analytics and business intelligence, cybersecurity, software engineering and DevOps. Moringa&#x27;s Kenya Technology Workforce Capability Report 2026 found that 73% of organisations surveyed are at an early or developing stage of tech workforce capability, while 72% of executives named digital transformation as a top strategic priority.</p>
+              <p><strong>Why it matters:</strong> More working professionals retraining in AI and data means more competition for Kenyan tech roles, so showing applied AI work such as your Kwara LLM integrations helps you stand out.</p>
+              <p class="story-meta">TechTrendsKE, 7 Dec 2026</p>
+            </li>
+        </ol>
+      </section>
+      <section class="news-group ng-kenya" aria-labelledby="news-kenya">
+        <h3 id="news-kenya">Kenya fintech</h3>
+        <ol class="stories" role="list">
+            <li class="story">
+              <h4 class="story-title"><a href="https://techweez.com/2026/12/07/safaricom-mpesa-insurance-cover-from-kes-60/" target="_blank" rel="noopener noreferrer">Safaricom Insurance Agency sells Tuunza Mapato hospital-cash and funeral cover to M-PESA merchants from KES 60 a week<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Tuunza Mapato, underwritten by Turaco, comes in two plans: Msingi at KES 60 a week for an individual pays KES 1,000 per night in hospital, up to KES 30,000 a year, plus a KES 100,000 funeral benefit, and Bora at KES 100 a week pays KES 2,000 per night, up to KES 60,000 a year, plus KES 200,000. Customers can join through My OneApp or by dialling *334#, and the first two weeks are free but cover only accident-related claims.</p>
+              <p><strong>Why it matters:</strong> Embedded insurance paid through M-PESA is a product area Kenyan fintechs are building, and it shows how payments, recurring deductions and partner insurers are stitched together.</p>
+              <p class="story-meta">Techweez, 7 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://www.businessdailyafrica.com/bd/markets/market-news/digital-lenders-face-interest-cap-on-non-performing-loans-11241690" target="_blank" rel="noopener noreferrer">Bill would cap interest digital lenders can recover on defaulted loans at the outstanding principal<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>The Consumer Protection (Amendment) Bill, 2026 would cap the interest non-deposit-taking credit providers charge on a defaulted loan at the outstanding principal when the loan becomes non-performing, applying the in duplum rule that has covered commercial banks since 2007. As of September 30, 2026, the CBK has licensed 281 digital credit providers, including M-Kopa, Mogo Auto, Pezesha, Kopo Kopo and Platinum Credit.</p>
+              <p><strong>Why it matters:</strong> Lending rules like this shape how digital lenders and SACCO-style credit platforms such as Kwara calculate charges and build compliance into their loan systems.</p>
+              <p class="story-meta">Business Daily, 6 Dec 2026</p>
+            </li>
+            <li class="story">
+              <h4 class="story-title"><a href="https://tech-ish.com/2026/12/06/pesalink-wants-mpesa-to-join-its-network/" target="_blank" rel="noopener noreferrer">Pesalink&#x27;s chief executive invites M-PESA to join its bank network; no deal announced<span class="visually-hidden"> (opens in new tab)</span></a></h4>
+              <p>Gituku Kirika, chief executive of Integrated Payment Services Limited (IPSL), which runs Pesalink, said he looks forward to a time when M-PESA could come on board, which would let people send money from M-PESA straight into a bank or SACCO account without a Paybill. Airtel Money has joined and Telkom&#x27;s T-Kash has been on the network for more than two years, leaving M-PESA as the one big wallet outside. No deal has been announced, and Safaricom hasn&#x27;t said whether it wants in.</p>
+              <p><strong>Why it matters:</strong> If M-PESA joined, wallet-to-bank transfers would run through one shared network, which would change how fintechs and developers integrate payments across banks and SACCOs.</p>
+              <p class="story-meta">tech-ish, 6 Dec 2026</p>
+            </li>
+        </ol>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Sources and method</h2>
+    <dl>
+      <dt>Job sources</dt>
+      <dd>Remotive, RemoteOK, Himalayas, Jobicy, WeWorkRemotely, WorkingNomads, RemotiveAfrica, Arc, Greenhouse, Ashby, Lever, Workable, LinkedIn, Jobgether, micro1, Remote.com, MyJobMag personalised (signed-in browser), Wellfound (signed-in browser, remote everywhere), and Fuzu (public IT category).</dd>
+      <dt>Filtering</dt>
+      <dd>The live search pulled 7,857 postings; 2,389 were older than 7 days, 29 were reposts over 30 days old, 898 senior or excluded titles, 3,822 not target roles and 647 failed Kenya eligibility. The signed-in browser pass read the MyJobMag personalised feed to its last page and Wellfound newest-first to the 7-day boundary.</dd>
+      <dt>News sources</dt>
+      <dd>Business Daily, Cohere, Disrupt Africa, Hugging Face, SiliconANGLE, TechMoran, TechTrendsKE, Techweez, TeslaNorth, and tech-ish.</dd>
+      <dt>Past briefings</dt>
+      <dd><a href="../../archive/" class="archive-link">Every run, newest first</a>. This run’s data: <a href="../../data/runs/2026-12-08.json">2026-12-08.json</a>.</dd>
+    </dl>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var jobs = [].slice.call(document.querySelectorAll('.job'));
+  var groups = [].slice.call(document.querySelectorAll('.tier'));
+  var buttons = [].slice.call(document.querySelectorAll('.segmented button'));
+  var input = document.getElementById('job-search');
+  var status = document.getElementById('result-status');
+  var empty = document.getElementById('empty');
+  var emptyText = document.getElementById('empty-text');
+  var labels = { all: '', top: 'Top fit', evergreen: 'Evergreen', stretch: 'Stretch' };
+  var filter = 'all';
+
+  function apply() {
+    var term = input.value.trim().toLowerCase();
+    var shown = 0;
+    jobs.forEach(function (job) {
+      var match = (filter === 'all' || job.dataset.tier === filter) &&
+                  (!term || job.dataset.search.indexOf(term) !== -1);
+      job.hidden = !match;
+      if (match) shown++;
+    });
+    groups.forEach(function (g) {
+      g.hidden = !g.querySelector('.job:not([hidden])');
+    });
+    var scope = filter === 'all' ? '' : ' in ' + labels[filter];
+    var query = term ? ' matching \u201c' + input.value.trim() + '\u201d' : '';
+    status.textContent = shown === jobs.length ? 'All ' + jobs.length + ' roles'
+      : shown + ' of ' + jobs.length + ' roles' + scope + query;
+    empty.hidden = shown !== 0;
+    if (shown === 0) emptyText.textContent = term
+      ? 'Nothing matches that search' + scope + '. Try a broader term, such as a language or company name.'
+      : 'No roles in this group.';
+  }
+
+  function setFilter(value) {
+    filter = value;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === value)); });
+    apply();
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setFilter(b.dataset.filter); });
+  });
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && input.value) { input.value = ''; apply(); }
+  });
+  document.getElementById('clear-filters').addEventListener('click', function () {
+    input.value = '';
+    setFilter('all');
+    input.focus();
+  });
+
+  // Section nav: mark the section currently in view.
+  var navLinks = [].slice.call(document.querySelectorAll('.section-nav a'));
+  var sections = [].slice.call(document.querySelectorAll('main > .section[data-section]'));
+  function markCurrent() {
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    var current = 'jobs';
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.dataset.section;
+    });
+    if (atEnd && sections.length) current = sections[sections.length - 1].dataset.section;
+    document.querySelector('.section-nav').setAttribute('data-current', current);
+    navLinks.forEach(function (a) {
+      if (a.dataset.section === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', markCurrent, { passive: true });
+  window.addEventListener('hashchange', markCurrent);
+  markCurrent();
+  apply();
+})();
+</script>
+</body>
+</html>

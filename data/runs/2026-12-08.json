@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-08",
+  "checked_at": "2026-12-08T11:29:26+03:00",
+  "sources": {
+    "jobs": [
+      "Remotive",
+      "RemoteOK",
+      "Himalayas",
+      "Jobicy",
+      "WeWorkRemotely",
+      "WorkingNomads",
+      "RemotiveAfrica",
+      "Arc",
+      "Greenhouse",
+      "Ashby",
+      "Lever",
+      "Workable",
+      "LinkedIn",
+      "Jobgether",
+      "micro1",
+      "Remote.com",
+      "MyJobMag personalised (signed-in browser)",
+      "Wellfound (signed-in browser, remote everywhere)",
+      "Fuzu (public IT category)"
+    ],
+    "news": [
+      "Business Daily",
+      "Cohere",
+      "Disrupt Africa",
+      "Hugging Face",
+      "SiliconANGLE",
+      "TechMoran",
+      "TechTrendsKE",
+      "Techweez",
+      "TeslaNorth",
+      "tech-ish"
+    ]
+  },
+  "search_health": {
+    "window_days": 7,
+    "pulled": 7857,
+    "kept_after_filters": 61,
+    "fresh_shortlisted": 5,
+    "generated_by": "job-search-plus/live/remote_live.py + browser pass",
+    "sources": [
+      {
+        "name": "Remotive",
+        "ok": true,
+        "pulled": 112,
+        "fresh": 24,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemoteOK",
+        "ok": true,
+        "pulled": 100,
+        "fresh": 100,
+        "kept": 3,
+        "error": null
+      },
+      {
+        "name": "Himalayas",
+        "ok": true,
+        "pulled": 4639,
+        "fresh": 4631,
+        "kept": 29,
+        "error": null
+      },
+      {
+        "name": "Jobicy",
+        "ok": true,
+        "pulled": 50,
+        "fresh": 29,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "WeWorkRemotely",
+        "ok": true,
+        "pulled": 509,
+        "fresh": 192,
+        "kept": 7,
+        "error": null
+      },
+      {
+        "name": "WorkingNomads",
+        "ok": true,
+        "pulled": 37,
+        "fresh": 3,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemotiveAfrica",
+        "ok": true,
+        "pulled": 24,
+        "fresh": 8,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Arc",
+        "ok": true,
+        "pulled": 152,
+        "fresh": 7,
+        "kept": 2,
+        "error": null
+      },
+      {
+        "name": "Greenhouse",
+        "ok": true,
+        "pulled": 997,
+        "fresh": 62,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Ashby",
+        "ok": true,
+        "pulled": 499,
+        "fresh": 55,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Lever",
+        "ok": true,
+        "pulled": 16,
+        "fresh": 2,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Workable",
+        "ok": true,
+        "pulled": 10,
+        "fresh": 10,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "LinkedIn",
+        "ok": true,
+        "pulled": 79,
+        "fresh": 79,
+        "kept": 13,
+        "error": null
+      },
+      {
+        "name": "Jobgether",
+        "ok": true,
+        "pulled": 566,
+        "fresh": 224,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "micro1",
+        "ok": true,
+        "pulled": 67,
+        "fresh": 13,
+        "kept": 4,
+        "error": null
+      },
+      {
+        "name": "Remote.com",
+        "ok": true,
+        "pulled": 0,
+        "fresh": 0,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Wellfound (signed-in browser, remote everywhere, 0-5 years)",
+        "ok": true,
+        "pulled": 33,
+        "fresh": 33,
+        "kept": 0,
+        "error": "33 of 244 results read (most recent first, to the 7-day boundary); the older ones were not read"
+      },
+      {
+        "name": "MyJobMag personalised (signed-in browser)",
+        "ok": true,
+        "pulled": 136,
+        "fresh": 136,
+        "kept": 0,
+        "error": null
+      }
+    ],
+    "coverage": [
+      {
+        "source": "LinkedIn (Nairobi + remote in Kenya)",
+        "read": 7,
+        "total": 7,
+        "unit": "searches read to the last page",
+        "complete": true,
+        "pages": 26,
+        "results": 87,
+        "http_429": 0,
+        "note": null
+      },
+      {
+        "source": "MyJobMag (public listings)",
+        "read": 16,
+        "total": 16,
+        "unit": "listings read to the last page",
+        "complete": true,
+        "pages": 62,
+        "results": 817,
+        "note": null
+      },
+      {
+        "source": "Fuzu (public IT category, last week)",
+        "read": 18,
+        "total": 18,
+        "unit": "listings",
+        "complete": true,
+        "pages": 2,
+        "results": 17,
+        "note": null
+      },
+      {
+        "source": "Remotive",
+        "read": 112,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "RemoteOK",
+        "read": 100,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Himalayas",
+        "read": 4639,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null,
+        "pages": 225,
+        "results": 4639,
+        "browse_pages": 225,
+        "browse_back_to": "2026-12-01T03:34:31+00:00",
+        "search_requests": 0
+      },
+      {
+        "source": "Jobicy",
+        "read": 50,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "WeWorkRemotely",
+        "read": 509,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "WorkingNomads",
+        "read": 37,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "RemotiveAfrica",
+        "read": 24,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Arc",
+        "read": 152,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Greenhouse",
+        "read": 997,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Ashby",
+        "read": 499,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Lever",
+        "read": 16,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Workable",
+        "read": 10,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Jobgether",
+        "read": 566,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "micro1",
+        "read": 67,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Remote.com",
+        "read": 0,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "MyJobMag personalised (browser)",
+        "read": 6,
+        "total": 6,
+        "unit": "pages",
+        "complete": true,
+        "note": "Signed in; 136 listings on 6 pages, the personalised feed ends at page 6"
+      },
+      {
+        "source": "Wellfound (browser)",
+        "read": 33,
+        "total": 244,
+        "unit": "results",
+        "complete": false,
+        "note": "Read newest-first to the 7-day boundary; Wellfound shows 244 results with no date filter, so the older ones were not read"
+      },
+      {
+        "source": "Fuzu (signed-in browser)",
+        "read": 0,
+        "total": null,
+        "unit": "pages",
+        "complete": false,
+        "note": "Not read this run; the public Fuzu IT category was read to the end by the search script"
+      }
+    ]
+  },
+  "counts": {
+    "pulled": 7857,
+    "pulled_is_approximate": false,
+    "filtered_out": {
+      "older_than_window": 2389,
+      "older_than_30_days": 29,
+      "senior_title": 898,
+      "not_target_role": 3822,
+      "location_or_timezone": 647
+    },
+    "filtered_out_is_approximate": false,
+    "shortlisted": 9,
+    "dropped": 12,
+    "reviewed_closely": 21,
+    "dropped_by_reason": {
+      "location": 2,
+      "experience": 2,
+      "stack": 7,
+      "requirement": 1
+    },
+    "stories": 12
+  },
+  "method": {
+    "filtering_summary": "The live search pulled 7,857 postings; 2,389 were older than 7 days, 29 were reposts over 30 days old, 898 senior or excluded titles, 3,822 not target roles and 647 failed Kenya eligibility. The signed-in browser pass read the MyJobMag personalised feed to its last page and Wellfound newest-first to the 7-day boundary."
+  },
+  "jobs": [
+    {
+      "tier": "stretch",
+      "url": "https://jobs.micro1.ai/post/5039b01e-5774-4f66-988f-3964c27b8d2d",
+      "title": "Gmail & Google Calendar AI Assistant Evaluator | Apply on Job",
+      "company": "micro1 Job Portal",
+      "location_as_stated": "Remote (global)",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "micro1 (live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (page markup).",
+      "fit": "Not assessed: the posting page opened but its description could not be read (61 characters of text), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: the posting page opened but its description could not be read (61 characters of text). The source location tag has not been confirmed on the employer page.",
+      "rank": 1,
+      "employer_deadline": "Not shown",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-daf82ef89541"
+    },
+    {
+      "tier": "stretch",
+      "url": "https://jobicy.com/jobs/159374-sdk-engineer-python",
+      "title": "SDK Engineer &#8211; Python",
+      "company": "Supabase",
+      "location_as_stated": "Remote",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "Jobicy (live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants Python, PostgreSQL, AI agents and REST APIs: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; Kwara and the wallet double-entry ledger.",
+      "gaps": "None found: you have every skill the posting names (Python, REST APIs and PostgreSQL). The source location tag has not been confirmed on the employer page.",
+      "rank": 2,
+      "employer_deadline": "Not shown (board closing date 2027-01-07)",
+      "page_open_until": "2027-01-07",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "The source location tag has not been confirmed on the employer page.",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-601feaad3931"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://pezesha.com/careers/junior-data-scientist/",
+      "title": "Junior Data Scientist — Pezesha",
+      "company": "Pezesha",
+      "location_as_stated": "Nairobi, Kenya",
+      "posted": "Not stated",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "Careers-watchlist (render.py collectors)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (employer's own careers page (careers watchlist)).",
+      "fit": "Not assessed: the posting page opened but its description could not be read (67 characters of text), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: the posting page opened but its description could not be read (67 characters of text).",
+      "rank": 3,
+      "employer_deadline": "Not shown",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-518636efb237"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/sustainability-data-analyst-bata",
+      "title": "Sustainability Data Analyst",
+      "company": "Bata",
+      "location_as_stated": "Nairobi, KE",
+      "posted": "2026-12-08",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Not assessed: the posting page opened but its description could not be read (284 characters of text), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: the posting page opened but its description could not be read (284 characters of text).",
+      "rank": 4,
+      "employer_deadline": "Not shown (board closing date 2026-12-09)",
+      "page_open_until": "2026-12-09",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-a4cde39e71bd"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/data-analyst-lake-dental-clinic",
+      "title": "Data Analyst",
+      "company": "Lake Dental Clinic",
+      "location_as_stated": "Nairobi, KE",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "3 years (from the posting)",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants data analysis and SQL: matches Data Science certificate (2022); PostgreSQL at Kwara and in the wallet ledger. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "Asks 3+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment).",
+      "rank": 5,
+      "experience_months": 36.0,
+      "employer_deadline": "Not shown (board closing date 2026-12-18)",
+      "page_open_until": "2026-12-18",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-8d64596dfdd5"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/field-it-and-telecommunication-support-engineer-gulf-energy",
+      "title": "Field IT & Telecommunication Support Engineer",
+      "company": "Gulf Energy",
+      "location_as_stated": "Turkana, KE",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "5 years (from the posting)",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants networking (CCNA) and automation: matches CCNA (2024); Kwara (AI & Automation Engineer). Nice to have: testing / UAT (matches UAT loan simulator at Kwara). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026). Mentions CCNA: you hold CCNA (2024).",
+      "gaps": "Asks 5+ years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Mentions COMPTIA NETWORK, COMPTIA SECURITY and ITIL: not on your CV. Wants embedded / hardware (no hardware or embedded work), security certifications (no security certification) and ITIL (not on your CV).",
+      "rank": 6,
+      "experience_months": 60.0,
+      "employer_deadline": "Not shown (board closing date 2027-01-06)",
+      "page_open_until": "2027-01-06",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-418b6a8f8cd4"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/ict-intern-meru-national-polytechnic-1",
+      "title": "ICT Intern",
+      "company": "Meru National Polytechnic",
+      "location_as_stated": "Meru, KE",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Not assessed: the posting page opened but its description could not be read (218 characters of text), so the requirements could not be compared with your CV.",
+      "gaps": "Not assessed: the posting page opened but its description could not be read (218 characters of text).",
+      "rank": 7,
+      "employer_deadline": "Not shown (board closing date 2026-12-18)",
+      "page_open_until": "2026-12-18",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-7ef288bbe986"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/biometric-enrollment-officer-ideon-limited",
+      "title": "Biometric Enrollment Officer",
+      "company": "Ideon Limited",
+      "location_as_stated": "Nairobi, KE",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "1 years (from the posting)",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants fintech / payments: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA. Asks 1-2 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "None found: you have every skill the posting names (fintech / payments).",
+      "rank": 8,
+      "experience_months": 12.0,
+      "employer_deadline": "Not shown (board closing date 2027-01-06)",
+      "page_open_until": "2027-01-06",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-e1051f1adb20"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/market-developer-mini-group-2",
+      "title": "Market Developer",
+      "company": "Mini Group",
+      "location_as_stated": "Mombasa, KE",
+      "posted": "2026-12-07",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-08 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "The posting names no tools or stack to compare with your CV; it asks for: \"& Experience O-Level education or above. Basic experience in marketing, sales, or related activities. Understanding of distributor operations, retail ...\".",
+      "gaps": "None found: the posting names no tool, degree level or years that you lack.",
+      "rank": 9,
+      "employer_deadline": "Not shown (board closing date 2026-12-18)",
+      "page_open_until": "2026-12-18",
+      "hand_checked": "Posting checked 8 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-608b380a0037"
+    }
+  ],
+  "dropped": [
+    {
+      "url": "https://wellfound.com/jobs/5206416-data-analyst-clone",
+      "title": "Full Stack Developer",
+      "company": "AI Interview Assistant",
+      "location_as_stated": "Remote only; hires remotely Everywhere",
+      "reason": "Asks 3+ years of experience (you have about 1 year); the product is a tool that hides answers during live job interviews, which is an ethical risk to put on your CV.",
+      "reason_code": "experience",
+      "posted": "2026-12-05",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in the signed-in browser on 2026-12-08",
+      "note": "",
+      "id": "j-90289366eede"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5206317-aws-certified-developer-ai-ml-engineer",
+      "title": "AWS Certified Developer / AI-ML Engineer",
+      "company": "Appicenter",
+      "location_as_stated": "Onsite or remote; Bengaluru; hires remotely Everywhere; contract",
+      "reason": "Makes an AWS Developer or ML Engineer Associate certification mandatory, which you do not hold, and asks 1+ years of AWS serverless work.",
+      "reason_code": "requirement",
+      "posted": "2026-12-05",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in the signed-in browser on 2026-12-08",
+      "note": "",
+      "id": "j-21577b727a74"
+    },
+    {
+      "url": "https://wellfound.com/jobs/4546260-senior-full-stack-product-engineer-react-native-node-js-next-js",
+      "title": "Senior Full-Stack Product Engineer (React Native, Node.js, Next.js)",
+      "company": "lestolabs.com",
+      "location_as_stated": "Onsite or remote; Palo Alto; hires remotely Everywhere",
+      "reason": "Asks 5+ years of experience at a senior level; you have about 1 year.",
+      "reason_code": "experience",
+      "posted": "2026-12-01",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in the signed-in browser on 2026-12-08",
+      "note": "",
+      "id": "j-9007fb58c6b9"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/p2p-dispute-analyst-africa-at-binance-4498670502",
+      "title": "P2P Dispute Analyst (Africa)",
+      "company": "Binance",
+      "location_as_stated": "Remote — Kenya",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-08",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-384bf2ecbd5c"
+    },
+    {
+      "url": "https://himalayas.app/companies/hfm/jobs/market-analyst",
+      "title": "Market Analyst",
+      "company": "HFM",
+      "location_as_stated": "Algeria, Angola, Benin, Botswana, British Indian Ocean Territory, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Côte d'Ivoire, Djibouti, Egypt, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Guinea, Guinea-Bissau, Kenya, Lesotho, Liberia, Libya, Madagascar, Malawi, Mali, Mauritania, Mauritius, Mayotte, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, Réunion, Saint Helena, Ascension and Tristan da Cunha, Sao Tome and Principe, Senegal, Seychelles, Sierra Leone, Somalia, South Africa, South Sudan, Sudan, Tanzania, Togo, Tunisia, Uganda, Western Sahara, Zambia, Zimbabwe",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-07",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-fbe8dfd01c5b"
+    },
+    {
+      "url": "https://himalayas.app/companies/le-chene/jobs/infrastructure-industry-specialist-engineering-planning",
+      "title": "Infrastructure Industry Specialist – Engineering / Planning",
+      "company": "Le Chene",
+      "location_as_stated": "Fiji",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Fiji\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-07",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-b292d366f846"
+    },
+    {
+      "url": "https://himalayas.app/companies/canonical/jobs/mlops-field-engineer",
+      "title": "MLOps Field Engineer",
+      "company": "Canonical",
+      "location_as_stated": "Worldwide",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-07",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-1f0d22644514"
+    },
+    {
+      "url": "https://himalayas.app/companies/digetiers/jobs/knowledge-engineer-ontologist-m-w-d",
+      "title": "Knowledge Engineer / Ontologist (m/w/d)",
+      "company": "digetiers",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-07",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-17c32c0ffd0b"
+    },
+    {
+      "url": "https://himalayas.app/companies/veeva-systems/jobs/data-scientist-analytics-business-consulting",
+      "title": "Data Scientist - Analytics Business Consulting",
+      "company": "Veeva Systems",
+      "location_as_stated": "Afghanistan, Albania, Algeria, Andorra, Angola, Antarctica, Armenia, Austria, Azerbaijan, Bahrain, Belarus, Belgium, Benin, Bosnia and Herzegovina, Botswana, Bouvet Island, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, Cook Islands, Croatia, Curaçao, Cyprus, Czechia, Côte d'Ivoire, Denmark, Djibouti, Egypt, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Faroe Islands, Finland, France, French Guiana, French Southern Territories, Gabon, Gambia, Georgia, Germany, Ghana, Gibraltar, Greece, Greenland, Guadeloupe, Guernsey, Guinea, Guinea-Bissau, Heard Island and McDonald Islands, Holy See (Vatican City State), Hungary, Iceland, Iran, Iraq, Ireland, Isle of Man, Israel, Italy, Jersey, Jordan, Kazakhstan, Kenya, Kosovo, Kuwait, Kyrgyzstan, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg, Madagascar, Malawi, Mali, Malta, Martinique, Mauritania, Mauritius, Mayotte, Moldova, Monaco, Montenegro, Morocco, Mozambique, Namibia, Netherlands, Niger, Nigeria, North Macedonia, Norway, Oman, Palestine, State of, Poland, Portugal, Qatar, Romania, Rwanda, Réunion, Saint Barthélemy, Saint Helena, Ascension and Tristan da Cunha, Saint Martin (French part), Saint Pierre and Miquelon, San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Sint Maarten (Dutch part), Slovakia, Slovenia, Somalia, South Africa, South Sudan, Spain, Sudan, Svalbard and Jan Mayen, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Tanzania, Togo, Tunisia, Turkey, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom, Uzbekistan, Western Sahara, Yemen, Zambia, Zimbabwe, Åland Islands",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-07",
+      "found_via": "Himalayas (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-3a8fd07a635a"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/technology-and-product-analyst-at-ryze-4499225739",
+      "title": "Technology and Product Analyst",
+      "company": "Ryze",
+      "location_as_stated": "Remote — Nairobi County, Kenya",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-07",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-da98240fcd21"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/treasury-operations-analyst-emea-at-dlocal-4498624639",
+      "title": "Treasury Operations Analyst - EMEA",
+      "company": "dLocal",
+      "location_as_stated": "Remote — Nairobi, Nairobi County, Kenya",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-07",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-4013f62a93c7"
+    },
+    {
+      "url": "https://remoteOK.com/remote-jobs/remote-software-engineer-bhg-financial-1138680",
+      "title": "Software Engineer",
+      "company": "BHG Financial",
+      "location_as_stated": "Remote, Florida",
+      "reason": "Kenya eligibility not confirmed: the source tag is \"Remote, Florida\" and the listing text names neither Kenya, Africa nor worldwide.",
+      "reason_code": "location",
+      "posted": "2026-12-06",
+      "found_via": "RemoteOK (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "id": "j-e13a4742722a"
+    }
+  ],
+  "news": {
+    "groups": [
+      {
+        "id": "ai",
+        "name": "AI and LLMs",
+        "stories": [
+          {
+            "title": "SpaceXSI opens Grok University in beta with free, self-paced courses on directing AI agents",
+            "summary": "Grok University offers free, self-paced courses on Grok Bot, Grok Build and managing AI agents, and some courses award a shareable badge. The catalog includes AI Foundations, Introduction to Grok Bot, Getting Started With Grok Build and Directing Agents, which covers splitting a job among several agents and giving each one enough context.",
+            "why": "Free courses on directing agents in Grok Bot and Grok Build are a cheap way to build the agent-orchestration skills AI engineering roles ask about, and a badge gives you something concrete to show.",
+            "source": "TeslaNorth",
+            "date": "2026-12-07",
+            "url": "https://teslanorth.com/2026/12/07/grok-university-opens-with-free-courses-on-ai-agents/",
+            "id": "s-a049cec1e8a8"
+          },
+          {
+            "title": "Cohere releases open-weight Transcribe 2 and a 450M-parameter Transcribe 2 Nano",
+            "summary": "Cohere says Transcribe 2 is the highest-ranked open-weight model on the Hugging Face Open ASR Leaderboard, with a 4.39% word error rate on the seven public English datasets. Transcribe 2 Nano has 450M parameters and matches the accuracy of the original Transcribe at a quarter of its size. Both add word-level timestamps, automatic language detection and verbatim or clean transcripts, and are released under Apache 2.0.",
+            "why": "Permissively licensed speech models you can run yourself make voice features such as transcription and voice notes cheaper to add to apps, which is useful for voice-driven fintech and agent products.",
+            "source": "Cohere",
+            "date": "2026-12-07",
+            "url": "https://cohere.com/blog/transcribe-2",
+            "id": "s-a309e17eedca"
+          },
+          {
+            "title": "Hugging Face shares recipes for training harness adapters that tune open-weight models to specific agent tools",
+            "summary": "Harness adapters are small LoRA weights added to a language model to help it use a particular harness. On Terminal-Bench 2.1, the Inkling 2 Mini Pi adapter solved 70.8% of the 89 tasks in at least one of three attempts, against 56.2% for the base model. Hugging Face trained adapters for six harnesses, including Pi, Hermes Agent and Codex CLI, and says about 200 published runs carry the harness-adapter tag.",
+            "why": "Adapting an open-weight model to the agent tool it runs in is practical fine-tuning and evaluation work of the kind you are building toward with your capstone.",
+            "source": "Hugging Face",
+            "date": "2026-12-07",
+            "url": "https://huggingface.co/blog/harness-adapters-for-all",
+            "id": "s-40bcf391c440"
+          },
+          {
+            "title": "Ant Group's inclusionAI publishes MIT-licensed weights for Ling-3.2-flash, a 560B multimodal MoE",
+            "summary": "Ling-3.2-flash is a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token, taking text, image and video input in a 1M-token context window under the MIT licence. Its model card reports DeepSWE rising to 72.1% from 59.7% for Ling-3.1-flash-1019 and an Artificial Analysis Intelligence Index v5.0.2 score of 33, up from 30.",
+            "why": "Another large open-weight model under a permissive licence widens the options for self-hosted or fine-tuned agents, and knowing the open-model landscape helps in AI engineering interviews.",
+            "source": "Hugging Face",
+            "date": "2026-12-07",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+            "id": "s-764a76d55de7"
+          }
+        ]
+      },
+      {
+        "id": "startups",
+        "name": "Startups and funding",
+        "stories": [
+          {
+            "title": "AI employee startup Viktor raises $100M Series B at a $2B valuation",
+            "summary": "Viktor, an AI agent that lives in a company's Slack or Microsoft Teams and works as a shared digital colleague, closed a $100 million Series B at a $2 billion valuation, 10 months after it was founded. DST Global led the round. Viktor says it has reached $50 million in annual recurring revenue, and it will use the funds to invest in its agent capabilities and expand its engineering, product, sales and operations teams.",
+            "why": "A fast-growing agentic-AI company that says it is expanding engineering is the kind of employer worth watching for remote AI engineering roles.",
+            "source": "SiliconANGLE",
+            "date": "2026-12-07",
+            "url": "https://siliconangle.com/2026/12/07/ai-employee-startup-viktor-bags-100m-in-fresh-funding/",
+            "id": "s-395e7a4d6515"
+          },
+          {
+            "title": "Africa-focused VC and venture studio Delta40 opens a San Francisco office",
+            "summary": "Delta40, which has offices in Nairobi and Lagos and raised US$20 million earlier this year, opened a San Francisco office to connect African entrepreneurs with US capital, talent and technology. Planned activities include talent exchanges between Africa and Silicon Valley and chances to work with AI labs on new tools.",
+            "why": "A Nairobi-based studio building links to Silicon Valley investors and AI labs could become a route to funding or roles for Kenyan founders and engineers.",
+            "source": "Disrupt Africa",
+            "date": "2026-12-07",
+            "url": "https://disruptafrica.com/2026/12/07/delta40-opens-san-francisco-office-to-connect-african-startups-with-us-capital/",
+            "id": "s-53f294a1ee94"
+          },
+          {
+            "title": "Kenya Catalytic Jobs Fund asks investors to nominate startups for help closing funding deals",
+            "summary": "The Kenya Catalytic Jobs Fund is asking angel investors, angel networks, syndicates and early-stage VC firms to nominate Kenyan tech ventures in their pipelines that need extra help to secure funding. Selected startups get technical assistance such as financial modelling, legal compliance, sales and marketing strategy, and product development, and startups cannot apply directly.",
+            "why": "It shows where Kenyan startup funding support is going, which matters if you join or build a startup, though founders have to be nominated by an investor.",
+            "source": "TechTrendsKE",
+            "date": "2026-12-07",
+            "url": "https://techtrendske.co.ke/2026/12/07/kenya-catalytic-jobs-fund-opens-investor-nominations-to-help-startups-close-deals/",
+            "id": "s-2dde18c9151f"
+          }
+        ]
+      },
+      {
+        "id": "hiring",
+        "name": "Hiring market",
+        "stories": [
+          {
+            "title": "Nairobi's Qhala Trust picked as a host for the OpenAI Foundation Fellowship, which places paid AI engineers in nonprofits",
+            "summary": "Qhala Trust is one of 30 nonprofits chosen to host the first cohort of the OpenAI Foundation Fellowship, which embeds experienced AI engineers in mission-driven organisations for two years as full-time, paid employees. Qhala Trust is among 11 host organisations with placements in Kenya. The fellowship is open to engineers with applied AI skills and at least two years of relevant technical experience, and applications close on January 6, 2027.",
+            "why": "It is a paid, two-year AI engineering route in Kenya with OpenAI mentorship, though it asks for at least two years of relevant experience, more than your roughly one year at Kwara.",
+            "source": "TechMoran",
+            "date": "2026-12-07",
+            "url": "https://techmoran.com/2026/12/07/kenyas-qhala-trust-selected-for-openai-foundations-100-million-ai-initiative/",
+            "id": "s-7cfc89b54ce8"
+          },
+          {
+            "title": "Working professionals made up 34% of Moringa's latest class of 1,578 tech graduates",
+            "summary": "Working professionals made up 34% of the 1,578 learners Moringa graduated on Friday from programmes in AI, data science, data analytics and business intelligence, cybersecurity, software engineering and DevOps. Moringa's Kenya Technology Workforce Capability Report 2026 found that 73% of organisations surveyed are at an early or developing stage of tech workforce capability, while 72% of executives named digital transformation as a top strategic priority.",
+            "why": "More working professionals retraining in AI and data means more competition for Kenyan tech roles, so showing applied AI work such as your Kwara LLM integrations helps you stand out.",
+            "source": "TechTrendsKE",
+            "date": "2026-12-07",
+            "url": "https://techtrendske.co.ke/2026/12/07/working-professionals-make-up-a-third-of-moringas-latest-tech-graduates/",
+            "id": "s-228ff80cf351"
+          }
+        ]
+      },
+      {
+        "id": "kenya",
+        "name": "Kenya fintech",
+        "stories": [
+          {
+            "title": "Safaricom Insurance Agency sells Tuunza Mapato hospital-cash and funeral cover to M-PESA merchants from KES 60 a week",
+            "summary": "Tuunza Mapato, underwritten by Turaco, comes in two plans: Msingi at KES 60 a week for an individual pays KES 1,000 per night in hospital, up to KES 30,000 a year, plus a KES 100,000 funeral benefit, and Bora at KES 100 a week pays KES 2,000 per night, up to KES 60,000 a year, plus KES 200,000. Customers can join through My OneApp or by dialling *334#, and the first two weeks are free but cover only accident-related claims.",
+            "why": "Embedded insurance paid through M-PESA is a product area Kenyan fintechs are building, and it shows how payments, recurring deductions and partner insurers are stitched together.",
+            "source": "Techweez",
+            "date": "2026-12-07",
+            "url": "https://techweez.com/2026/12/07/safaricom-mpesa-insurance-cover-from-kes-60/",
+            "id": "s-c81f73eb4e77"
+          },
+          {
+            "title": "Bill would cap interest digital lenders can recover on defaulted loans at the outstanding principal",
+            "summary": "The Consumer Protection (Amendment) Bill, 2026 would cap the interest non-deposit-taking credit providers charge on a defaulted loan at the outstanding principal when the loan becomes non-performing, applying the in duplum rule that has covered commercial banks since 2007. As of September 30, 2026, the CBK has licensed 281 digital credit providers, including M-Kopa, Mogo Auto, Pezesha, Kopo Kopo and Platinum Credit.",
+            "why": "Lending rules like this shape how digital lenders and SACCO-style credit platforms such as Kwara calculate charges and build compliance into their loan systems.",
+            "source": "Business Daily",
+            "date": "2026-12-06",
+            "url": "https://www.businessdailyafrica.com/bd/markets/market-news/digital-lenders-face-interest-cap-on-non-performing-loans-11241690",
+            "id": "s-186722b184f3"
+          },
+          {
+            "title": "Pesalink's chief executive invites M-PESA to join its bank network; no deal announced",
+            "summary": "Gituku Kirika, chief executive of Integrated Payment Services Limited (IPSL), which runs Pesalink, said he looks forward to a time when M-PESA could come on board, which would let people send money from M-PESA straight into a bank or SACCO account without a Paybill. Airtel Money has joined and Telkom's T-Kash has been on the network for more than two years, leaving M-PESA as the one big wallet outside. No deal has been announced, and Safaricom hasn't said whether it wants in.",
+            "why": "If M-PESA joined, wallet-to-bank transfers would run through one shared network, which would change how fintechs and developers integrate payments across banks and SACCOs.",
+            "source": "tech-ish",
+            "date": "2026-12-06",
+            "url": "https://tech-ish.com/2026/12/06/pesalink-wants-mpesa-to-join-its-network/",
+            "id": "s-aacf5da84e32"
+          }
+        ]
+      }
+    ]
+  },
+  "feed_jobs": [],
+  "feed_health": {
+    "MyJobMag personalised": {
+      "pulled": 136,
+      "pulled_is_approximate": false,
+      "kept": 13,
+      "signed_in": true,
+      "error": null
+    },
+    "Fuzu": {
+      "pulled": 0,
+      "pulled_is_approximate": false,
+      "kept": 0,
+      "signed_in": false,
+      "error": "The signed-in Fuzu pass was not read this run; the public Fuzu IT category was read by the search script."
+    }
+  },
+  "local_jobs": {
+    "status": "ok",
+    "date": "2026-12-08",
+    "generated_at": "2026-12-08T07:13:34+03:00",
+    "sources_checked": [
+      "MyJobMag",
+      "LinkedIn"
+    ],
+    "errors": [
+      {
+        "source": "LinkedIn",
+        "message": "coverage incomplete: remote_kenya:remote_ai not read to the end (HTTP 429 rate limits); all 5 Nairobi searches reached the end"
+      }
+    ],
+    "jobs": [
+      {
+        "title": "Management Information Systems Officer II",
+        "company": "Unclaimed Financial Assets Authority (UFAA)",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/management-information-systems-officer-ii-unclaimed-financial-assets-authority-ufaa",
+        "posted": "2026-12-08",
+        "fit_note": "Wants data analysis: matches Data Science certificate (2022).",
+        "verified": "posting page opened 2026-12-08 over plain HTTP",
+        "deadline": "2026-12-29",
+        "source_fit_note": "Entry and training grade MIS role (databases, data integrity, systems and helpdesk support); asks for an ICT/MIS/Data Science degree; closes Dec 29",
+        "fit_source": "posting",
+        "gap_note": "None found: you have every skill the posting names (data analysis).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Information Communication Technology Officer II",
+        "company": "Unclaimed Financial Assets Authority (UFAA)",
+        "location": "Nairobi",
+        "source": "MyJobMag",
+        "url": "https://www.myjobmag.co.ke/job/information-communication-technology-officer-ii-unclaimed-financial-assets-authority-ufaa",
+        "posted": "2026-12-08",
+        "fit_note": "Wants networking (CCNA): matches CCNA (2024). Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+        "verified": "posting page opened 2026-12-08 over plain HTTP",
+        "deadline": "2026-12-29",
+        "source_fit_note": "Entry and training grade ICT role (systems, applications and helpdesk support); asks for a CS/ICT degree; closes Dec 29",
+        "fit_source": "posting",
+        "gap_note": "None found: you have every skill the posting names (networking (CCNA)).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "AI Engineer",
+        "company": "Spoon Consulting",
+        "location": "Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/ai-engineer-at-spoon-consulting-4496466081",
+        "posted": "2026-12-07",
+        "fit_note": "Wants Python, LLMs, AI agents and AI/ML: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine (fine-tuned Hermes 2 Pro vs FLAN-T5); AI & Automation work at Kwara.",
+        "verified": "posting page opened 2026-12-08 over plain HTTP",
+        "source_fit_note": "Entry-level AI engineer building generative AI apps, AI agents and RAG in Python with an FDE approach; asks for French and English",
+        "fit_source": "posting",
+        "gap_note": "Wants French (your languages are English and Swahili) and MLOps (not on your CV).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Monitoring & Support Associate (Commercial)",
+        "company": "dLocal",
+        "location": "Nairobi, Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/monitoring-support-associate-commercial-at-dlocal-4498400951",
+        "posted": "2026-12-07",
+        "fit_note": "Wants fintech / payments, SQL and automation: matches Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA; PostgreSQL at Kwara and in the wallet ledger.",
+        "verified": "posting page opened 2026-12-08 over plain HTTP",
+        "source_fit_note": "Payments monitoring and incident support at a fintech, using SQL and workflow automation; fits his fintech and tech support background",
+        "fit_source": "posting",
+        "gap_note": "None found: you have every skill the posting names (SQL, automation and fintech / payments).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Domain Consultant (Presales)",
+        "company": "Palo Alto Networks",
+        "location": "Nairobi, Nairobi County, Kenya",
+        "source": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs/view/domain-consultant-presales-at-palo-alto-networks-4416859929",
+        "posted": "2026-12-07",
+        "fit_note": "Wants networking (CCNA) and AI/ML: matches CCNA (2024); Agentic AI Workflow Engine; AI & Automation work at Kwara.",
+        "verified": "posting page opened 2026-12-08 over plain HTTP",
+        "source_fit_note": "Associate-level presales/solutions consultant (contract) for network security; suits his tech sales/solutions interest, though security-domain focused",
+        "fit_source": "posting",
+        "gap_note": "None found: you have every skill the posting names (AI/ML and networking (CCNA)).",
+        "gap_source": "posting"
+      }
+    ],
+    "mjm_personalised": {
+      "ok": true,
+      "count": 75,
+      "method": "cdp-cookies:9228",
+      "error": null
+    }
+  },
+  "feed_excluded": [
+    {
+      "title": "Information Communication Technology Officer II",
+      "company": "Unclaimed Financial Assets Authority (UFAA)",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/information-communication-technology-officer-ii-unclaimed-financial-assets-authority-ufaa",
+      "reason": "already in Kenya jobs"
+    },
+    {
+      "title": "Management Information Systems Officer II",
+      "company": "Unclaimed Financial Assets Authority (UFAA)",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/management-information-systems-officer-ii-unclaimed-financial-assets-authority-ufaa",
+      "reason": "already in Kenya jobs"
+    },
+    {
+      "title": "Management Information Systems Officer I",
+      "company": "Unclaimed Financial Assets Authority (UFAA)",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/management-information-systems-officer-i-unclaimed-financial-assets-authority-ufaa",
+      "reason": "already in Kenya jobs"
+    },
+    {
+      "title": "Junior AI Product Development Specialist",
+      "company": "KiliMax Software",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/junior-ai-product-development-specialist-kilimax-software",
+      "reason": "already applied"
+    },
+    {
+      "title": "AI Automation & Operations Optimisation Specialist",
+      "company": "Talent Match Africa",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/ai-automation-and-operations-optimisation-specialist-talent-match-africa",
+      "reason": "already applied"
+    },
+    {
+      "title": "Junior Software Developer",
+      "company": "Bridge Talent Management",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/junior-software-developer-bridge-talent",
+      "reason": "already applied"
+    },
+    {
+      "title": "Assistant ICT",
+      "company": "Session Blue Contractors",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/assistant-ict-session-blue-contractors",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Contract Support - ICT Division",
+      "company": "KIPPRA",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/contract-support-divisions-information-communication-technology-kippra",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Business Systems Analyst (1 Year Fixed Term Contract)",
+      "company": "Britam",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/business-systems-analyst-1-year-fixed-term-contract-britam",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Advanced Analytics Engineer",
+      "company": "Plan International",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/advanced-analytics-engineer-plan-international",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "ICT Officer II",
+      "company": "National Lottery Board",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/ict-officer-ii-national-lottery-board",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Application Support Engineer",
+      "company": "Network International",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/application-support-engineer-network-international-2",
+      "reason": "shown in an earlier briefing"
+    },
+    {
+      "title": "Associate AI & Cloud Technical Architect",
+      "company": "NTT Ltd",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/associate-ai-and-cloud-technical-architect-ntt-ltd",
+      "reason": "shown in an earlier briefing"
+    }
+  ],
+  "repeats_removed": [
+    {
+      "section": "card",
+      "company": "Spotter Labs",
+      "title": "Remote Backend Django Engineer – AI & Algorithmic Systems",
+      "url": "https://himalayas.app/companies/spotter-labs/jobs/remote-backend-django-engineer-ai-algorithmic-systems-6993091807",
+      "last_shown": "2026-10-07"
+    }
+  ]
+}
