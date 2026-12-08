@@ -109,10 +109,25 @@ def requirements(jd):
                 certs=sorted({c.upper() for c in (m.group(1) for m in CERTS.finditer(jd or ''))}))
 
 
+SHORT_JD_MIN = 80
+
+
+def short_jd_is_readable(jd, p=None):
+    jd = (jd or '').strip()
+    if len(jd) < SHORT_JD_MIN:
+        return False
+    if re.search(r'requirements?|qualifications?|responsibilit|what you.{0,3}ll do|about the role|you will', jd, re.I):
+        return True
+    p = p or profile()
+    return any(_rx(x).search(jd) for x in p['skills'] + p['lacks'])
+
+
 def reasons(title, jd, months=None, prof=None):
     """(fit, gaps) for one posting, citing what the posting asks for and where Ben has (or lacks) it."""
     p = prof or profile()
-    if not jd or len(jd.strip()) < MIN_JD_CHARS:
+    # 2026-12-08: a short posting can still be a real description (MyJobMag pages of 200-290 chars that list the
+    # requirements). It counts as readable when it has a requirements heading or names a skill from Ben's profile.
+    if not jd or (len(jd.strip()) < MIN_JD_CHARS and not short_jd_is_readable(jd, p)):
         n = len((jd or '').strip())
         return not_assessed(f'the posting page opened but its description could not be read ({n} characters of text)')
     r = requirements(jd)

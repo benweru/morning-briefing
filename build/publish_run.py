@@ -143,6 +143,10 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
                 # 2026-12-03: no kept live role vanishes: each is a card, a Kenya/feed row or a dropped row with a reason
                 say(bl.reconcile_live_kept(r, seen=bl.already_surfaced(repo, d)))
                 say(bl.explain_fit(r))
+                say(bl.drop_applied_cards(r))   # 2026-12-08: roles in applied_log.csv never show (company + normalised title)
+                # 2026-12-08: no shown card may say "Not assessed": hold it for a browser read instead
+                say(bl.hold_unassessed(r))
+                say(bl.drop_off_target_titles(r))
         r = bl.normalise_run(r)
         errs, warns = bl.validate_run(r, d)
         errs += schema_errors(repo, r)

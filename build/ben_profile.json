@@ -1,293 +1,293 @@
 {
- "_about": "Ben Maina's real profile for the briefing's Fit / Gaps lines (fit_reasons.py). Each skill: name, regex 'match' (case-insensitive unless case=true) and 'evidence' (where it is on his CV). 'lacks': skills he does not have; 'note' explains. Never add anything that is not on his CV. Updated 2026-12-01.",
- "experience_years": 1,
- "experience_text": "about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment)",
- "degree": "BSc Informatics and Computer Science, Strathmore (2026, Second Class Upper)",
- "graduated": 2026,
- "languages_have": [
-  "English",
-  "Swahili"
- ],
- "skills": [
-  {
-   "name": "Python",
-   "match": "\\bpython\\b",
-   "evidence": "Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine"
-  },
-  {
-   "name": "FastAPI",
-   "match": "\\bfastapi\\b",
-   "evidence": "Fintech Wallet Prototype"
-  },
-  {
-   "name": "Ruby on Rails",
-   "match": "ruby on rails|\\brails\\b|\\bruby\\b",
-   "evidence": "Kwara"
-  },
-  {
-   "name": "REST APIs",
-   "match": "\\brest(ful)?\\b|\\bapis?\\b|api integration",
-   "evidence": "Kwara APIs and webhooks"
-  },
-  {
-   "name": "webhooks",
-   "match": "webhooks?",
-   "evidence": "Kwara"
-  },
-  {
-   "name": "PostgreSQL",
-   "match": "postgres(ql)?",
-   "evidence": "Kwara and the wallet double-entry ledger"
-  },
-  {
-   "name": "SQL",
-   "match": "\\bsql\\b|relational databases?",
-   "evidence": "PostgreSQL at Kwara and in the wallet ledger"
-  },
-  {
-   "name": "React",
-   "match": "\\breact(\\.?js)?\\b(?! native)",
-   "evidence": "Chumz attachment"
-  },
-  {
-   "name": "React Native",
-   "match": "react native",
-   "evidence": "Chumz attachment"
-  },
-  {
-   "name": "TypeScript",
-   "match": "typescript",
-   "evidence": "Chumz attachment"
-  },
-  {
-   "name": "JavaScript",
-   "match": "javascript|\\bjs\\b",
-   "evidence": "Chumz attachment (React, TypeScript)"
-  },
-  {
-   "name": "Next.js",
-   "match": "next\\.?js",
-   "evidence": "Chumz attachment, Fintech Wallet Prototype"
-  },
-  {
-   "name": "HTML/CSS",
-   "match": "\\bhtml5?\\b|\\bcss3?\\b",
-   "evidence": "frontend work at Chumz"
-  },
-  {
-   "name": "LLMs",
-   "match": "\\bllms?\\b|large language model|generative ai|\\bgenai\\b|\\bgpt\\b|openai|prompt engineering|\\brag\\b|retrieval[- ]augmented",
-   "evidence": "Agentic AI Workflow Engine (fine-tuned Hermes 2 Pro vs FLAN-T5)"
-  },
-  {
-   "name": "AI agents",
-   "match": "\\bai agents?\\b|agentic|multi-agent|\\bagent (frameworks?|workflows?|orchestration)\\b|langchain|langgraph|autogen|crewai",
-   "evidence": "Agentic AI Workflow Engine"
-  },
-  {
-   "name": "fine-tuning",
-   "match": "fine[- ]?tun",
-   "evidence": "Hermes 2 Pro vs FLAN-T5 fine-tune"
-  },
-  {
-   "name": "AI/ML",
-   "match": "artificial intelligence|machine learning|\\bml\\b|\\bnlp\\b|\\bai\\b",
-   "evidence": "Agentic AI Workflow Engine; AI & Automation work at Kwara"
-  },
-  {
-   "name": "automation",
-   "match": "automat(e|ion|ing)|workflows?",
-   "evidence": "Kwara (AI & Automation Engineer)"
-  },
-  {
-   "name": "fintech / payments",
-   "match": "fintech|payments?\\b|lending|\\bloans?\\b|credit (bureau|scoring|risk)|banking|e-?wallet|\\bledger|m-?pesa|mobile money|sacco",
-   "evidence": "Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA"
-  },
-  {
-   "name": "M-PESA",
-   "match": "m-?pesa|daraja",
-   "evidence": "Fintech Wallet Prototype"
-  },
-  {
-   "name": "Docker",
-   "match": "docker|containeri[sz]",
-   "evidence": "Docker on your CV"
-  },
-  {
-   "name": "testing / UAT",
-   "match": "\\buat\\b|user acceptance|test cases|testing",
-   "evidence": "UAT loan simulator at Kwara"
-  },
-  {
-   "name": "networking (CCNA)",
-   "match": "\\bccna\\b|networking|tcp/ip|\\brouting\\b|\\bswitching\\b|\\blan\\b|\\bwan\\b|network (monitoring|infrastructure|administration|performance|support|configuration|security)",
-   "evidence": "CCNA (2024)"
-  },
-  {
-   "name": "data analysis",
-   "match": "data analy|pandas|data science|statistics|data visuali",
-   "evidence": "Data Science certificate (2022)"
-  },
-  {
-   "name": "full-stack",
-   "match": "full[- ]?stack",
-   "evidence": "Kwara (Full Stack, AI & Automation Engineer)"
-  }
- ],
- "lacks": [
-  {
-   "name": "Kubernetes",
-   "match": "kubernetes|\\bk8s\\b",
-   "note": "you have Docker only"
-  },
-  {
-   "name": "Terraform",
-   "match": "terraform|infrastructure as code",
-   "note": "not on your CV"
-  },
-  {
-   "name": "AWS",
-   "match": "\\baws\\b|amazon web services",
-   "note": "no cloud platform on your CV"
-  },
-  {
-   "name": "Azure",
-   "match": "\\bazure\\b",
-   "note": "no cloud platform on your CV"
-  },
-  {
-   "name": "GCP",
-   "match": "\\bgcp\\b|google cloud",
-   "note": "no cloud platform on your CV"
-  },
-  {
-   "name": "Java",
-   "match": "\\bjava\\b|spring boot",
-   "note": "no professional Java"
-  },
-  {
-   "name": "PHP/Laravel",
-   "match": "\\bphp\\b|laravel",
-   "note": "no professional PHP or Laravel"
-  },
-  {
-   "name": "C/C++",
-   "match": "c\\+\\+|\\bC/C|\\bC programming|embedded c",
-   "note": "no C or C++",
-   "case": false
-  },
-  {
-   "name": "C#/.NET",
-   "match": "c#|\\.net\\b|asp\\.net",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Go",
-   "match": "\\bgolang\\b|\\bGo\\b(?=[,/ ]+(and |or )?(developer|engineer|services|microservices|Python|Java|Rust|Kotlin))|(Python|Java|Rust|Kotlin|TypeScript)[,/ ]+(and |or )?Go\\b",
-   "note": "not on your CV",
-   "case": true
-  },
-  {
-   "name": "Rust",
-   "match": "\\brust\\b",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Kotlin/Android",
-   "match": "kotlin|android (sdk|development|developer)",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Swift/iOS",
-   "match": "\\bswift\\b|\\bios (development|developer)",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Flutter/Dart",
-   "match": "flutter|\\bdart\\b",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Node.js",
-   "match": "node\\.?js|\\bexpress\\.?js\\b|\\bnestjs\\b",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Django",
-   "match": "\\bdjango\\b",
-   "note": "no Django (your Python web work is FastAPI and Kwara APIs)"
-  },
-  {
-   "name": "Vue/Angular",
-   "match": "\\bvue(\\.?js)?\\b|\\bangular\\b",
-   "note": "you have React only"
-  },
-  {
-   "name": "embedded / hardware",
-   "match": "embedded|firmware|hardware certification|hardware (design|engineering)|electronics|\\bfpga\\b|microcontroller|kernel",
-   "note": "no hardware or embedded work"
-  },
-  {
-   "name": "Linux administration",
-   "match": "linux (administration|system administration|kernel)|sysadmin|system administrator",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Power BI/Tableau",
-   "match": "power ?bi|tableau|looker",
-   "note": "you have the Data Science certificate only"
-  },
-  {
-   "name": "Spark / big data",
-   "match": "\\bspark\\b|hadoop|databricks|\\bairflow\\b|\\bdbt\\b|snowflake",
-   "note": "not on your CV"
-  },
-  {
-   "name": "Salesforce/SAP/ERP",
-   "match": "salesforce|\\bsap\\b|\\berp\\b|dynamics 365|odoo",
-   "note": "not on your CV"
-  },
-  {
-   "name": "security certifications",
-   "match": "\\bcissp\\b|\\bceh\\b|\\boscp\\b|security\\+|comptia|\\bcisa\\b|\\bcism\\b",
-   "note": "no security certification"
-  },
-  {
-   "name": "ITIL",
-   "match": "\\bitil\\b",
-   "note": "not on your CV"
-  },
-  {
-   "name": "MLOps",
-   "match": "mlops|kubeflow|mlflow|sagemaker",
-   "note": "not on your CV"
-  },
-  {
-   "name": "French",
-   "match": "\\bfrench\\b|francophone",
-   "note": "your languages are English and Swahili"
-  },
-  {
-   "name": "Portuguese",
-   "match": "portuguese",
-   "note": "your languages are English and Swahili"
-  },
-  {
-   "name": "Arabic",
-   "match": "\\barabic\\b",
-   "note": "your languages are English and Swahili"
-  },
-  {
-   "name": "German",
-   "match": "\\bgerman\\b",
-   "note": "your languages are English and Swahili"
-  },
-  {
-   "name": "Spanish",
-   "match": "\\bspanish\\b",
-   "note": "your languages are English and Swahili"
-  }
- ],
- "degree_short": "BSc Informatics and Computer Science (Strathmore, 2026)"
+  "_about": "Ben Maina's real profile for the briefing's Fit / Gaps lines (fit_reasons.py). Each skill: name, regex 'match' (case-insensitive unless case=true) and 'evidence' (where it is on his CV). 'lacks': skills he does not have; 'note' explains. Never add anything that is not on his CV. Updated 2026-12-01.",
+  "experience_years": 1,
+  "experience_text": "about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment)",
+  "degree": "BSc Informatics and Computer Science, Strathmore (2026, Second Class Upper)",
+  "graduated": 2026,
+  "languages_have": [
+    "English",
+    "Swahili"
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "match": "\\bpython\\b",
+      "evidence": "Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine"
+    },
+    {
+      "name": "FastAPI",
+      "match": "\\bfastapi\\b",
+      "evidence": "Fintech Wallet Prototype"
+    },
+    {
+      "name": "Ruby on Rails",
+      "match": "ruby on rails|\\brails\\b|\\bruby\\b",
+      "evidence": "Kwara"
+    },
+    {
+      "name": "REST APIs",
+      "match": "\\brest(ful)?\\b|\\bapis?\\b|api integration",
+      "evidence": "Kwara APIs and webhooks"
+    },
+    {
+      "name": "webhooks",
+      "match": "webhooks?",
+      "evidence": "Kwara"
+    },
+    {
+      "name": "PostgreSQL",
+      "match": "postgres(ql)?",
+      "evidence": "Kwara and the wallet double-entry ledger"
+    },
+    {
+      "name": "SQL",
+      "match": "\\bsql\\b|relational databases?",
+      "evidence": "PostgreSQL at Kwara and in the wallet ledger"
+    },
+    {
+      "name": "React",
+      "match": "\\breact(\\.?js)?\\b(?! native)",
+      "evidence": "Chumz attachment"
+    },
+    {
+      "name": "React Native",
+      "match": "react native",
+      "evidence": "Chumz attachment"
+    },
+    {
+      "name": "TypeScript",
+      "match": "typescript",
+      "evidence": "Chumz attachment"
+    },
+    {
+      "name": "JavaScript",
+      "match": "javascript|\\bjs\\b",
+      "evidence": "Chumz attachment (React, TypeScript)"
+    },
+    {
+      "name": "Next.js",
+      "match": "next\\.?js",
+      "evidence": "Chumz attachment, Fintech Wallet Prototype"
+    },
+    {
+      "name": "HTML/CSS",
+      "match": "\\bhtml5?\\b|\\bcss3?\\b",
+      "evidence": "frontend work at Chumz"
+    },
+    {
+      "name": "LLMs",
+      "match": "\\bllms?\\b|large language model|generative ai|\\bgenai\\b|\\bgpt\\b|openai|prompt engineering|\\brag\\b|retrieval[- ]augmented",
+      "evidence": "Agentic AI Workflow Engine (fine-tuned Hermes 2 Pro vs FLAN-T5)"
+    },
+    {
+      "name": "AI agents",
+      "match": "\\bai agents?\\b|agentic|multi-agent|\\bagent (frameworks?|workflows?|orchestration)\\b|langchain|langgraph|autogen|crewai",
+      "evidence": "Agentic AI Workflow Engine"
+    },
+    {
+      "name": "fine-tuning",
+      "match": "fine[- ]?tun",
+      "evidence": "Hermes 2 Pro vs FLAN-T5 fine-tune"
+    },
+    {
+      "name": "AI/ML",
+      "match": "artificial intelligence|machine learning|\\bml\\b|\\bnlp\\b|\\bai\\b",
+      "evidence": "Agentic AI Workflow Engine; AI & Automation work at Kwara"
+    },
+    {
+      "name": "automation",
+      "match": "automat(e|ion|ing)|workflows?",
+      "evidence": "Kwara (AI & Automation Engineer)"
+    },
+    {
+      "name": "fintech / payments",
+      "match": "fintech|payments?\\b|lending|\\bloans?\\b|credit (bureau|scoring|risk)|banking|e-?wallet|\\bledger|m-?pesa|mobile money|sacco",
+      "evidence": "Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA"
+    },
+    {
+      "name": "M-PESA",
+      "match": "m-?pesa|daraja",
+      "evidence": "Fintech Wallet Prototype"
+    },
+    {
+      "name": "Docker",
+      "match": "docker|containeri[sz]",
+      "evidence": "Docker on your CV"
+    },
+    {
+      "name": "testing / UAT",
+      "match": "\\buat\\b|user acceptance|test cases|testing",
+      "evidence": "UAT loan simulator at Kwara"
+    },
+    {
+      "name": "networking (CCNA)",
+      "match": "\\bccna\\b|networking|tcp/ip|\\brouting\\b|\\bswitching\\b|\\blan\\b|\\bwan\\b|network (monitoring|infrastructure|administration|performance|support|configuration|security)",
+      "evidence": "CCNA (2024)"
+    },
+    {
+      "name": "data analysis",
+      "match": "data analy|pandas|data science|statistics|data visuali",
+      "evidence": "Data Science certificate (2022)"
+    },
+    {
+      "name": "full-stack",
+      "match": "full[- ]?stack",
+      "evidence": "Kwara (Full Stack, AI & Automation Engineer)"
+    }
+  ],
+  "lacks": [
+    {
+      "name": "Kubernetes",
+      "match": "kubernetes|\\bk8s\\b",
+      "note": "you have Docker only"
+    },
+    {
+      "name": "Terraform",
+      "match": "terraform|infrastructure as code",
+      "note": "not on your CV"
+    },
+    {
+      "name": "AWS",
+      "match": "\\baws\\b|amazon web services",
+      "note": "no cloud platform on your CV"
+    },
+    {
+      "name": "Azure",
+      "match": "\\bazure\\b",
+      "note": "no cloud platform on your CV"
+    },
+    {
+      "name": "GCP",
+      "match": "\\bgcp\\b|google cloud",
+      "note": "no cloud platform on your CV"
+    },
+    {
+      "name": "Java",
+      "match": "\\bjava\\b|spring boot",
+      "note": "no professional Java"
+    },
+    {
+      "name": "PHP/Laravel",
+      "match": "\\bphp\\b|laravel",
+      "note": "no professional PHP or Laravel"
+    },
+    {
+      "name": "C/C++",
+      "match": "c\\+\\+|\\bC/C|\\bC programming|embedded c",
+      "note": "no C or C++",
+      "case": false
+    },
+    {
+      "name": "C#/.NET",
+      "match": "c#|\\.net\\b|asp\\.net",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Go",
+      "match": "\\bgolang\\b|\\bGo\\b(?=[,/ ]+(and |or )?(developer|engineer|services|microservices|Python|Java|Rust|Kotlin))|(Python|Java|Rust|Kotlin|TypeScript)[,/ ]+(and |or )?Go\\b",
+      "note": "not on your CV",
+      "case": true
+    },
+    {
+      "name": "Rust",
+      "match": "\\brust\\b",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Kotlin/Android",
+      "match": "kotlin|android (sdk|development|developer)",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Swift/iOS",
+      "match": "\\bswift\\b|\\bios (development|developer)",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Flutter/Dart",
+      "match": "flutter|\\bdart\\b",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Node.js",
+      "match": "node\\.?js|\\bexpress\\.?js\\b|\\bnestjs\\b",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Django",
+      "match": "\\bdjango\\b",
+      "note": "no Django (your Python web work is FastAPI and Kwara APIs)"
+    },
+    {
+      "name": "Vue/Angular",
+      "match": "\\bvue(\\.?js)?\\b|\\bangular\\b",
+      "note": "you have React only"
+    },
+    {
+      "name": "embedded / hardware",
+      "match": "embedded(?!\\s+finance)|firmware|hardware certification|hardware (design|engineering)|electronics|\\bfpga\\b|microcontroller|kernel",
+      "note": "no hardware or embedded work"
+    },
+    {
+      "name": "Linux administration",
+      "match": "linux (administration|system administration|kernel)|sysadmin|system administrator",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Power BI/Tableau",
+      "match": "power ?bi|tableau|looker",
+      "note": "you have the Data Science certificate only"
+    },
+    {
+      "name": "Spark / big data",
+      "match": "\\bspark\\b|hadoop|databricks|\\bairflow\\b|\\bdbt\\b|snowflake",
+      "note": "not on your CV"
+    },
+    {
+      "name": "Salesforce/SAP/ERP",
+      "match": "salesforce|\\bsap\\b|\\berp\\b|dynamics 365|odoo",
+      "note": "not on your CV"
+    },
+    {
+      "name": "security certifications",
+      "match": "\\bcissp\\b|\\bceh\\b|\\boscp\\b|security\\+|comptia|\\bcisa\\b|\\bcism\\b",
+      "note": "no security certification"
+    },
+    {
+      "name": "ITIL",
+      "match": "\\bitil\\b",
+      "note": "not on your CV"
+    },
+    {
+      "name": "MLOps",
+      "match": "mlops|kubeflow|mlflow|sagemaker",
+      "note": "not on your CV"
+    },
+    {
+      "name": "French",
+      "match": "\\bfrench\\b|francophone",
+      "note": "your languages are English and Swahili"
+    },
+    {
+      "name": "Portuguese",
+      "match": "portuguese",
+      "note": "your languages are English and Swahili"
+    },
+    {
+      "name": "Arabic",
+      "match": "\\barabic\\b",
+      "note": "your languages are English and Swahili"
+    },
+    {
+      "name": "German",
+      "match": "\\bgerman\\b",
+      "note": "your languages are English and Swahili"
+    },
+    {
+      "name": "Spanish",
+      "match": "\\bspanish\\b",
+      "note": "your languages are English and Swahili"
+    }
+  ],
+  "degree_short": "BSc Informatics and Computer Science (Strathmore, 2026)"
 }

@@ -166,6 +166,12 @@ def write_run(run, path):
 
 def normalise_run(run):
     """Fill derived fields in place: ids from URLs, rank order, counts that can be computed."""
+    lj_ = run.get('local_jobs') or {}
+    for j in run.get('jobs', []) + run.get('dropped', []) + (lj_.get('jobs') or []) + (run.get('feed_jobs') if isinstance(run.get('feed_jobs'), list) else []):
+        if isinstance(j, dict) and j.get('company'):
+            j['company'] = _fix_portal_company(j['company'])
+        if isinstance(j, dict) and isinstance(j.get('title'), str) and re.search(r'\s*\|\s*Apply on Job\s*$', j['title'], re.I):
+            j['title'] = re.sub(r'\s*\|\s*Apply on Job\s*$', '', j['title'], flags=re.I)   # micro1 portal suffix
     for j in run.get('jobs', []) + run.get('dropped', []):
         if isinstance(j.get('url'), str) and j['url']:
             j['id'] = role_job_id(j)
@@ -970,7 +976,8 @@ def attach_unchecked_new(run, live_path=None, seen=None):
 UNCHECKED_TITLE_OK = re.compile(
     r'software|developer|full[\s-]?stack|back[\s-]?end|python|javascript|typescript|react|node|django|fastapi|'
     r'\bai\b|llm|machine learning|\bml engineer|automation|forward[\s-]?deployed|solutions? (engineer|consultant)|'
-    r'sales engineer|pre-?sales|integration|data analyst|bi analyst|analytics engineer|programmer|web engineer', re.I)
+    r'sales engineer|pre-?sales|integration|data analyst|bi analyst|analytics engineer|programmer|web engineer|'   # widened 2026-12-08
+    r'data scien|data engineer|mlops|devops|cloud engineer|\bqa\b|quality assurance|test automation|support engineer|technical support|ict officer', re.I)
 UNCHECKED_TITLE_BAD = re.compile(r'validator|smart contract|blockchain|solidity|web3|crypto|defi\b|compensation|payroll', re.I)
 
 # Contract AI-training / data-annotation work (Rise Data Labs "AI Training Specialist - …" and the same
@@ -3208,8 +3215,16 @@ def _enricher():
     return enrich
 
 
+PORTAL_COMPANY = re.compile(r'^\s*(apply on job\s*\|\s*)?micro1(\s+job portal)?\s*$', re.I)
+
+
+def _fix_portal_company(c):
+    """micro1's job portal names itself "Apply on Job | micro1 Job Portal"; the employer is micro1 (2026-12-08)."""
+    return 'micro1' if PORTAL_COMPANY.match(_text(c) or '') else c
+
+
 def _clean_company(c):
-    c = _text(c)
+    c = _fix_portal_company(_text(c))
     return '' if not c or LEGACY_NO_COMPANY.match(c) else c
 
 
@@ -3244,7 +3259,7 @@ def enrich_cards(run, fetch=None, today=None):
         r = fetch(j['url'], today, hint or None)
         st = r.get('status')
         out[st if st in out else 'failed'] += 1
-        page_co = _text(r.get('company'))
+        page_co = _fix_portal_company(_text(r.get('company')))
         if st == 'expired':
             if _url_key(j['url']) not in have_drop:
                 run.setdefault('dropped', []).append(dict(
@@ -3580,15 +3595,181 @@ def explain_fit(run, fetch=None, today=None):
             f'{n["kept"]} hand-written kept')
 
 
+NEEDS_BROWSER_FROM = '2026-12-08'   # Ben, 8 Dec 2026: "Make sure any jobs listed are assessed. I don't want to see 'not assessed' here."
+
+
+def _unassessed(j, keys):
+    return any(_text(j.get(k)).strip().lower().startswith('not assessed') for k in keys if k in j)
+
+
+OFF_TARGET_TITLE = re.compile(
+    r'biometric|enrol+ment officer|market (developer|development)|business development|sales (executive|representative|officer)|'
+    r'\bcanvasser|brand ambassador|field officer|data entry|telemarket|customer (care|support) (agent|representative)', re.I)
+
+
+def _picked(j, picked):
+    keys = {_url_key(j.get('url'))} if j.get('url') else set()
+    ct = _ct_key(j.get('company'), j.get('title'))
+    return bool(keys & picked[0]) or _ct_loose(ct, picked[1])
+
+
+def load_picked(path=None):
+    """Roles Ben explicitly picked (config/ben_picked.txt: one posting URL or 'Company | Title' per line)."""
+    urls, cts = set(), set()
+    try:
+        for line in open(path or '/workspace/job-search-plus/config/ben_picked.txt', encoding='utf-8'):
+            line = line.split('#', 1)[0].strip()
+            if not line:
+                continue
+            if line.startswith('http'):
+                urls.add(_url_key(line))
+            elif '|' in line:
+                c, t = line.split('|', 1)
+                k = _ct_key(c.strip(), t.strip())
+                if k:
+                    cts.add(k)
+    except OSError:
+        pass
+    return urls, cts
+
+
+def drop_off_target_titles(run, picked=None):
+    """Move clearly off-target Kenya / local / feed cards (biometric enrolment, market developer ...) to the dropped
+    appendix with a reason, unless Ben picked them (config/ben_picked.txt). Runs from NEEDS_BROWSER_FROM."""
+    if str(run.get('run_date') or '') < NEEDS_BROWSER_FROM:
+        return 'off-target titles: rule not used before ' + NEEDS_BROWSER_FROM
+    picked = picked or load_picked()
+    moved = []
+    keep = []
+    have_drop = {_url_key(d.get('url')) for d in run.get('dropped') or [] if d.get('url')}
+    for j in run.get('jobs') or []:
+        if OFF_TARGET_TITLE.search(j.get('title') or '') and not _picked(j, picked):
+            moved.append(f"{j.get('company')} {j.get('title')}")
+            if _url_key(j.get('url')) not in have_drop:
+                run.setdefault('dropped', []).append(dict(
+                    url=j.get('url') or '', title=j.get('title') or '', company=j.get('company') or NOT_NAMED,
+                    location_as_stated=j.get('location_as_stated') or 'Kenya', posted=j.get('posted') or '',
+                    reason='Off-target title (not a software, AI, data, support or ICT engineering role).',
+                    reason_code='other', found_via=j.get('found_via') or '', verified=j.get('verified') or ''))
+            continue
+        keep.append(j)
+    run['jobs'] = keep
+    lj = run.get('local_jobs') or {}
+    if lj.get('status') == 'ok':
+        rows = []
+        for j in lj.get('jobs') or []:
+            if OFF_TARGET_TITLE.search(j.get('title') or '') and not _picked(j, picked):
+                moved.append(f"{j.get('company')} {j.get('title')}")
+                continue
+            rows.append(j)
+        lj['jobs'] = rows
+    if isinstance(run.get('feed_jobs'), list):
+        rows = []
+        for j in run['feed_jobs']:
+            if isinstance(j, dict) and OFF_TARGET_TITLE.search(j.get('title') or '') and not _picked(j, picked):
+                moved.append(f"{j.get('company')} {j.get('title')}")
+                continue
+            rows.append(j)
+        run['feed_jobs'] = rows
+    _renumber(run)
+    return f'off-target titles moved off the page: {len(moved)}' + (': ' + '; '.join(moved) if moved else '')
+
+
+def _renumber(run):
+    for i, j in enumerate(run.get('jobs') or [], 1):
+        if isinstance(j, dict):
+            j['rank'] = i
+
+
+def _strip_company_tail(title, company):
+    """Careers-watch titles are "Title \u2014 Company"; drop that tail so it matches applied_log titles."""
+    t, c = _text(title), _text(company)
+    for sep in (' \u2014 ', ' \u2013 ', ' - ', ' | '):
+        if sep in t and c:
+            head, tail = t.rsplit(sep, 1)
+            if _norm_company(tail) and _co_match(_norm_company(tail), _norm_company(c)):
+                return head
+    return t
+
+
+def drop_applied_cards(run, applied=None):
+    """Remove every shown card / Kenya row / feed row that matches a role in applied_log.csv by company plus a
+    normalised title (case, REF numbers and a trailing "\u2014 Company" ignored). Runs from NEEDS_BROWSER_FROM."""
+    if str(run.get('run_date') or '') < NEEDS_BROWSER_FROM:
+        return 'applied dedupe: rule not used before ' + NEEDS_BROWSER_FROM
+    a_urls, a_ct = applied if applied is not None else applied_keys()
+    removed = []
+    def keep_rows(rows):
+        out = []
+        for j in rows or []:
+            if not isinstance(j, dict):
+                out.append(j); continue
+            title = _strip_company_tail(j.get('title'), j.get('company'))
+            urls = {_url_key(u) for u in [j.get('url')] + [x.get('url') for x in (j.get('also_on') or []) if isinstance(x, dict)] if u}
+            if urls & a_urls or _ct_loose(_ct_key(j.get('company'), title), a_ct):
+                removed.append(f"{j.get('company')} {j.get('title')}")
+                continue
+            out.append(j)
+        return out
+    run['jobs'] = keep_rows(run.get('jobs'))
+    lj = run.get('local_jobs') or {}
+    if lj.get('status') == 'ok':
+        lj['jobs'] = keep_rows(lj.get('jobs'))
+    if isinstance(run.get('feed_jobs'), list):
+        run['feed_jobs'] = keep_rows(run['feed_jobs'])
+    _renumber(run)
+    return f'applied roles removed from the page: {len(removed)}' + (': ' + '; '.join(removed) if removed else '')
+
+
+def hold_unassessed(run):
+    """Take every shown card whose Fit or Gaps is "Not assessed" off the page (runs from NEEDS_BROWSER_FROM) and list it
+    in run['needs_browser_read'] (url, title, company, section, reason) for the routine's browser read. The card is not
+    put in `dropped`, so it can come back once a browser read gives it a real assessment. Page layout is unchanged."""
+    if str(run.get('run_date') or '') < NEEDS_BROWSER_FROM:
+        return 'unassessed cards: rule not used before ' + NEEDS_BROWSER_FROM
+    held = list(run.get('needs_browser_read') or [])
+    have = {_url_key(x.get('url')) for x in held if x.get('url')}
+    n = 0
+    def take(rows, keys, section):
+        nonlocal n
+        keep = []
+        for j in rows:
+            if isinstance(j, dict) and _unassessed(j, keys):
+                n += 1
+                if _url_key(j.get('url')) not in have:
+                    have.add(_url_key(j.get('url')))
+                    reason = next((_text(j.get(k)) for k in keys if _text(j.get(k)).lower().startswith('not assessed')), '')
+                    held.append(dict(title=j.get('title') or '', company=j.get('company') or '', url=j.get('url') or '',
+                                     section=section, reason=reason[:300]))
+                continue
+            keep.append(j)
+        return keep
+    run['jobs'] = take(run.get('jobs') or [], ('fit', 'gaps'), 'jobs')
+    lj = run.get('local_jobs') or {}
+    if lj.get('status') == 'ok':
+        lj['jobs'] = take(lj.get('jobs') or [], ('fit_note', 'gap_note', 'fit', 'gaps'), 'local_jobs')
+    if isinstance(run.get('feed_jobs'), list):
+        run['feed_jobs'] = take(run['feed_jobs'], ('fit_note', 'gap_note', 'fit', 'gaps'), 'feed_jobs')
+    if held:
+        run['needs_browser_read'] = held
+    _renumber(run)
+    return (f'unassessed cards held for a browser read: {n} removed from the page; needs_browser_read has {len(held)}'
+            + (': ' + '; '.join(f"{x['company']} {x['title']}" for x in held) if held else ''))
+
+
 def validate_fit_reasons(run):
-    """Errors for entries whose Fit or Gaps is empty or filter boilerplate (runs from FIT_REASONS_FROM)."""
+    """Errors for entries whose Fit or Gaps is empty or filter boilerplate (runs from FIT_REASONS_FROM).
+    From NEEDS_BROWSER_FROM a shown card whose Fit or Gaps starts with "Not assessed" is also an error."""
     if str(run.get('run_date') or '') < FIT_REASONS_FROM:
         return []
     fr, E = _fr(), []
+    strict = str(run.get('run_date') or '') >= NEEDS_BROWSER_FROM
     for i, j in enumerate(run.get('jobs') or []):
         for k in ('fit', 'gaps'):
             if fr.is_generic(j.get(k)):
                 E.append(f'jobs[{i}] {j.get("company")} {j.get("title")}: {k} is empty or generic ("{_text(j.get(k))[:60]}")')
+            elif strict and _text(j.get(k)).strip().lower().startswith('not assessed'):
+                E.append(f'jobs[{i}] {j.get("company")} {j.get("title")}: {k} is "Not assessed"; assess it or hold it for a browser read')
     lj = run.get('local_jobs') or {}
     for sec, rows in (('local_jobs', (lj.get('jobs') or []) if lj.get('status') == 'ok' else []),
                       ('feed_jobs', run['feed_jobs'] if isinstance(run.get('feed_jobs'), list) else [])):
@@ -3596,6 +3777,8 @@ def validate_fit_reasons(run):
             for k in ('fit_note', 'gap_note'):
                 if fr.is_generic(j.get(k)):
                     E.append(f'{sec}[{i}] {j.get("company")} {j.get("title")}: {k} is empty or generic')
+                elif strict and _text(j.get(k)).strip().lower().startswith('not assessed'):
+                    E.append(f'{sec}[{i}] {j.get("company")} {j.get("title")}: {k} is "Not assessed"; assess it or hold it for a browser read')
     return E
 
 
