@@ -102,7 +102,7 @@
     {
       "name": "fintech / payments",
       "match": "fintech|payments?\\b|lending|\\bloans?\\b|credit (bureau|scoring|risk)|banking|e-?wallet|\\bledger|m-?pesa|mobile money|sacco",
-      "evidence": "Kwara, a fintech serving credit bureaus; wallet prototype with M-PESA"
+      "evidence": "Kwara, a fintech serving SACCOs; wallet prototype with M-PESA"
     },
     {
       "name": "M-PESA",

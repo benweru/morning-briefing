@@ -122,7 +122,9 @@ def build(repo, date, rebuild_all, local_jobs=bl.LOCAL_JOBS_PATH, allow_example=
                 say(bl.attach_kenya_board_leads(r, seen=seen))
                 # 2026-12-01: open every generated card's posting (company, location, deadline, open/closed),
                 # then send Kenya-located roles and Kenyan employers to the Kenya section, and copy coverage
+                say(bl.apply_eligibility_labels(r))   # 2026-12-09: before enrich, which may replace the Location text
                 say(bl.enrich_cards(r))
+                say(bl.apply_eligibility_labels(r))   # 2026-12-09: again after enrich, so the label survives
                 say(bl.classify_kenya(r))
                 say(bl.enrich_local_items(r))
                 say(bl.split_fit(r))          # 2026-12-01: Strong fit first inside each tier and the Kenya list, student-only dropped

@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -11830,6 +11830,307 @@
    ],
    "sections": [
     "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/application-support-analyst-at-absa-group-4497451581",
+   "company": "Absa Group",
+   "title": "Application Support Analyst",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5243205-software-engineer",
+   "company": "AveFold",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/health-informatics-technical-support-casual-engagement-christian-health-association-of-kenya-chak",
+   "company": "Christian Health Association of Kenya (CHAK)",
+   "title": "Health Informatics Technical Support (Casual Engagement)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/scrum-master-senior-supervisor-cigna",
+   "company": "Cigna",
+   "title": "Scrum Master Senior Supervisor",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/mobile-qa-tester-ai-agent-evaluation-freelance",
+   "company": "Deccan AI",
+   "title": "Mobile QA Tester – AI Agent Evaluation (Freelance)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5238389-marketing-social-media-associate-entry-level-clone",
+   "company": "DontTrace.com",
+   "title": "Mobile Developer, Full-Stack and AI (Flutter)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5245456-full-stack-product-engineer-react-typescript-node-or-c-net-ai-enabled",
+   "company": "Dualnova",
+   "title": "Full-Stack Product Engineer (React/TypeScript + Node or C#/.NET, AI-enabled)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ict-officer-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4498696760",
+   "company": "Entry-level Jobs in Kenya - campusbiz.co.ke",
+   "title": "ICT Officer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5148009-software-engineer-civic-technology-platform",
+   "company": "Free Society",
+   "title": "Software Engineer, Civic Technology Platform",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://job-boards.greenhouse.io/gitlab/jobs/8968436002",
+   "company": "GitLab",
+   "title": "Customer Success Engineer, MEA",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/technical-support-agent-l2-at-influx-4456308229",
+   "company": "Influx",
+   "title": "Technical Support Agent (L2)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5245490-n8n-automation-crm-migration-developer",
+   "company": "Josh No Code",
+   "title": "n8n Automation & CRM Migration Developer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/intern-communication-and-data-science-mashinaniworks",
+   "company": "MashinaniWORKS",
+   "title": "Intern - Communication and Data Science",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technical-support-operator-countrywide-id-mg-0044-mogo-finance",
+   "company": "Mogo Finance",
+   "title": "Technical Support Operator - Countrywide - ID: MG_0044",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/networking-service-delivery-field-support-engineer-l3-ntt-ltd",
+   "company": "NTT Ltd",
+   "title": "Networking Service Delivery Field Support Engineer (L3)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "feed"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/productive-playhouse-ki-produkttester-ai-product-evaluator-deutsch?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "company": "Productive Playhouse",
+   "title": "KI-Produkttester / AI Product Evaluator (Deutsch)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/2810727-software-engineer-full-stack",
+   "company": "SalesUP",
+   "title": "Software Engineer - Full Stack",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/junior-data-scientist-at-seedtag-4481598634",
+   "company": "Seedtag",
+   "title": "Junior Data Scientist",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/junior-sales-engineer-at-serene-products-services-4497492637",
+   "company": "Serene Products & Services",
+   "title": "Junior Sales Engineer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/8809-application-developer-at-solvo-global-4499006809",
+   "company": "Solvo Global",
+   "title": "8809 - Application Developer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5147771-full-stack-developer-intern",
+   "company": "SoraSignals",
+   "title": "Full Stack Developer Intern",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/159370-finops-engineer",
+   "company": "Supabase",
+   "title": "FinOps Engineer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/159380-orioledb-deployment-engineer",
+   "company": "Supabase",
+   "title": "OrioleDB Deployment Engineer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/tng-technology-consulting/jobs/praktikum-in-der-softwareentwicklung-m-w-d",
+   "company": "TNG Technology Consulting",
+   "title": "Praktikum in der Softwareentwicklung (m/w/d)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5143418-technical-co-founder-ai-engineer",
+   "company": "Verix AI",
+   "title": "Technical Co-Founder / AI Engineer",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/2012961-ai-ml-engineer-internship-unpaid",
+   "company": "Voicera.io",
+   "title": "Data Science & AI/ML Engineer Internship (Unpaid)",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/8857dc51-2f1d-4b12-b0ef-4ca3ab7a77ff",
+   "company": "micro1",
+   "title": "Business Professional - Enterprise AI Agent Testing",
+   "dates": [
+    "2026-12-09"
+   ],
+   "sections": [
+    "dropped"
    ]
   }
  ]

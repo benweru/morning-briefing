@@ -729,6 +729,48 @@ def fit_drop_reason(j):
             f'fit for Ben\u2019s stack (score {j.get("fit_score") or 0}).'), 'stack'
 
 
+def apply_eligibility_labels(run, live_path=None):
+    """2026-12-09 (Ben: show global roles Kenyans can take, with their eligibility rule). remote_live.py writes
+    j['eligibility'] on every kept role (e.g. "Worldwide", "Worldwide contractor", "Worldwide; EOR via Deel").
+    For each remote card / dropped row that matches a kept role by URL or company+title, append
+    "Eligibility: <label>." to the existing Location text, unless it is already there. No layout change: the
+    text goes into the existing Location field. Kenya-section cards and feed rows are left alone."""
+    date = run.get('run_date')
+    path = live_path or os.path.join(REMOTE_LIVE_DIR, f'remote-live-{date}.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            live = json.load(f)
+    except (OSError, ValueError):
+        return f'eligibility labels: no live-search file at {path}'
+    by_url, by_ct = {}, {}
+    for j in live.get('kept') or []:
+        if not isinstance(j, dict) or not j.get('eligibility'):
+            continue
+        if j.get('url'):
+            by_url[_url_key(j['url'])] = j['eligibility']
+        ct = _ct_key(j.get('company'), j.get('title'))
+        if ct:
+            by_ct[ct] = j['eligibility']
+    n = 0
+    for sec in ('jobs', 'dropped'):
+        for j in run.get(sec) or []:
+            if not isinstance(j, dict) or j.get('local'):
+                continue
+            lab = by_url.get(_url_key(j.get('url') or ''))
+            if not lab:
+                ct = _ct_key(j.get('company'), j.get('title'))
+                lab = by_ct.get(ct) if ct else None
+            if not lab or lab == 'Location not confirmed':
+                continue
+            cur = _text(j.get('location_as_stated'))
+            if f'Eligibility: {lab}' in cur:
+                continue
+            j['location_as_stated'] = (cur.rstrip('. ') + '. ' if cur else '') + f'Eligibility: {lab}.'
+            j['eligibility'] = lab
+            n += 1
+    return f'eligibility labels added to the Location text: {n}'
+
+
 def reconcile_live_kept(run, live_path=None, seen=None):
     """Guarantee (2026-12-03): every role in today's live-search kept list that was not shown before or applied to
     ends up as a card, a Kenya / feed row or a dropped row. Anything a later build step removed without recording a
