@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -12131,6 +12131,1050 @@
    ],
    "sections": [
     "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/solutions-design-analyst-m-f-agl-africa-global-logistics",
+   "company": "AGL- Africa Global Logistics",
+   "title": "Solutions Design Analyst M/F",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/application-support-analyst-absa-bank-limited-2",
+   "company": "Absa Bank Limited",
+   "title": "Application Support Analyst",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/design-solutions-analyst-m-f-at-africa-global-logistics-4498733976",
+   "company": "Africa Global Logistics",
+   "title": "DESIGN SOLUTIONS ANALYST M/F",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/junior-it-systems-administrator-nairobi-airflo-limited",
+   "company": "Airflo Limited",
+   "title": "Junior IT Systems Administrator (Nairobi)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/anthropic-manufacturing-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "company": "Anthropic",
+   "title": "Manufacturing Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/j/q5lvex2lpm",
+   "company": "Arc listing (company not named on the listing)",
+   "title": "Senior Full-Stack Developer (Next.js/TypeScript) - Vehicle Logistics SaaS",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/details/full-stack-web-developer-ww-pt-q55pbv54rg",
+   "company": "Arc listing (company not named on the posting)",
+   "title": "Full-Stack Web Developer WW-PT",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4251263-software-engineer",
+   "company": "Brightstar Lottery",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/backend-developer-intern-at-britam-4500696465",
+   "company": "Britam",
+   "title": "Backend Developer Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/data-scientist-intern-at-britam-4500695515",
+   "company": "Britam",
+   "title": "Data Scientist Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/frontend-developer-intern-at-britam-4500689926",
+   "company": "Britam",
+   "title": "Frontend Developer Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/irs26391-associate-scientist-agricultural-intelligence-and-geospatial-ai-at-cimmyt-4500603559",
+   "company": "CIMMYT",
+   "title": "IRS26391 - Associate Scientist - Agricultural Intelligence and Geospatial AI",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5137755-founding-frontend-developer-intern-react-js-typescript-unpaid-remote-worldwide-build-a-real-product-from-day-one",
+   "company": "CROSSK - Creator of Whitebrinjal",
+   "title": "Founding Frontend Developer Intern (React.js & TypeScript)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-technical-support-engineer-contract-certifyos-1138829",
+   "company": "CertifyOS",
+   "title": "Technical Support Engineer Contract",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-executive-classic-mouldings-limited-1",
+   "company": "Classic Mouldings Limited",
+   "title": "IT Executive",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-business-process-automation-specialist-4499613422",
+   "company": "Company not named in posting",
+   "title": "AI & Business Process Automation Specialist",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/data-science-amp-ai-engineer-job-dtb-corporate-staffing-services",
+   "company": "Company not named in posting",
+   "title": "Data Science &amp; AI Engineer Job DTB at Corporate Staffing Services | Fuzu",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/j/q61ri5k86x",
+   "company": "Company not named in posting",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/hakikisha-technical-administrator-constitution-and-reform-education-consortium-creco",
+   "company": "Constitution & Reform Education Consortium (CRECO)",
+   "title": "Hakikisha Technical Administrator",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/data-science-amp-ai-engineer-job-dtb-9k9k7n",
+   "company": "Corporate Staffing Services",
+   "title": "Data Science & AI Engineer Job DTB",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/crossover/jobs/ai-driven-learning-analyst-ukrainian-speaking",
+   "company": "Crossover",
+   "title": "AI-Driven Learning Analyst - Ukrainian Speaking",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/ElevenLabs/9aca205e-b2bc-405b-85d6-3d2aadbe49b1",
+   "company": "ElevenLabs",
+   "title": "IT Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/frontend-developer-intern-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4499711208",
+   "company": "Entry-level Jobs in Kenya - campusbiz.co.ke",
+   "title": "Frontend Developer Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5269031-software-developer-team-lead-clone",
+   "company": "Genova Software Solutions FZCO",
+   "title": "Senior software Developer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5269068-design-engineer-ui-ux-front-end-gandiva-ai-colosseum",
+   "company": "Gilgamesh",
+   "title": "Design Engineer (UI/UX + Front-end)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/gitlab-associate-backend-engineer",
+   "company": "GitLab",
+   "title": "Associate Backend Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/global-app-testing/jobs/qa-tester-test-real-apps-flexible-hours-9879972448",
+   "company": "Global App Testing",
+   "title": "QA Tester: Test Real Apps, Flexible Hours",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/global-app-testing/jobs/qa-testers-wanted-remote-work",
+   "company": "Global App Testing",
+   "title": "QA Testers wanted - Remote Work",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/global-app-testing/jobs/software-testers-wanted-for-remote-work",
+   "company": "Global App Testing",
+   "title": "Software testers wanted for remote work",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/geospatial-data-analysis-assistant%0A-nouvel-onglet-at-hokma-4501032452",
+   "company": "HOKMA",
+   "title": "Geospatial Data Analysis Assistant (nouvel onglet)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/geospatial-data-analyst%0A-nouvel-onglet-at-hokma-4501036405",
+   "company": "HOKMA",
+   "title": "Geospatial Data Analyst (nouvel onglet)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4623709-software-engineer-ai-data-systems",
+   "company": "HireCare Services",
+   "title": "Software Engineer, AI & Data Systems",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/hivex/jobs/devops-148033620",
+   "company": "Hivex",
+   "title": "DevOps",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/itq/jobs/software-defined-datacenter-sddc-consultant",
+   "company": "ITQ",
+   "title": "Software-Defined Datacenter (SDDC) Consultant",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/jalasoft/jobs/alm-tooling-administrator-atlassian-ai",
+   "company": "Jalasoft",
+   "title": "ALM Tooling Administrator (Atlassian & AI)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/jalasoft/jobs/data-engineer-gcp-bigquery-cloud-storage-and-hands-on-ai-coding-tool",
+   "company": "Jalasoft",
+   "title": "Data Engineer - GCP (BigQuery, Cloud Storage) and hands-on AI coding tool",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-support-and-systems-intern-kuza-asset-management",
+   "company": "Kuza Asset Management",
+   "title": "IT Support & Systems Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "feed"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/leading-edge/jobs/qa-t24",
+   "company": "Leading Edge",
+   "title": "QA – T24",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/lifted-an-upwork-company/jobs/111-data-engineer",
+   "company": "Lifted (an Upwork Company)",
+   "title": "#111 - Data Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/mwdn/jobs/ai-video-pipeline-engineer-6411523837",
+   "company": "MWDN",
+   "title": "AI Video Pipeline Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/mwdn/jobs/technical-support-engineer-6671102301",
+   "company": "MWDN",
+   "title": "Technical Support Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/software-engineer-technology-centre-of-excellence-at-marex-4501064043",
+   "company": "Marex",
+   "title": "Software Engineer | Technology Centre of Excellence",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/systems-engineer-cybersecurity-l2-at-ntt-data-inc-4497971363",
+   "company": "NTT DATA, Inc.",
+   "title": "Systems Engineer- Cybersecurity (L2)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/systems-engineer-cybersecurity-l2-ntt-ltd",
+   "company": "NTT Ltd",
+   "title": "Systems Engineer- Cybersecurity (L2)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/customer-engineer-new-grad",
+   "company": "Open",
+   "title": "Customer Engineer, New Grad",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/customer-engineer-voice",
+   "company": "Open",
+   "title": "Customer Engineer, Voice",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/product-engineer",
+   "company": "Open",
+   "title": "Product Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/product-engineer-core-engine",
+   "company": "Open",
+   "title": "Product Engineer, Core Engine",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/product-engineer-security",
+   "company": "Open",
+   "title": "Product Engineer, Security",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/product-engineer-telephony",
+   "company": "Open",
+   "title": "Product Engineer, Telephony",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/open-cx/jobs/product-engineer-voice-ai",
+   "company": "Open",
+   "title": "Product Engineer, Voice AI",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/cybersecurity-engineer-peoplelink-consultants-ltd",
+   "company": "Peoplelink Consultants Ltd",
+   "title": "Cybersecurity Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-support-executive-peoplelink-consultants-ltd",
+   "company": "Peoplelink Consultants Ltd",
+   "title": "IT Support Executive",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/network-engineer-peoplelink-consultants-ltd-1",
+   "company": "Peoplelink Consultants Ltd",
+   "title": "Network Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rws-group/jobs/ai-language-evaluators-arabic-jordan",
+   "company": "RWS Group",
+   "title": "AI Language Evaluators - Arabic (Jordan)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rws-group/jobs/ai-language-evaluators-spanish-dominican-republic",
+   "company": "RWS Group",
+   "title": "AI Language Evaluators - Spanish (Dominican Republic)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-specialist-at-remote-raven-4499785107",
+   "company": "Remote Raven (for a US electrical contractor)",
+   "title": "AI Specialist",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/3630902-python-engineer-ndash-remote-w2",
+   "company": "SIDRAM TECHNOLOGIES",
+   "title": "Python Engineer - GenAI Agents & MCP Servers (W2)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/3671328-python-engineer",
+   "company": "SIDRAM TECHNOLOGIES",
+   "title": "Python engineer (GenAI Agents & MCP Servers)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/sanctions-compliance-analyst-at-safaricom-plc-4499338268",
+   "company": "Safaricom PLC",
+   "title": "Sanctions & Compliance Analyst",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5245385-senior-mobile-engineer-react-native",
+   "company": "Serendy",
+   "title": "Senior Mobile Engineer (React Native)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/shortlist/jobs/quality-assurance-officer",
+   "company": "Shortlist",
+   "title": "Quality Assurance Officer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/details/software-engineer-q61ri5k86x",
+   "company": "Softech Associate",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/d365-ce-developer-at-sonata-software-north-america-inc-4500219996",
+   "company": "Sonata Software North America Inc.",
+   "title": "D365 CE Developer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/associate-specialist-ict-security-services-strathmore-university",
+   "company": "Strathmore University",
+   "title": "Associate Specialist, ICT Security Services",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/specialist-ict-security-services-strathmore-university",
+   "company": "Strathmore University",
+   "title": "Specialist, ICT Security Services",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/area-trade-developer-across-kenya-greenlight-planet-1",
+   "company": "Sun King (Formerly Greenlight Planet)",
+   "title": "Area Trade Developer, Across Kenya",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/supportyourapp/jobs/fluent-english-technical-support-consultant",
+   "company": "SupportYourApp",
+   "title": "(Fluent English) Technical Support Consultant",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/tailscale-product-growth-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "company": "Tailscale",
+   "title": "Product Growth Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/tailscale-security-software-engineer-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "company": "Tailscale",
+   "title": "Security Software Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/junior-tech-roles-it-software-qa-data-%E2%80%93-tana-talent-pool-at-tana-4500897174",
+   "company": "Tana",
+   "title": "Junior Tech Roles (IT, Software, QA, Data) - Tana Talent Pool",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/ai-engineer",
+   "company": "TensorPass",
+   "title": "AI Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/tensorpass/jobs/business-developer",
+   "company": "TensorPass",
+   "title": "Business Developer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/partner-engineer-certified-integrators",
+   "company": "TensorPass",
+   "title": "Partner Engineer, Certified Integrators",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/platform-engineer",
+   "company": "TensorPass",
+   "title": "Platform Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/release-and-quality-engineer",
+   "company": "TensorPass",
+   "title": "Release and Quality Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/sdk-engineer",
+   "company": "TensorPass",
+   "title": "SDK Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/security-engineer",
+   "company": "TensorPass",
+   "title": "Security Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://tensorpass.app/careers/solutions-engineer",
+   "company": "TensorPass",
+   "title": "Solutions Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/tester-work/jobs/qa-testers-wanted-in-iceland",
+   "company": "Tester Work",
+   "title": "QA Testers wanted in Iceland!",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/tester-work/jobs/qa-testers-wanted-in-liechtenstein",
+   "company": "Tester Work",
+   "title": "QA Testers wanted in Liechtenstein!",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/infosec-engineer-4-months-fixed-term-contract-tezza-business-solutions-ltd",
+   "company": "Tezza Business Solutions Ltd",
+   "title": "InfoSec Engineer (4 months Fixed Term Contract)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-compliance-analyst-licensing-records-vega-1138788",
+   "company": "Vega",
+   "title": "Compliance Analyst Licensing & Records",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5253885-ml-engineer-data-growth-and-experimentation",
+   "company": "Viral Patterns",
+   "title": "ML Engineer (Data, Growth and Experimentation)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/hr-systems-analyst-at-wave-mobile-money-4501029766",
+   "company": "Wave Mobile Money",
+   "title": "HR Systems Analyst",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/yousign/jobs/security-engineer",
+   "company": "Yousign",
+   "title": "Security Engineer",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5269024-agent7-dev-ai-training-evaluation-intern",
+   "company": "agent7",
+   "title": "AGENT7.DEV - AI Training & Evaluation Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5268930-backend-ai-developer-intern-clone",
+   "company": "intelgrader",
+   "title": "Frontend Developer Intern",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/mdoc/jobs/ml-engineer-edge-on-device-slm",
+   "company": "mDoc",
+   "title": "ML Engineer (Edge / On-Device SLM)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/7c09cefc-fd08-4ee4-b792-48e3a4753e9c",
+   "company": "micro1",
+   "title": "AI/ML Engineer, Internal Platforms",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/micro1/jobs/media-programmer-audio-video-graphics-3d",
+   "company": "micro1",
+   "title": "Media Programmer (Audio, Video, Graphics & 3D)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/fc08b8a4-7728-4ddd-b6ab-c017d63607d0",
+   "company": "micro1",
+   "title": "Software Engineering Specialist",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5299465-ml-engineer-edge-on-device-slm",
+   "company": "mymdoc",
+   "title": "ML Engineer (Edge / On-Device SLM)",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/associate-security-analyst-pycs",
+   "company": "pycs",
+   "title": "Associate Security Analyst",
+   "dates": [
+    "2026-12-11"
+   ],
+   "sections": [
+    "kenya"
    ]
   }
  ]
