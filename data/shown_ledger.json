@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -13175,6 +13175,1007 @@
    ],
    "sections": [
     "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5310295-front-end-developer-clone",
+   "company": "AI Interview Assistant",
+   "title": "Back End Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5310200-full-stack-developer-clone",
+   "company": "AI Interview Assistant",
+   "title": "Front End Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5308265-intern-ux-ui-designer-for-p2p-blockchain-tutoring-platform-clone",
+   "company": "APOLO - P2P CRYPTO LEARNING",
+   "title": "Intern UX/UI Designer for P2P blockchain tutoring platform",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/we-re-hiring-presales-consultant-%E2%80%93-oracle-hardware-software-at-acme-services-4501334456",
+   "company": "Acme Services",
+   "title": "WE'RE HIRING | PRESALES CONSULTANT – ORACLE HARDWARE & SOFTWARE",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5303256-ml-engineer",
+   "company": "Alpha Augmented Services",
+   "title": "ML Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/arkscale-ventures/jobs/launch-your-own-ai-product-monthly-allowance-from-day-one-profit-share",
+   "company": "Arkscale Ventures",
+   "title": "Launch your own AI product: monthly allowance from day one + profit share",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5242063-software-engineer",
+   "company": "Bankers Healthcare Group",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5244757-data-engineer",
+   "company": "Bayzat",
+   "title": "Data Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/bright-data/jobs/experienced-backend-javascript-developer-worldwide",
+   "company": "Bright Data",
+   "title": "Experienced Backend JavaScript Developer - Worldwide",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/senior-ict-mis-and-cyber-security-officer-cdl-human-resouce",
+   "company": "CDL Human Resource",
+   "title": "Senior ICT, MIS & Cyber Security Officer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/business-analyst-user-requirements-and-institutional-readiness-specialist-corus-international-2",
+   "company": "CORUS International",
+   "title": "Business Analyst / User Requirements and Institutional Readiness Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/cybersecurity-and-cloud-infrastructure-specialist-corus-international-2",
+   "company": "CORUS International",
+   "title": "Cybersecurity and Cloud Infrastructure Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/data-engineer-api-dashboard-and-interoperability-specialist-corus-international-2",
+   "company": "CORUS International",
+   "title": "Data Engineer / API, Dashboard and Interoperability Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/gis-geospatial-platform-integration-specialist-corus-international-2",
+   "company": "CORUS International",
+   "title": "GIS / Geospatial Platform Integration Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/lead-software-developer-gateway-solution-architect-corus-international-2",
+   "company": "CORUS International",
+   "title": "Lead Software Developer / Gateway Solution Architect",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/team-leader-digital-platform-and-systems-architecture-lead-corus-international-2",
+   "company": "CORUS International",
+   "title": "Team Leader / Digital Platform and Systems Architecture Lead",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/canonical/jobs/usability-engineer-user-science",
+   "company": "Canonical",
+   "title": "Usability Engineer - User Science",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/168504-software-engineer-19",
+   "company": "Carrot",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5302824-software-developer-intern",
+   "company": "Checko",
+   "title": "Software Developer Intern",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/clera/jobs/core-systems-engineer",
+   "company": "Clera",
+   "title": "Core Systems Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/consultec-ti/jobs/devsecops-engineer-openshift",
+   "company": "Consultec-TI",
+   "title": "DevSecOps Engineer – OpenShift",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/consultec-ti/jobs/qa-analyst-test-engineer",
+   "company": "Consultec-TI",
+   "title": "QA Analyst / Test Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/data-engineer-api-dashboard-and-interoperability-specialist-k7gprx",
+   "company": "Corus International",
+   "title": "Data Engineer / API, Dashboard and Interoperability Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/dragos-associate-ot-security-analyst-aus?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "company": "Dragos",
+   "title": "Associate OT Security Analyst (AUS)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5314497-ios-developer-intern",
+   "company": "ESTROC",
+   "title": "iOS Developer Intern",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/3182863-part-time-data-science-tutor-remote",
+   "company": "Eduflute Academy",
+   "title": "Part-Time Data Science Tutor (Remote)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/internal-developer-experience-engineer-elevenlabs/",
+   "company": "ElevenLabs",
+   "title": "Internal Developer Experience Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/evotym/jobs/technical-support-engineer",
+   "company": "Evotym",
+   "title": "Technical Support Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/gtm-systems-engineer-fleetio/",
+   "company": "Fleetio",
+   "title": "GTM Systems Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/full-circle/jobs/full-stack-developer-ai-first-2108971814",
+   "company": "Full Circle",
+   "title": "Full Stack Developer (AI-First)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5302452-algorithm-engineer-matching-ranking",
+   "company": "Gartally",
+   "title": "Algorithm Engineer - Matching & Ranking",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5299505-backend-developer",
+   "company": "Gartally",
+   "title": "Backend Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/gitlab-fullstack-engineer-typescript-ai-engineering-duo-client-sdk",
+   "company": "GitLab",
+   "title": "Fullstack Engineer (Typescript), AI Engineering: Duo Client SDK",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer",
+   "company": "GitLab",
+   "title": "Intermediate Backend Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer-abuse-engineering",
+   "company": "GitLab",
+   "title": "Intermediate Backend Engineer, Abuse Engineering",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://weworkremotely.com/remote-jobs/gitlab-intermediate-backend-engineer-pipeline-authoring",
+   "company": "GitLab",
+   "title": "Intermediate Backend Engineer, Pipeline Authoring",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5297667-founding-ai-engineer",
+   "company": "Hillview Consulting Solutions",
+   "title": "Founding AI Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/hivex/jobs/tibco-spotfire-developer-7419430066",
+   "company": "Hivex",
+   "title": "Tibco/Spotfire Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5293674-senior-software-engineer-ip-r-reliability-engineering-remote",
+   "company": "Home Depot",
+   "title": "Senior Software Engineer - IP&R Reliability Engineering (Remote)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5287210-software-engineer-ii-tiny-homes-platform-engineering-remote",
+   "company": "Home Depot",
+   "title": "Software Engineer II - Tiny Homes Platform Engineering (Remote)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5292244-staff-software-engineer-supply-chain-warehouse-execution-systems-remote",
+   "company": "Home Depot",
+   "title": "Staff Software Engineer, Supply Chain Warehouse Execution Systems (Remote)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/inv/jobs/ai-qa-trainer-llm-evaluation",
+   "company": "Invisible Technologies",
+   "title": "AI QA Trainer – LLM Evaluation",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/inv/jobs/language-alignment-resource-partner-brazilian-portuguese-freelance-ai-trai",
+   "company": "Invisible Technologies",
+   "title": "Language Alignment & Resource Partner (Brazilian Portuguese) - Freelance AI Trainer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/jabu/jobs/full-stack-developer",
+   "company": "Jabu",
+   "title": "Full Stack Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4064102-ai-developer-ai-engineer-agentic-ai-llm-predictive-analytics",
+   "company": "KATBOTZ",
+   "title": "AI Developer / AI Engineer - Agentic AI, LLM & Predictive Analytics",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4064060-ai-engineer-machine-learning-engineer-mlops",
+   "company": "KATBOTZ",
+   "title": "AI Engineer / Machine Learning Engineer - MLOps",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4145502-senior-machine-learning-engineer",
+   "company": "KenkoTech Futures",
+   "title": "Senior Machine Learning Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/project-management-officer-lolc-kenya-microfinance-bank-plc",
+   "company": "LOLC Kenya Microfinance Bank PLC",
+   "title": "Project Management Officer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5190005-technical-co-founder-backend",
+   "company": "LeadFlow AI",
+   "title": "Technical Co-Founder (Backend)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/qa-automation-engineer-at-mindlinksit-4501787347",
+   "company": "MindLinksIT",
+   "title": "QA Automation Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/business-intelligence-analyst-moringa-school-2",
+   "company": "Moringa School",
+   "title": "Business Intelligence Analyst",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/motravay-mu/jobs/systems-engineer",
+   "company": "Motravay.mu",
+   "title": "Systems Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/business-intelligence-analytics-talent-pipeline-at-mukuru-4484480568",
+   "company": "Mukuru",
+   "title": "Business Intelligence & Analytics Talent Pipeline",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5281342-back-end-developer",
+   "company": "Ocho",
+   "title": "Back End Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5314708-senior-web3-full-stack-desktop-engineer",
+   "company": "Onchain Atelier",
+   "title": "Senior Web3 Full-Stack & Desktop Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://opportunitiesforyoungkenyans.co.ke/2026/12/11/co-operative-bank-hiring-data-privacy-analyst-and-ict-risk-officer/",
+   "company": "Opportunities for Young Kenyans",
+   "title": "Co-operative Bank Hiring Data Privacy Analyst And ICT Risk Officer - Opportunities for Young Kenyans",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5242985-senior-software-developer",
+   "company": "Princeton University",
+   "title": "Senior Software Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5243313-developer",
+   "company": "QBA",
+   "title": "Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/data-engineer-api-dashboard-and-interoperability-specialist-at-reliefweb-4501382969",
+   "company": "ReliefWeb",
+   "title": "Data Engineer / API, Dashboard and Interoperability Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/gis-geospatial-platform-integration-specialist-at-reliefweb-4501390658",
+   "company": "ReliefWeb",
+   "title": "GIS / Geospatial Platform Integration Specialist",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/syscort-mena-fzco/jobs/pre-sales-consultant-databricks-alteryx-uipath",
+   "company": "SYSCORT MENA FZCO",
+   "title": "Pre-Sales Consultant - Databricks, Alteryx & UiPath",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/service-operations-manager-safaricom-kenya",
+   "company": "Safaricom Kenya",
+   "title": "Service Operations Manager",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technical-sales-executives-tech-40k-nairobi-sheer-logistics",
+   "company": "Sheer Logic",
+   "title": "Technical Sales Executives (Tech)-40k-Nairobi",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5210652-machine-learning-engineer-intern-unpaid",
+   "company": "Softsasi",
+   "title": "Machine Learning Engineer Intern (Unpaid)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4903558-software-engineer-intern",
+   "company": "SonicAI",
+   "title": "Software Engineer Intern",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5243356-senior-full-stack-developer",
+   "company": "Sugarfield Group of Companies",
+   "title": "Senior Full-Stack Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/161693-finops-data-engineer",
+   "company": "Supabase",
+   "title": "FinOps Data Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/full-stack-engineer-at-suss-ads-suss-digital-4499150950",
+   "company": "Suss Ads || Suss Digital",
+   "title": "Full Stack Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technology-and-innovation-swahilipot-hub-foundation",
+   "company": "Swahilipot Hub Foundation",
+   "title": "Technology and Innovation",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "feed",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5303906-full-stack-web-developer-clone",
+   "company": "TechOrCoffee",
+   "title": "Full Stack Web Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5243318-junior-software-engineer-ckd-clients-engineering",
+   "company": "Tekraken",
+   "title": "Junior software engineer, CKD clients engineering",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5310414-full-stack-engineer",
+   "company": "Triad Technology Group.",
+   "title": "Full Stack Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/geospatial-data-analysis-assistant-un-habitat",
+   "company": "UN-Habitat",
+   "title": "Geospatial Data Analysis Assistant",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5243353-software-development-engineer-sde-intern",
+   "company": "Utkal Technologies",
+   "title": "Software Development Engineer (SDE) Intern",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/vtech-technology/jobs/software-engineer-speak-chinese-remote-work",
+   "company": "VTech Technology",
+   "title": "Software Engineer Speak Chinese (Remote Work)",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5311544-1041-sharepoint-front-end-developer",
+   "company": "Venon Solutions",
+   "title": "#1041 - SharePoint & Front-End Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/wave-mobile-money/jobs/product-engineer",
+   "company": "Wave Mobile Money",
+   "title": "Product Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5246653-software-engineer-intern",
+   "company": "WhenWeMeet?",
+   "title": "Software Engineer Intern",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5310344-ic3-forward-deployed-engineer",
+   "company": "Xpertal Global Services",
+   "title": "IC3 - Forward Deployed Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5311662-ic4-sr-cybersecurity-engineer-iam",
+   "company": "Xpertal Global Services",
+   "title": "IC4 - Sr Cybersecurity Engineer - IAM",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/xperteez-technology/jobs/junior-machine-learning-engineer-remote-contract",
+   "company": "Xperteez Technology",
+   "title": "Junior Machine Learning Engineer, Remote - Contract",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-lab-technician-information-technology-3-posts-zetech-university",
+   "company": "Zetech University",
+   "title": "IT Lab Technician - Information Technology - 3 Posts",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5302641-ai-agent-evaluation-task-design-engineer",
+   "company": "agent7",
+   "title": "AI Agent Evaluation & Task Design Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5274307-full-stack-software-engineer-remote-worldwide",
+   "company": "matcha.fm",
+   "title": "Full-stack Software Engineer - Remote Worldwide",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/micro1/jobs/backend-engineer-6781189251",
+   "company": "micro1",
+   "title": "Backend Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/micro1/jobs/frontend-engineer-2112035209",
+   "company": "micro1",
+   "title": "Frontend Engineer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/micro1/jobs/full-stack-developer-3177419367",
+   "company": "micro1",
+   "title": "Full Stack Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/micro1/jobs/software-developer-8968717856",
+   "company": "micro1",
+   "title": "Software Developer",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5183882-senior-ml-scientist-edge-multilingual",
+   "company": "mymdoc",
+   "title": "Senior ML Scientist Edge/Multilingual",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4436943-ai-llm-engineer-intern",
+   "company": "paygent",
+   "title": "AI / LLM Engineer Intern",
+   "dates": [
+    "2026-12-14"
+   ],
+   "sections": [
+    "dropped"
    ]
   }
  ]
