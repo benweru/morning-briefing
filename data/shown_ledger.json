@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-16",
+ "updated": "2026-12-18",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -14833,6 +14833,565 @@
    "title": "Customer Support Email Analyst",
    "dates": [
     "2026-12-16"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/1175081-backend-developer-to-combat-climate-change",
+   "company": "ACT Cooperative Corporation AS",
+   "title": "Backend Developer to Combat Climate Change!",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/associate-professor-computer-science-africa-nazarene-university-anu-1",
+   "company": "Africa Nazarene University (ANU)",
+   "title": "Associate Professor - Computer Science",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/professor-computer-science-africa-nazarene-university-anu-1",
+   "company": "Africa Nazarene University (ANU)",
+   "title": "Professor - Computer Science",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/alignerr/jobs/french-workspace-evaluator-gmail-and-google-workspace-ai-review",
+   "company": "Alignerr",
+   "title": "French Workspace Evaluator: Gmail and Google Workspace AI Review",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/alignerr/jobs/german-workspace-evaluator-gmail-and-google-workspace-ai-review",
+   "company": "Alignerr",
+   "title": "German Workspace Evaluator: Gmail and Google Workspace AI Review",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/arkscale-ventures/jobs/launch-your-own-software-desk-monthly-allowance-from-day-one-profit-share",
+   "company": "Arkscale Ventures",
+   "title": "Launch your own software desk: monthly allowance from day one + profit share",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5314886-ai-full-stack-engineer",
+   "company": "Aupply",
+   "title": "AI Full Stack Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/carbon-data-qa-qc-assistant-at-burn-4503724560",
+   "company": "BURN",
+   "title": "Carbon Data QA/QC Assistant",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4657079-front-end-software-engineer",
+   "company": "Bask Health",
+   "title": "Front-End Software Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4657096-three-js-front-end-engineer",
+   "company": "Bask Health",
+   "title": "Three.js Front End Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4662941-full-stack-engineer-python-typescript",
+   "company": "BirthdayMessaging.io",
+   "title": "Full-Stack Engineer (Python & TypeScript)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/cyber-engineer-nairobi-kenya-at-crdf-global-4503715513",
+   "company": "CRDF Global",
+   "title": "Cyber Engineer, Nairobi, Kenya",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/caliza/jobs/payment-operations-engineer-7367805873",
+   "company": "Caliza",
+   "title": "Payment Operations Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/CUBE/51160011-8e49-49a9-b7f4-fd2b7eeb5994",
+   "company": "Cube",
+   "title": "Master Data Analyst",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5319121-founding-engineer-full-stack",
+   "company": "FOURØ",
+   "title": "Founding Engineer (Full-Stack)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/flexspring/jobs/fr-en-integration-consultant",
+   "company": "Flexspring",
+   "title": "FR&EN - Integration Consultant",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/foundant-technologies/jobs/technical-support-representative-emea",
+   "company": "Foundant Technologies",
+   "title": "Technical Support Representative - EMEA",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/digital-policy-and-ai-consultant%0A-nouvel-onglet-at-hokma-4503443815",
+   "company": "HOKMA",
+   "title": "Digital Policy and AI Consultant (nouvel onglet)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technical-support-agent-tier-2-influx-2",
+   "company": "Influx",
+   "title": "Technical Support Agent (Tier 2)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/content-developers-kenya-institute-of-supplies-examination-board-kiseb",
+   "company": "Kenya Institute of Supplies Examination Board (KISEB)",
+   "title": "Content Developers",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5320332-ai-software-engineer-remote-contract",
+   "company": "LaborFlux",
+   "title": "AI Software Engineer (Remote, Contract)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4262832-frontend-developer",
+   "company": "Loxala",
+   "title": "Frontend Developer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5374010-mobile-engineer-react-native",
+   "company": "Loxala",
+   "title": "Mobile Engineer (React Native)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/mercor/jobs/analytical-evaluator-ai-feedback-2924227414",
+   "company": "Mercor",
+   "title": "Analytical Evaluator - AI Feedback",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/frontend-engineer-at-mindlinksit-4502211277",
+   "company": "MindLinksIT",
+   "title": "Frontend Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5359144-software-engineer-development-unit",
+   "company": "Noether Meridian",
+   "title": "Software Engineer — Development Unit",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5359253-software-engineer-testing-unit-qa-test-automation",
+   "company": "Noether Meridian",
+   "title": "Software Engineer — Testing Unit (QA & Test Automation)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/internship-information-communication-and-technology-ict-office-of-the-director-of-public-prosecutions",
+   "company": "Office of the Director of Public Prosecutions",
+   "title": "Internship- Information, Communication & Technology (ICT)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/quality-assurance-qa-and-devops-engineer-palladium-international",
+   "company": "Palladium International",
+   "title": "Quality Assurance (QA) & DevOps Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/software-developer-and-integration-specialist-palladium-international",
+   "company": "Palladium International",
+   "title": "Software Developer & Integration Specialist",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/software-developer-and-interoperability-specialist-palladium-international",
+   "company": "Palladium International",
+   "title": "Software Developer & Interoperability Specialist",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/quality-assurance-qa-devops-engineer-at-palladium-make-it-possible-4503086141",
+   "company": "Palladium: Make It Possible",
+   "title": "Quality Assurance (QA) & DevOps Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/software-developer-integration-specialist-at-palladium-make-it-possible-4503087161",
+   "company": "Palladium: Make It Possible",
+   "title": "Software Developer & Integration Specialist",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/software-developer-interoperability-specialist-at-palladium-make-it-possible-4503078429",
+   "company": "Palladium: Make It Possible",
+   "title": "Software Developer & Interoperability Specialist",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/bi-analyst-intern-peach-cars-c9fd875f-0259-4433-9ae1-d405087ea755",
+   "company": "Peach Cars",
+   "title": "BI Analyst Intern",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "feed"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/infra-engineer-datacenters-railway/",
+   "company": "Railway",
+   "title": "Infra Engineer – Datacenters",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/infrastructure-engineer-railway/",
+   "company": "Railway",
+   "title": "Infrastructure Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ai-enablement-partner-for-the-wazzii-service-navigation-platform-at-reliefweb-4503236346",
+   "company": "ReliefWeb",
+   "title": "AI Enablement Partner for the WAZZII Service Navigation Platform",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/platform-engineer-at-sarago%C3%A7a-da-matta-silveiro-de-barros-sociedade-de-advogados-r-l-4501660661",
+   "company": "Saragoça da Matta & Silveiro de Barros - Sociedade de Advogados, R.L.",
+   "title": "Platform Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/scopic/jobs/remote-machine-learning-engineer",
+   "company": "Scopic",
+   "title": "Remote Machine Learning Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/site-reliability-engineer-ic3-sourcegraph/",
+   "company": "Sourcegraph",
+   "title": "Site Reliability Engineer [IC3]",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/155389-platform-engineer-managed-postgres",
+   "company": "Supabase",
+   "title": "Platform Engineer, Managed Postgres",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/155391-site-reliability-engineer-4",
+   "company": "Supabase",
+   "title": "Site Reliability Engineer",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/web-developer-it-specialist-0kwn7d",
+   "company": "Suqafuran Ltd",
+   "title": "Web Developer & IT Specialist",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5314661-ai-automation-engineer-development-partner-ai-agents-integrations-remote-only-contract",
+   "company": "VeloceCloud Systems",
+   "title": "AI Automation Engineer / Development Partner — AI Agents & Integrations (Remote Only, Contract)",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://job-boards.greenhouse.io/vercel/jobs/6288853004",
+   "company": "Vercel",
+   "title": "Software Engineer, Full-Stack",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/analyst-at-visa-4501955561",
+   "company": "Visa",
+   "title": "Analyst",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/volga-partners/jobs/russian-language-tax-accounting-auditing-specialist-sme-ai-evaluator",
+   "company": "Volga Partners",
+   "title": "Russian Language | Tax, Accounting & Auditing Specialist (SME) - AI Evaluator",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4881497-frontend-developer-internship-la-restaurant-os-remote",
+   "company": "ZOVU",
+   "title": "Frontend Developer Internship LA (Restaurant OS) - Remote",
+   "dates": [
+    "2026-12-18"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4664560-full-stack-developer",
+   "company": "éditor",
+   "title": "Full stack developer",
+   "dates": [
+    "2026-12-18"
    ],
    "sections": [
     "dropped"
