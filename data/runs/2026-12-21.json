@@ -1,0 +1,1188 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-21",
+  "checked_at": "2026-12-21T07:45:56+03:00",
+  "sources": {
+    "jobs": [
+      "Remotive",
+      "RemoteOK",
+      "Himalayas",
+      "Jobicy",
+      "WeWorkRemotely",
+      "Jobspresso worldwide",
+      "WorkingNomads",
+      "RemotiveAfrica",
+      "Arc",
+      "Greenhouse",
+      "Ashby",
+      "Lever",
+      "Workable",
+      "LinkedIn",
+      "micro1",
+      "Wellfound",
+      "Remote4Africa",
+      "OpenToAfrica",
+      "BorderlessJobs",
+      "Wellfound (signed-in browser)",
+      "MyJobMag personalised (signed-in browser)"
+    ],
+    "news": [
+      "AI Radar",
+      "CNET",
+      "CodeMind Jobs",
+      "Syntorak",
+      "TechCabal",
+      "Techweez",
+      "WOWTALE",
+      "Workog",
+      "i10X News"
+    ]
+  },
+  "search_health": {
+    "window_days": 7,
+    "pulled": 4901,
+    "kept_after_filters": 94,
+    "fresh_shortlisted": 10,
+    "generated_by": "job-search-plus/live/remote_live.py + browser pass",
+    "sources": [
+      {
+        "name": "Remotive",
+        "ok": true,
+        "pulled": 112,
+        "fresh": 24,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemoteOK",
+        "ok": true,
+        "pulled": 99,
+        "fresh": 99,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Himalayas",
+        "ok": true,
+        "pulled": 1992,
+        "fresh": 1939,
+        "kept": 10,
+        "error": null
+      },
+      {
+        "name": "Jobicy",
+        "ok": true,
+        "pulled": 68,
+        "fresh": 27,
+        "kept": 5,
+        "error": null
+      },
+      {
+        "name": "WeWorkRemotely",
+        "ok": true,
+        "pulled": 464,
+        "fresh": 29,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Jobspresso worldwide",
+        "ok": true,
+        "pulled": 40,
+        "fresh": 26,
+        "kept": 7,
+        "error": null
+      },
+      {
+        "name": "WorkingNomads",
+        "ok": true,
+        "pulled": 38,
+        "fresh": 7,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "RemotiveAfrica",
+        "ok": true,
+        "pulled": 32,
+        "fresh": 4,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Arc",
+        "ok": true,
+        "pulled": 31,
+        "fresh": 7,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Greenhouse",
+        "ok": true,
+        "pulled": 970,
+        "fresh": 75,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "Ashby",
+        "ok": true,
+        "pulled": 495,
+        "fresh": 59,
+        "kept": 3,
+        "error": null
+      },
+      {
+        "name": "Lever",
+        "ok": true,
+        "pulled": 14,
+        "fresh": 0,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Workable",
+        "ok": true,
+        "pulled": 10,
+        "fresh": 10,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "LinkedIn",
+        "ok": true,
+        "pulled": 48,
+        "fresh": 48,
+        "kept": 16,
+        "error": null
+      },
+      {
+        "name": "micro1",
+        "ok": true,
+        "pulled": 57,
+        "fresh": 5,
+        "kept": 2,
+        "error": null
+      },
+      {
+        "name": "Wellfound",
+        "ok": true,
+        "pulled": 348,
+        "fresh": 78,
+        "kept": 45,
+        "error": null
+      },
+      {
+        "name": "Remote4Africa",
+        "ok": true,
+        "pulled": 15,
+        "fresh": 2,
+        "kept": 1,
+        "error": null
+      },
+      {
+        "name": "OpenToAfrica",
+        "ok": true,
+        "pulled": 13,
+        "fresh": 12,
+        "kept": 2,
+        "error": null
+      },
+      {
+        "name": "BorderlessJobs",
+        "ok": true,
+        "pulled": 55,
+        "fresh": 29,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "Wellfound (signed-in browser, remote everywhere, 0-5 years)",
+        "ok": true,
+        "pulled": 348,
+        "fresh": 78,
+        "kept": 0,
+        "error": null
+      },
+      {
+        "name": "MyJobMag personalised (signed-in browser)",
+        "ok": true,
+        "pulled": 132,
+        "fresh": null,
+        "kept": 0,
+        "error": null
+      }
+    ],
+    "coverage": [
+      {
+        "source": "LinkedIn (Nairobi + remote in Kenya)",
+        "read": 7,
+        "total": 7,
+        "unit": "searches read to the last page",
+        "complete": true,
+        "pages": 17,
+        "results": 65,
+        "http_429": 0,
+        "note": null
+      },
+      {
+        "source": "MyJobMag (public listings)",
+        "read": 16,
+        "total": 16,
+        "unit": "listings read to the last page",
+        "complete": true,
+        "pages": 60,
+        "results": 823,
+        "note": null
+      },
+      {
+        "source": "Fuzu (public IT category, last week)",
+        "read": 19,
+        "total": 19,
+        "unit": "listings",
+        "complete": true,
+        "pages": 2,
+        "results": 19,
+        "note": null
+      },
+      {
+        "source": "Remotive",
+        "read": 112,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "RemoteOK",
+        "read": 99,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Himalayas",
+        "read": 1992,
+        "total": null,
+        "unit": "postings",
+        "complete": false,
+        "note": "1 problem(s): browse page 95 (back to 2026-12-01 23:28:56+00:00): IncompleteRead",
+        "pages": 94,
+        "results": 1992,
+        "browse_pages": 94,
+        "browse_back_to": "2026-12-01T23:28:56+00:00",
+        "search_requests": 0
+      },
+      {
+        "source": "Jobicy",
+        "read": 68,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "WeWorkRemotely",
+        "read": 464,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Jobspresso worldwide",
+        "read": 40,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "WorkingNomads",
+        "read": 38,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "RemotiveAfrica",
+        "read": 32,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Arc",
+        "read": 31,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Greenhouse",
+        "read": 970,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Ashby",
+        "read": 495,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Lever",
+        "read": 14,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Workable",
+        "read": 10,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "micro1",
+        "read": 57,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Wellfound",
+        "read": 348,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "Remote4Africa",
+        "read": 15,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "OpenToAfrica",
+        "read": 13,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "BorderlessJobs",
+        "read": 55,
+        "total": null,
+        "unit": "postings",
+        "complete": true,
+        "note": null
+      },
+      {
+        "source": "MyJobMag personalised (signed-in browser)",
+        "read": 6,
+        "total": 6,
+        "unit": "pages",
+        "complete": true,
+        "note": "132 listings across 6 of 6 pages (signed in as benweru.cs@gmail.com)"
+      }
+    ]
+  },
+  "counts": {
+    "pulled": 4901,
+    "pulled_is_approximate": false,
+    "filtered_out": {
+      "older_than_window": 2366,
+      "older_than_30_days": 55,
+      "senior_title": 487,
+      "not_target_role": 1657,
+      "location_or_timezone": 230
+    },
+    "filtered_out_is_approximate": false,
+    "shortlisted": 12,
+    "dropped": 22,
+    "reviewed_closely": 34,
+    "dropped_by_reason": {
+      "location": 3,
+      "experience": 5,
+      "closed": 2,
+      "stack": 7,
+      "requirement": 1,
+      "other": 4
+    },
+    "stories": 9
+  },
+  "method": {
+    "filtering_summary": "The live search pulled 4,901 postings; 2,366 were older than 7 days, 55 were reposts over 30 days old, 487 senior or excluded titles, 1,657 not target roles and 230 failed Kenya eligibility. The signed-in browser pass read the MyJobMag personalised feed to its last page (6 of 6) and all 348 Wellfound job cards, 78 of them from the last week. Himalayas reached browse page 94 (1,992 postings back to 2026-12-01) before hitting an IncompleteRead on page 95 after resuming from checkpoint."
+  },
+  "jobs": [
+    {
+      "rank": 1,
+      "tier": "top",
+      "url": "https://wellfound.com/jobs/5377074-agentic-ai-associate",
+      "title": "Agentic AI Associate",
+      "company": "SHJE",
+      "location_as_stated": "Remote only • Everywhere (Worldwide; Singapore business hours). Eligibility: Worldwide.",
+      "posted": "2026-12-20",
+      "salary_as_shown": "S$1,800 – S$2,500/mo (3-month renewable contract; potential conversion to S$4,000/mo full-time)",
+      "experience_asked": "Fresh graduate / self-taught welcome (no minimum)",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "fit": "Wants TypeScript or Python, AI model APIs, agentic coding tools, Linux, Docker, Cloudflare, databases and client demos: directly matches your Python/TypeScript stack, Kwara LLM/webhook integrations, Docker and Agentic AI Workflow Engine capstone.",
+      "gaps": "Starts as a 3-month contract requiring Singapore business hours (UTC+8, 5 hours ahead of EAT), plus client-support responsibilities.",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-5a5f3932e987"
+    },
+    {
+      "rank": 2,
+      "tier": "top",
+      "url": "https://himalayas.app/companies/vhive/jobs/operations-ai-specialist",
+      "title": "Operations AI Specialist",
+      "company": "vHive",
+      "location_as_stated": "Remote • EMEA / Europe time zones (CET/EET ±2h; Kenya explicitly listed). Eligibility: Kenya in the board's country list.",
+      "posted": "2026-12-20",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Mid-level (professional experience required)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Himalayas posting opened in box browser 2026-12-21",
+      "fit": "Wants AI agents and automations, API and MCP integrations, JSON/CSV pipelines, databases, scripting and a portfolio of real agents/tools: matches your Kwara n8n/LLM automation pipeline, API/webhook work and Agentic AI capstone; EAT fits the CET/EET ±2h window; open until 2027-02-18.",
+      "gaps": "Targets mid-level professional experience and notes geospatial/data-operations as a plus, whereas your commercial experience is ~1 year in fintech.",
+      "eligibility": "Kenya in the board's country list",
+      "fit_group": "maybe",
+      "id": "j-95ad806a7fc8"
+    },
+    {
+      "rank": 3,
+      "tier": "top",
+      "url": "https://himalayas.app/companies/wansom-ai/jobs/ai-engineer-llm-applications",
+      "title": "AI Engineer (LLM Applications)",
+      "company": "Wansom AI",
+      "location_as_stated": "Remote • Worldwide (open to all countries). Eligibility: Worldwide.",
+      "posted": "2026-12-18",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Mid-level (full-time)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Himalayas posting opened in box browser 2026-12-21",
+      "fit": "Wants retrieval, drafting and summarization systems, data pipelines and LLM output evaluation: aligns closely with your Agentic AI Workflow Engine capstone (validated LLM extraction) and Kwara LLM/feedback-summarisation work; open until 2027-02-14.",
+      "gaps": "Mid-level role focused on legal/regulatory research coverage where you do not yet have domain experience, and salary is not disclosed.",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-e1d265813e5a"
+    },
+    {
+      "rank": 4,
+      "tier": "top",
+      "url": "https://wellfound.com/jobs/5376923-ai-engineer-data-scientist-generative-ai-agentic-ai",
+      "title": "AI Engineer / Data Scientist – Generative AI & Agentic AI",
+      "company": "Afterwalk",
+      "location_as_stated": "Remote only • Worldwide (India time zone preferred). Eligibility: Worldwide.",
+      "posted": "2026-12-20",
+      "salary_as_shown": "₹6L – ₹9.6L/yr (₹50,000–80,000/mo) • No equity",
+      "experience_asked": "No minimum required (projects or coursework welcome)",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "fit": "Wants Python, ML/NLP basics, generative and agentic workflows, and multimodal pipelines turning unstructured notes/photos/voice into structured reports: directly matches your Python stack and Agentic AI Workflow Engine capstone.",
+      "gaps": "Compensation is INR-benchmarked (₹6L–₹9.6L/yr, modest in USD/KES terms) and India time zone (UTC+5:30) is preferred.",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-1f71ce81bc0d"
+    },
+    {
+      "rank": 5,
+      "tier": "stretch",
+      "url": "https://wellfound.com/jobs/5329135-founding-software-engineer",
+      "title": "Founding Software Engineer",
+      "company": "Factum",
+      "location_as_stated": "Remote only • Everywhere (Worldwide; 3–4h overlap with 10am–2pm US Central). Eligibility: Worldwide.",
+      "posted": "2026-12-17",
+      "salary_as_shown": "$1,200 – $1,600/mo (~20 hrs/wk contract; $250 paid 1-week trial) • No equity",
+      "experience_asked": "2+ years",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "fit": "Wants Next.js, React, TypeScript, Supabase/PostgreSQL, Vercel and Stripe with links to shipped work: matches your React/TypeScript frontend work at Chumz, PostgreSQL/API work at Kwara and shipped portfolio projects.",
+      "gaps": "Asks 2+ years of experience (above your ~1 year commercial tenure), starts part-time (~20 hrs/wk) with no equity, and requires evening EAT overlap with US Central hours.",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-15750b52d8ec"
+    },
+    {
+      "rank": 6,
+      "tier": "stretch",
+      "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/product-security-engineer-junior",
+      "title": "Product Security Engineer - Junior+",
+      "company": "Banco Plata, S.A., Institución de Banca Múltiple",
+      "location_as_stated": "Remote • Worldwide (open to all countries). Eligibility: Worldwide.",
+      "posted": "2026-12-19",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Entry-level (1 year minimum)",
+      "found_via": "Himalayas (live search)",
+      "verified": "Himalayas posting opened in box browser 2026-12-21",
+      "fit": "Fintech role asking for 1+ year experience with web/API/mobile security reviews, OWASP Top 10, auth/access control, LLM/AI-agent security and Python automation: fits your fintech background at Kwara, Python/API experience and CCNA networking foundation; open until 2027-02-17.",
+      "gaps": "Dedicated product security / threat-modelling focus rather than pure feature engineering, and no salary range is listed.",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-41ac49c008f3"
+    },
+    {
+      "rank": 7,
+      "tier": "stretch",
+      "url": "https://jobs.ashbyhq.com/ElevenLabs/ce3d5a59-fb8c-482b-bc3f-60e44576c5e0",
+      "title": "Full-Stack Engineer (Backend Leaning) - Platform Engineering",
+      "company": "ElevenLabs",
+      "location_as_stated": "Remote • Global (UK, EU & US main focus; open to exceptional candidates elsewhere)",
+      "posted": "2026-12-18",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated (high-bar product engineering)",
+      "found_via": "Ashby boards (live search)",
+      "verified": "Ashby posting verified via JSON-LD 2026-12-21",
+      "fit": "Backend-leaning full-stack role building workspace security, admin tooling, analytics and integrations for ElevenAgents: matches your full-stack Python/TypeScript/API experience and interest in AI agent platforms.",
+      "gaps": "Highly competitive $22B AI lab whose primary hiring hubs are UK, EU and US, so landing as an early-career engineer from Kenya is a stretch.",
+      "fit_group": "maybe",
+      "id": "j-ca9979f3049c"
+    },
+    {
+      "rank": 8,
+      "tier": "stretch",
+      "url": "https://jobs.ashbyhq.com/ElevenLabs/e4e0450f-d139-4f8e-b210-2f326a680d90",
+      "title": "Full-Stack Engineer (Backend Leaning) - Payments Engineering",
+      "company": "ElevenLabs",
+      "location_as_stated": "Remote • Global (UK, EU & US main focus; open to exceptional candidates elsewhere)",
+      "posted": "2026-12-18",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated (high-bar product engineering)",
+      "found_via": "Ashby boards (live search)",
+      "verified": "Ashby posting verified via JSON-LD 2026-12-21",
+      "fit": "Backend-leaning full-stack payments role covering APIs, billing/payments reliability and system design: builds on your fintech/loan-pipeline API and webhook experience at Kwara.",
+      "gaps": "Lists Kubernetes experience and primarily hires in UK/EU/US hubs, making it a stretch at ~1 year of commercial experience.",
+      "fit_group": "maybe",
+      "id": "j-1c8c34151192"
+    },
+    {
+      "rank": 9,
+      "tier": "stretch",
+      "url": "https://jobspresso.co/job/mysql-database-support-engineer-percona/",
+      "title": "MySQL Database Support Engineer",
+      "company": "Percona",
+      "location_as_stated": "Remote • Worldwide (open anywhere in the world). Eligibility: Worldwide.",
+      "posted": "2026-12-20",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Mid-level (explicitly not entry-level)",
+      "found_via": "Jobspresso worldwide (live search)",
+      "verified": "Jobspresso posting verified 2026-12-21",
+      "fit": "Globally remote database engineering support role using Linux, SQL/MySQL troubleshooting and customer-facing technical problem solving: builds on your SQL/PostgreSQL backend work and Linux familiarity.",
+      "gaps": "Posting explicitly states it is not an entry-level role and expects deep MySQL high-availability/replication expertise plus SLA-bound operations (Kubernetes desirable).",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-fe8c63bbacd8"
+    },
+    {
+      "rank": 10,
+      "tier": "stretch",
+      "url": "https://wellfound.com/jobs/5376806-backend-developer",
+      "title": "Backend Developer",
+      "company": "Scalora Academy",
+      "location_as_stated": "Onsite or remote • Greater Noida • Remote (Everywhere). Eligibility: Worldwide.",
+      "posted": "2026-12-20",
+      "salary_as_shown": "Not shown • No equity",
+      "experience_asked": "Internship",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "fit": "Wants Python (FastAPI/Django) or Node.js, REST APIs, PostgreSQL/MySQL, MongoDB, JWT/RBAC, testing and OpenAPI: matches your FastAPI/Python, PostgreSQL and REST API stack directly.",
+      "gaps": "Listed as an internship with no salary disclosed; confirm compensation and full-time conversion path before spending time on it.",
+      "eligibility": "Worldwide",
+      "fit_group": "maybe",
+      "id": "j-0b39e0e23fbb"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.myjobmag.co.ke/job/ict-department-intern-nakuru-training-institute-nti",
+      "title": "ICT Department - Intern",
+      "company": "Nakuru Training Institute (NTI)",
+      "location_as_stated": "Nakuru, KE",
+      "posted": "2026-12-18",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "MyJobMag (Kenya live search)",
+      "verified": "Posting page opened 2026-12-21 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "The posting names no tools or stack to compare with your CV; it asks for: \"Minimum of a Degree or Final-Year Academic Transcripts. Must provide: Institution attachment letter Valid insurance certificate\".",
+      "gaps": "Written for current students: you graduated in 2026.",
+      "rank": 11,
+      "employer_deadline": "Not shown (board closing date 2026-12-31)",
+      "page_open_until": "2026-12-31",
+      "hand_checked": "Posting checked 21 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-fb87916af17a"
+    },
+    {
+      "tier": "stretch",
+      "local": true,
+      "url": "https://www.fuzu.com/kenya/jobs/quality-assurance-qa-devops-engineer-palladium-group",
+      "title": "Quality Assurance (QA) & DevOps Engineer",
+      "company": "Palladium Group",
+      "location_as_stated": "Nairobi, KE",
+      "posted": "2026-12-17",
+      "salary_as_shown": "Not shown",
+      "experience_asked": "Not stated on the posting",
+      "found_via": "Fuzu (Kenya live search)",
+      "verified": "Posting page opened 2026-12-21 over plain HTTP; company, location and deadline read from it (JSON-LD JobPosting).",
+      "fit": "Wants testing / UAT, networking (CCNA), REST APIs and SQL: matches UAT loan simulator at Kwara; CCNA (2024); Kwara APIs and webhooks. Wants a computing degree: you have a BSc Informatics and Computer Science (Strathmore, 2026).",
+      "gaps": "None found: you have every skill the posting names (REST APIs, SQL and automation).",
+      "rank": 12,
+      "employer_deadline": "Not shown (board closing date 2026-12-25)",
+      "page_open_until": "2026-12-25",
+      "hand_checked": "Posting checked 21 Dec",
+      "fit_group": "maybe",
+      "posting_notes": "",
+      "fit_source": "posting",
+      "gap_source": "posting",
+      "id": "j-7486bcc57731"
+    }
+  ],
+  "dropped": [
+    {
+      "url": "https://jobs.micro1.ai/post/bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a",
+      "title": "Deployment Strategist, Enterprise AI",
+      "company": "micro1",
+      "location_as_stated": "Remote (mentions national pay range). Eligibility: Worldwide.",
+      "reason": "Senior customer-facing consulting/deployment-strategy role (McKinsey/BCG/Bain plus), not a software engineering role",
+      "reason_code": "other",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "micro1 (live search)",
+      "verified": "micro1 posting opened in box browser 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-4f671ca657fe"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5370173-software-engineer-clone",
+      "title": "Software Engineer",
+      "company": "Huntlark",
+      "location_as_stated": "Remote only • United States. Eligibility: Worldwide.",
+      "reason": "Description restricts location to anywhere in the United States only",
+      "reason_code": "location",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-9a026c89d633"
+    },
+    {
+      "url": "https://wellfound.com/jobs/4697976-founding-ai-ml-engineer",
+      "title": "Founding AI/ML Engineer",
+      "company": "Taskclan",
+      "location_as_stated": "Remote only • Everywhere. Eligibility: Worldwide.",
+      "reason": "Unpaid equity-only role (1.5-2.5% equity, no cash) asking 3+ years PyTorch/GPU fine-tuning",
+      "reason_code": "experience",
+      "posted": "2026-12-14",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-8a9d43603fdb"
+    },
+    {
+      "url": "https://jobicy.com/jobs/162979-platform-engineer-compute",
+      "title": "Platform Engineer - Compute",
+      "company": "Supabase",
+      "location_as_stated": "Remote • Global. Eligibility: Worldwide.",
+      "reason": "Asks 5+ years cloud infrastructure and distributed systems at scale",
+      "reason_code": "experience",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Jobicy (live search)",
+      "verified": "Jobicy posting verified 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-c50f90824fcb"
+    },
+    {
+      "url": "https://remote4africa.com/jobs/data-analyst-121",
+      "title": "Data Analyst",
+      "company": "EULER",
+      "location_as_stated": "Remote (US working hours). Eligibility: Worldwide.",
+      "reason": "Asks 5+ years B2B SaaS data analytics experience plus US working hours",
+      "reason_code": "experience",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Remote4Africa (live search)",
+      "verified": "Remote4Africa posting verified 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-b4fb0b89bb1d"
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Mastra/240b10d9-566a-4d43-9589-80e93c9dc2a9",
+      "title": "Security Engineer",
+      "company": "Mastra",
+      "location_as_stated": "Remote • European time zones",
+      "reason": "Founding Security Engineer owning GCP/Kubernetes/Terraform cloud infra security",
+      "reason_code": "experience",
+      "posted": "2026-12-17",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "OpenToAfrica / Ashby (live search)",
+      "verified": "Ashby posting verified 2026-12-21",
+      "note": "",
+      "id": "j-619dbfbb25ae"
+    },
+    {
+      "url": "https://himalayas.app/companies/novacard/jobs/middle-qa-engineer-2",
+      "title": "Middle+ QA Engineer (2)",
+      "company": "Novacard",
+      "location_as_stated": "Russian Federation",
+      "reason": "Location restricted to Russian Federation",
+      "reason_code": "location",
+      "posted": "2026-12-20",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Himalayas (live search)",
+      "verified": "Himalayas listing checked 2026-12-21",
+      "note": "",
+      "id": "j-9e21e555bbd2"
+    },
+    {
+      "url": "https://himalayas.app/companies/the-cool-company/jobs/ai-ml-engineer",
+      "title": "AI/ML Engineer",
+      "company": "The COOL Company",
+      "location_as_stated": "Ethiopia",
+      "reason": "Location restricted to Ethiopia",
+      "reason_code": "location",
+      "posted": "2026-12-20",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Himalayas (live search)",
+      "verified": "Himalayas listing checked 2026-12-21",
+      "note": "",
+      "id": "j-bdba8c536f59"
+    },
+    {
+      "url": "https://himalayas.app/companies/reinsurance-group-of-america/jobs/quality-assurance-specialist-global-underwriting-philosophy-18-months-fixed-t",
+      "title": "Quality Assurance Specialist, Global Underwriting Philosophy (18 months, fixed term)",
+      "company": "Reinsurance Group of America",
+      "location_as_stated": "Remote • EMEA. Eligibility: Kenya in the board's country list.",
+      "reason": "Insurance underwriting QA role, not software/tech",
+      "reason_code": "other",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Himalayas (live search)",
+      "verified": "Himalayas listing checked 2026-12-21",
+      "note": "",
+      "eligibility": "Kenya in the board's country list",
+      "id": "j-abb2ea91f685"
+    },
+    {
+      "url": "https://www.myjobmag.co.ke/job/graduate-internship-kpmg-1",
+      "title": "Graduate Internship",
+      "company": "KPMG",
+      "location_as_stated": "Nairobi, Kenya",
+      "reason": "Posting expired on 2026-12-18 on MyJobMag",
+      "reason_code": "closed",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "MyJobMag personalised (signed-in browser)",
+      "verified": "MyJobMag posting checked 2026-12-21",
+      "note": "",
+      "id": "j-369458c3af45"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5034722-ai-ml-intern-llms-agentic-ai-voice-ai",
+      "title": "AI/ML Intern – LLMs, Agentic AI & Voice AI",
+      "company": "Lupira",
+      "location_as_stated": "Remote only • Everywhere (Noida, India). Eligibility: Worldwide.",
+      "reason": "Unpaid 4-month internship (Stipend: Unpaid, no equity)",
+      "reason_code": "other",
+      "posted": "2026-12-20",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-489fe8e4ea3a"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5377029-backend-developer-internship-remote",
+      "title": "Backend Developer Internship (Remote)",
+      "company": "Glynac AI",
+      "location_as_stated": "Remote only • Everywhere (US/Asia preferred timezones). Eligibility: Worldwide.",
+      "reason": "3-month internship with no salary or equity shown (lists only completion certificate and recommendation letter)",
+      "reason_code": "other",
+      "posted": "2026-12-20",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Wellfound (signed-in browser pass)",
+      "verified": "Wellfound posting opened in box browser 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-c3fe35c8168d"
+    },
+    {
+      "url": "https://arc.dev/remote-jobs/j/q7u912krzw",
+      "title": "AI Developer",
+      "company": "Arc",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "Arc job URL redirects to generic Remote Jobs landing page (listing closed or removed)",
+      "reason_code": "closed",
+      "posted": "2026-12-18",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "Arc.dev (live search)",
+      "verified": "Arc URL checked 2026-12-21",
+      "note": "",
+      "eligibility": "Worldwide",
+      "id": "j-cfafff338388"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/associate-product-manager-at-peach-cars-ke-4502042267",
+      "title": "Associate Product Manager",
+      "company": "Peach Cars KE",
+      "location_as_stated": "Nairobi, Kenya",
+      "reason": "Asks 6-8 years overall professional experience (3-4 years PM)",
+      "reason_code": "experience",
+      "posted": "2026-12-17",
+      "salary_as_shown": "",
+      "experience_asked": "",
+      "found_via": "LinkedIn (Kenya scan)",
+      "verified": "LinkedIn posting verified 2026-12-21",
+      "note": "",
+      "id": "j-7aab0c9e692e"
+    },
+    {
+      "url": "https://jobspresso.co/job/graduate-software-engineer-open-source-and-linux-canonical-ubuntu/",
+      "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+      "company": "Canonical",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "The title signals linux, ubuntu work, which the fit score counts against Ben’s stack (net score -2).",
+      "reason_code": "stack",
+      "posted": "2026-12-20",
+      "found_via": "Jobspresso worldwide (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Worldwide",
+      "id": "j-cc7cc968e172"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5377039-frontend-developer-internship-remote",
+      "title": "Frontend Developer Internship (Remote)",
+      "company": "Glynac AI",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "The title signals frontend work, which the fit score counts against Ben’s stack (net score -2).",
+      "reason_code": "stack",
+      "posted": "2026-12-20",
+      "found_via": "Wellfound (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Worldwide",
+      "id": "j-b353c6216a19"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5376545-data-automation-intern-remote",
+      "title": "Data Automation Intern (Remote)",
+      "company": "Glynac AI",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-19",
+      "found_via": "Wellfound (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Worldwide",
+      "id": "j-13e259b622b6"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5376279-founders-office-data-engineer",
+      "title": "Founders Office - Data Engineer",
+      "company": "Avacasa",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-19",
+      "found_via": "Wellfound (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Worldwide",
+      "id": "j-a22d0a379f45"
+    },
+    {
+      "url": "https://jobspresso.co/job/data-engineer-elevenlabs/",
+      "title": "Data Engineer",
+      "company": "ElevenLabs",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "The title has no Python, React/TypeScript, full-stack, backend or AI/LLM wording, so it scores no fit for Ben’s stack (score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-18",
+      "found_via": "Jobspresso worldwide (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Worldwide",
+      "id": "j-37c8891bf44b"
+    },
+    {
+      "url": "https://wellfound.com/jobs/5369841-data-scientist-ai-computer-vision",
+      "title": "Data Scientist – AI & Computer Vision",
+      "company": "Entrop.ai",
+      "location_as_stated": "Worldwide. Eligibility: Worldwide.",
+      "reason": "The title signals data scientist work, which the fit score counts against Ben’s stack (net score 0).",
+      "reason_code": "stack",
+      "posted": "2026-12-18",
+      "found_via": "Wellfound (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Worldwide",
+      "id": "j-47fc335dacda"
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/view/investment-analyst-officer-at-mcl-asset-management-4501645874",
+      "title": "Investment Analyst Officer",
+      "company": "MCL Asset Management",
+      "location_as_stated": "Remote — Nairobi, Nairobi County, Kenya. Eligibility: Kenya in the board's country list.",
+      "reason": "The title is not a software, AI, automation or solutions role, so it is not one of Ben’s target roles.",
+      "reason_code": "stack",
+      "posted": "2026-12-17",
+      "found_via": "LinkedIn (remote, Kenya) (live search)",
+      "verified": "Listing text in today's live-search result; not opened on the employer page.",
+      "unchecked": true,
+      "eligibility": "Kenya in the board's country list",
+      "id": "j-58e098165277"
+    },
+    {
+      "url": "https://www.myjobmag.co.ke/job/business-analyst-intern-britam-1",
+      "title": "Business Analyst Intern",
+      "company": "Britam",
+      "location_as_stated": "Nairobi, Kenya",
+      "posted": "2026-12-10",
+      "reason": "Not eligible: student-only programme (final-year students).",
+      "reason_code": "requirement",
+      "found_via": "Kenya jobs (MyJobMag personalised)",
+      "verified": "Posting text read automatically, 2026-12-21",
+      "id": "j-d327b5ea89bf"
+    }
+  ],
+  "news": {
+    "groups": [
+      {
+        "id": "ai",
+        "stories": [
+          {
+            "title": "Elon Musk confirms Grok 4.8 for next week as OpenAI launches GPT-Live-1.2 and Google confirms Gemini Helium",
+            "summary": "Elon Musk outlined xAI's upcoming Grok 4.8 (1.7T-parameter model currently in reinforcement learning) for release next week, alongside OpenAI's GPT-Live-1.2 with live video and voice and Google's confirmation of Gemini Helium.",
+            "why": "xAI, OpenAI and Google are shipping major multimodal and agentic releases back-to-back, keeping demand high for engineers who can integrate frontier APIs.",
+            "source": "AI Radar",
+            "date": "2026-12-18",
+            "url": "https://maxassistant.app/en/news/releases/ai-radar-2026-12-18/",
+            "id": "s-4f8809379cb6"
+          },
+          {
+            "title": "OpenAI publishes four model-written manuscripts claiming proof of the BSD rank conjecture",
+            "summary": "OpenAI released four raw research manuscripts written by an unnamed internal model claiming a proof of the rank part of the Birch and Swinnerton-Dyer conjecture, though outside mathematicians have not yet verified the Lean formalisation.",
+            "why": "Signals frontier labs pushing automated reasoning and formal verification beyond standard coding benchmarks.",
+            "source": "Syntorak",
+            "date": "2026-12-20",
+            "url": "https://www.syntorak.com/ai-news/2026-12-20",
+            "id": "s-64727b84b554"
+          },
+          {
+            "title": "OpenAI Skydive, Mistral 5 and the pre-holiday AI release wave",
+            "summary": "CNET rounds up the week's wave of voice, coding and open-weight AI launches from OpenAI, Mistral and rival labs heading into the end of 2026.",
+            "why": "Shows voice interfaces and open-weight models converging as standard primitives in commercial products.",
+            "source": "CNET",
+            "date": "2026-12-18",
+            "url": "https://www.cnet.com/tech/services-and-software/openai-skydive-mistral-5-ai-releases-this-week",
+            "id": "s-cb99cdbe3d93"
+          }
+        ],
+        "name": "AI and LLMs"
+      },
+      {
+        "id": "startups",
+        "stories": [
+          {
+            "title": "AI funding roundup: Databricks valued at $236B, Perplexity raises, and Replit buys Cline",
+            "summary": "The week of Dec 14–20 saw Databricks reach a $236B valuation, new financing at Perplexity, and Replit's acquisition of coding-agent startup Cline.",
+            "why": "Consolidation around coding agents (Replit + Cline) and mega-rounds for data/AI platforms point to where engineering budgets are concentrating in 2027.",
+            "source": "i10X News",
+            "date": "2026-12-20",
+            "url": "https://i10x.ai/news/ai-funding-this-week-databricks-perplexity-cloudflare-dec-20-2026",
+            "id": "s-f31badb9e23b"
+          },
+          {
+            "title": "Ramp raises $3B at $78B valuation alongside $1.5B for Physical Intelligence and $1B for Cyera",
+            "summary": "Late-stage capital flowed into fintech automation, robotics foundation models and AI data security in the third week of December, led by Ramp's $3B round and Cyera's $1B raise.",
+            "why": "Heavy funding into fintech automation and AI security aligns directly with your Kwara fintech background and AI agent tooling.",
+            "source": "WOWTALE",
+            "date": "2026-12-20",
+            "url": "https://en.wowtale.net/2026/12/20/236596/",
+            "id": "s-6d5e89f35a91"
+          }
+        ],
+        "name": "Startups and funding"
+      },
+      {
+        "id": "hiring",
+        "stories": [
+          {
+            "title": "Tech hiring up 6.3% in December across 65 tracked tech companies (59,973 open roles)",
+            "summary": "Workog's December tracker shows 59,973 active openings as of Dec 20 (up from 56,417 at end of November), with engineering accounting for 34% of roles, Python and ML among the top three requested technologies, and 12% listed as remote.",
+            "why": "Confirms tech hiring stayed resilient into late December rather than freezing, with Python and ML near the top of employer demand.",
+            "source": "Workog",
+            "date": "2026-12-20",
+            "url": "https://workog.com/reports/tech/2026-12",
+            "id": "s-b44160756634"
+          },
+          {
+            "title": "AI mentioned in 51.2% and Python in 39.7% of 108,516 active software engineering jobs",
+            "summary": "CodeMind Jobs' Dec 20 snapshot across 108,516 active software openings ranks AI (51.2%), Cloud (47.8%), API (40.1%), Python (39.7%), CI/CD (36.1%) and Automation (34.3%) as the most requested skills.",
+            "why": "Your core stack — Python, APIs, LLM/AI integration and workflow automation — sits squarely in the top six skills employers are hiring for right now.",
+            "source": "CodeMind Jobs",
+            "date": "2026-12-20",
+            "url": "https://jobs.codemind.site/career-insights/skills",
+            "id": "s-add09b827aea"
+          }
+        ],
+        "name": "Hiring market"
+      },
+      {
+        "id": "kenya",
+        "stories": [
+          {
+            "title": "Safaricom taps MTN and Vodacom networks to expand M-PESA merchant payments across East Africa",
+            "summary": "Safaricom is extending M-PESA merchant payments into Uganda, Rwanda and Tanzania via MTN and Vodacom mobile money networks, letting Kenyan users pay participating merchants directly from their wallets.",
+            "why": "Cross-border M-PESA rails create fresh integration and payments-engineering work across East African fintechs.",
+            "source": "TechCabal",
+            "date": "2026-12-17",
+            "url": "https://techcabal.com/2026/12/17/safaricom-m-pesa-cross-border-terrapay/",
+            "id": "s-6e470a20e881"
+          },
+          {
+            "title": "Safaricom's 2026 technology push: My OneApp, upgraded M-PESA core and AI-driven services",
+            "summary": "Techweez reviews Safaricom's 2026 engineering rollout, from migrating M-PESA onto a faster core platform to launching My OneApp and embedding AI across consumer services.",
+            "why": "Highlights the scale of mobile, payments-core and AI product investment happening in Nairobi's flagship tech ecosystem.",
+            "source": "Techweez",
+            "date": "2026-12-18",
+            "url": "https://techweez.com/2026/12/17/safaricom-2026-tech-forward-year-my-oneapp/",
+            "id": "s-96079e3ddb7b"
+          }
+        ],
+        "name": "Kenya fintech"
+      }
+    ]
+  },
+  "feed_health": {
+    "MyJobMag personalised": {
+      "pulled": 132,
+      "pulled_is_approximate": false,
+      "kept": 2,
+      "signed_in": true,
+      "error": null
+    }
+  },
+  "feed_jobs": [],
+  "local_jobs": {
+    "status": "ok",
+    "date": "2026-12-21",
+    "generated_at": "2026-12-21T07:43:14+03:00",
+    "sources_checked": [
+      "LinkedIn (Nairobi + remote in Kenya, 7 of 7 searches)",
+      "MyJobMag personalised (signed-in browser, 6 of 6 pages)",
+      "MyJobMag public listings (16 of 16 listings)"
+    ],
+    "errors": [],
+    "jobs": [
+      {
+        "title": "ICT Supervisor Application Support",
+        "company": "MSF - Holland",
+        "location": "Nairobi, Kenya",
+        "source": "LinkedIn (Kenya scan)",
+        "url": "https://www.linkedin.com/jobs/view/ict-supervisor-application-support-at-reliefweb-4501997703",
+        "posted": "2026-12-14",
+        "fit_note": "Wants Python, Node.js, React and Next.js: matches Kwara APIs and the SACCO loan pipeline; Agentic AI Workflow Engine; listed under Backend & Data on your CV (Ben confirmed 9 Dec 2026).",
+        "verified": "posting page opened 2026-12-21 over plain HTTP",
+        "experience_months": 24,
+        "experience_asked": "2 years (from the posting text)",
+        "source_fit_note": "Asks 2 years ICT/application support and data systems experience (closing 2026-12-29); fits your CS degree and production systems/API support work at Kwara.",
+        "fit_source": "posting",
+        "gap_note": "Asks 2 years of experience: you have about 1 year (Kwara, Mar-Sep 2026, plus the Chumz attachment). Wants Azure (no cloud platform on your CV), Java (no professional Java), Vue/Angular (you have React only) and Flutter/Dart (not on your CV).",
+        "gap_source": "posting"
+      },
+      {
+        "title": "Snowflake/DBT Engineer",
+        "company": "Plan International",
+        "location": "Nairobi, Kenya",
+        "source": "MyJobMag personalised",
+        "url": "https://www.myjobmag.co.ke/job/snowflake-dbt-engineer-plan-international",
+        "posted": "2026-12-16",
+        "fit_note": "Wants testing / UAT, REST APIs, SQL and automation: matches UAT loan simulator at Kwara; Kwara APIs and webhooks; PostgreSQL at Kwara and in the wallet ledger.",
+        "verified": "posting page opened 2026-12-21 over plain HTTP",
+        "deadline": "2027-01-15",
+        "source_fit_note": "Cloud data pipelines using SQL, dbt, Snowflake and CI/CD (deadline not shown on listing); stretch on Snowflake/SAP S/4HANA but builds on your Python/SQL pipeline work.",
+        "fit_source": "posting",
+        "gap_note": "Wants Power BI/Tableau (you have the Data Science certificate only) and Terraform, Spark / big data and Salesforce/SAP/ERP (not on your CV).",
+        "gap_source": "posting"
+      }
+    ],
+    "mjm_personalised": {
+      "ok": true,
+      "count": 75,
+      "method": "cdp-cookies:9224",
+      "error": null
+    }
+  },
+  "feed_excluded": [
+    {
+      "title": "Business Analyst Intern",
+      "company": "Britam",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/business-analyst-intern-britam-1",
+      "reason": "already in Kenya jobs"
+    },
+    {
+      "title": "Snowflake/DBT Engineer",
+      "company": "Plan International",
+      "source": "MyJobMag personalised",
+      "url": "https://www.myjobmag.co.ke/job/snowflake-dbt-engineer-plan-international",
+      "reason": "already in Kenya jobs"
+    }
+  ],
+  "repeats_removed": [
+    {
+      "section": "card",
+      "company": "Britam",
+      "title": "Data Scientist Intern",
+      "url": "https://www.brightermonday.co.ke/listings/data-scientist-intern-5px942",
+      "last_shown": "2026-12-11"
+    }
+  ]
+}

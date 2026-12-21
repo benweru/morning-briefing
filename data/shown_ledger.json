@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -15395,6 +15395,405 @@
    ],
    "sections": [
     "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5376923-ai-engineer-data-scientist-generative-ai-agentic-ai",
+   "company": "Afterwalk",
+   "title": "AI Engineer / Data Scientist – Generative AI & Agentic AI",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/j/q7u912krzw",
+   "company": "Arc",
+   "title": "Remote Jobs (December 2026) - Arc",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5376279-founders-office-data-engineer",
+   "company": "Avacasa",
+   "title": "Founders Office - Data Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/product-security-engineer-junior",
+   "company": "Banco Plata, S.A., Institución de Banca Múltiple",
+   "title": "Product Security Engineer - Junior+",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/business-analyst-intern-britam-1",
+   "company": "Britam",
+   "title": "Business Analyst Intern",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/graduate-software-engineer-open-source-and-linux-canonical-ubuntu/",
+   "company": "Canonical",
+   "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://remote4africa.com/jobs/data-analyst-121",
+   "company": "EULER",
+   "title": "Data Analyst",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/data-engineer-elevenlabs/",
+   "company": "ElevenLabs",
+   "title": "Data Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/ElevenLabs/e4e0450f-d139-4f8e-b210-2f326a680d90",
+   "company": "ElevenLabs",
+   "title": "Full-Stack Engineer (Backend Leaning) - Payments Engineering",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/ElevenLabs/ce3d5a59-fb8c-482b-bc3f-60e44576c5e0",
+   "company": "ElevenLabs",
+   "title": "Full-Stack Engineer (Backend Leaning) - Platform Engineering",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5369841-data-scientist-ai-computer-vision",
+   "company": "Entrop.ai",
+   "title": "Data Scientist – AI & Computer Vision",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5329135-founding-software-engineer",
+   "company": "Factum",
+   "title": "Founding Software Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377029-backend-developer-internship-remote",
+   "company": "Glynac AI",
+   "title": "Backend Developer Internship (Remote)",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5376545-data-automation-intern-remote",
+   "company": "Glynac AI",
+   "title": "Data Automation Intern (Remote)",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377039-frontend-developer-internship-remote",
+   "company": "Glynac AI",
+   "title": "Frontend Developer Internship (Remote)",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5370173-software-engineer-clone",
+   "company": "Huntlark",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/graduate-internship-kpmg-1",
+   "company": "KPMG",
+   "title": "Graduate Internship",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5034722-ai-ml-intern-llms-agentic-ai-voice-ai",
+   "company": "Lupira",
+   "title": "AI/ML Intern – LLMs, Agentic AI & Voice AI",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/investment-analyst-officer-at-mcl-asset-management-4501645874",
+   "company": "MCL Asset Management",
+   "title": "Investment Analyst Officer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/ict-supervisor-application-support-at-reliefweb-4501997703",
+   "company": "MSF - Holland",
+   "title": "ICT Supervisor Application Support",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/Mastra/240b10d9-566a-4d43-9589-80e93c9dc2a9",
+   "company": "Mastra",
+   "title": "Security Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/ict-department-intern-nakuru-training-institute-nti",
+   "company": "Nakuru Training Institute (NTI)",
+   "title": "ICT Department - Intern",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/novacard/jobs/middle-qa-engineer-2",
+   "company": "Novacard",
+   "title": "Middle+ QA Engineer (2)",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/quality-assurance-qa-devops-engineer-palladium-group",
+   "company": "Palladium Group",
+   "title": "Quality Assurance (QA) & DevOps Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/associate-product-manager-at-peach-cars-ke-4502042267",
+   "company": "Peach Cars KE",
+   "title": "Associate Product Manager",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/mysql-database-support-engineer-percona/",
+   "company": "Percona",
+   "title": "MySQL Database Support Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/snowflake-dbt-engineer-plan-international",
+   "company": "Plan International",
+   "title": "Snowflake/DBT Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/reinsurance-group-of-america/jobs/quality-assurance-specialist-global-underwriting-philosophy-18-months-fixed-t",
+   "company": "Reinsurance Group of America",
+   "title": "Quality Assurance Specialist, Global Underwriting Philosophy (18 months, fixed term)",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377074-agentic-ai-associate",
+   "company": "SHJE",
+   "title": "Agentic AI Associate",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5376806-backend-developer",
+   "company": "Scalora Academy",
+   "title": "Backend Developer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/162979-platform-engineer-compute",
+   "company": "Supabase",
+   "title": "Platform Engineer - Compute",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4697976-founding-ai-ml-engineer",
+   "company": "Taskclan",
+   "title": "Founding AI/ML Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/the-cool-company/jobs/ai-ml-engineer",
+   "company": "The COOL Company",
+   "title": "AI/ML Engineer",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/wansom-ai/jobs/ai-engineer-llm-applications",
+   "company": "Wansom AI",
+   "title": "AI Engineer (LLM Applications)",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://jobs.micro1.ai/post/bb55ec4e-3cb8-4bbc-87fb-63cb8740d17a",
+   "company": "micro1",
+   "title": "Deployment Strategist, Enterprise AI",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/vhive/jobs/operations-ai-specialist",
+   "company": "vHive",
+   "title": "Operations AI Specialist",
+   "dates": [
+    "2026-12-21"
+   ],
+   "sections": [
+    "card"
    ]
   }
  ]
