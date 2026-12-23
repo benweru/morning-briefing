@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -15794,6 +15794,488 @@
    ],
    "sections": [
     "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/cybersecurity-intern-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4504469495",
+   "company": "African Rural and Agricultural Credit Association (AFRACA)",
+   "title": "Cybersecurity Intern",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/data-science-and-business-analysis-intern-at-entry-level-jobs-in-kenya-campusbiz-co-ke-4504467551",
+   "company": "African Rural and Agricultural Credit Association (AFRACA)",
+   "title": "Data Science and Business Analysis Intern",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5380776-ai-ml-engineer",
+   "company": "Agent42 Labs",
+   "title": "Ai & ML Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://arc.dev/remote-jobs/j/q8yhdly4bx",
+   "company": "Arc",
+   "title": "Full-Stack Developer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/151014-associate-linux-support-engineer",
+   "company": "Canonical",
+   "title": "Associate Linux Support Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/clera/jobs/core-systems-engineer-2827034122",
+   "company": "Clera",
+   "title": "Core Systems Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/governance-risk-compliance-grc-analyst-at-cloudfactory-4504808750",
+   "company": "CloudFactory",
+   "title": "Governance, Risk & Compliance (GRC) Analyst",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/solutions-engineer-ai-and-saas",
+   "company": "DigiSasa",
+   "title": "Solutions Engineer – AI & SaaS",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377470-frontend-engineer",
+   "company": "Dinari",
+   "title": "Frontend Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/it-support-engineer-at-execo-4503627686",
+   "company": "Execo",
+   "title": "IT Support Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377208-ai-developer-generative-ai-ai-agents-automation",
+   "company": "ExtraCompass",
+   "title": "AI Developer – Generative AI, AI Agents & Automation",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377200-ai-engineering-intern-generative-ai-intelligent-automation",
+   "company": "ExtraCompass",
+   "title": "AI Engineering Intern – Generative AI & Intelligent Automation",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/improvado/jobs/seo-website-optimization-specialist-seo-geo-technical-analytics-2573311904",
+   "company": "Improvado",
+   "title": "SEO & Website Optimization Specialist (SEO / GEO · Technical · Analytics)",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/software-developer-kemri-wellcome-trust-research-programme-kwtrp-1",
+   "company": "KEMRI Wellcome Trust Research Programme (KWTRP)",
+   "title": "Software Developer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5382242-forward-deployed-engineer-contract-clone",
+   "company": "LearnTube.ai (backed by Google)",
+   "title": "Forward Deployed AI Engineer (LLMs / Agents) - Remote",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5382235-ai-software-engineer-clone",
+   "company": "LearnTube.ai (backed by Google)",
+   "title": "Forward Deployed Engineer - Remote",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/localpayment/jobs/customer-support-analyst",
+   "company": "Localpayment",
+   "title": "Customer Support Analyst",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5384606-voice-ai-conversational-ai-engineer-internship",
+   "company": "Lupira",
+   "title": "Voice AI & Conversational AI Engineer Internship",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377133-remote-developer-mobile-ai-agent-workflows",
+   "company": "Lusor",
+   "title": "Remote Developer - Mobile AI Agent Workflows",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/commercial-analyst-%E2%80%93-unit-economics-pricing-at-m-kopa-4505429011",
+   "company": "M-KOPA",
+   "title": "Commercial Analyst – Unit Economics & Pricing",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/m365connect/jobs/executive-assistant-ai-business-operations-5073576192",
+   "company": "M365Connect",
+   "title": "Executive Assistant - AI & Business Operations",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/3844626-ai-automation-specialist-healthcare-billing-revenue-cycle",
+   "company": "MVM Health Pain Vein and Wellness",
+   "title": "AI Automation Specialist – Healthcare Billing & Revenue Cycle",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/oakode/jobs/robotics-and-software-engineering-intern-remote-position-fortune-100-brand",
+   "company": "Oakode",
+   "title": "Robotics and Software Engineering Intern (remote position) - Fortune 100 brand",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/technical-support-intern-erq9e4",
+   "company": "Oracom Web Solutions",
+   "title": "Technical Support Intern",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/technical-support-intern-oracom-web-solutions",
+   "company": "Oracom Web Solutions",
+   "title": "Technical Support Intern",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/bilingual-voice-data-and-transcription-specialist-5-day-ai-sprint-6-openings-pawa-it-solutions",
+   "company": "Pawa IT Solutions",
+   "title": "Bilingual Voice Data & Transcription Specialist (5-Day AI Sprint — 6 Openings)",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/quayo-mobility/jobs/full-stack-developer-5952829607",
+   "company": "QUAYO Mobility",
+   "title": "Full Stack Developer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rws-group/jobs/ai-conversation-recording-contributor-catalan-5789507455",
+   "company": "RWS Group",
+   "title": "AI Conversation Recording Contributor -  Catalan",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rev-star/jobs/devops-forward-deployed-engineer-7508852730",
+   "company": "Rev Star",
+   "title": "DevOps Forward Deployed Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5382645-backend-engineer-intern",
+   "company": "SKT AI LABS",
+   "title": "Backend Engineer (INTERN)",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377146-software-developer",
+   "company": "SKT AI LABS",
+   "title": "Software Developer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/sales-engineer-at-socomec-group-4504035651",
+   "company": "Socomec Group",
+   "title": "Sales Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/sofueled/jobs/front-end-developer-remote",
+   "company": "Sofueled",
+   "title": "Front End Developer | Remote",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/d365-ce-developer-at-sonata-software-4503159068",
+   "company": "Sonata Software",
+   "title": "D365 CE Developer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/sutherland/jobs/job-template-consultant-associate-tier-1-technical-support-consultant-4757495256",
+   "company": "Sutherland",
+   "title": "Job Template: Consultant- Associate - Tier 1 Technical Support Consultant",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/sutherland/jobs/tier-1-technical-support-henry-anderson-andrene",
+   "company": "Sutherland",
+   "title": "Tier 1 Technical Support-Henry-Anderson, Andrene",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/sutherland/jobs/tier-1-technical-support-mason-debra",
+   "company": "Sutherland",
+   "title": "Tier 1 Technical Support-Mason, Debra",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-qa-mobile-application-testing-qa-the-jitu-com",
+   "company": "The Jitu.com",
+   "title": "Software QA (Mobile Application Testing QA)",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/software-qa-mobile-application-testing-qa-thejitu-com",
+   "company": "TheJitu.com",
+   "title": "Software QA (Mobile Application Testing QA)",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/assistant-ict-thika-water-and-sewerage-company-ltd",
+   "company": "Thika Water And Sewerage Company Ltd",
+   "title": "Assistant ICT",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/officer-ict-business-applications-thika-water-and-sewerage-company-ltd",
+   "company": "Thika Water And Sewerage Company Ltd",
+   "title": "Officer, ICT Business Applications",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://job-boards.greenhouse.io/wikimedia/jobs/8506527",
+   "company": "Wikimedia Foundation",
+   "title": "Data Scientist II, Community Growth",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/xsolla/jobs/software-engineer",
+   "company": "Xsolla",
+   "title": "Software Engineer",
+   "dates": [
+    "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
    ]
   }
  ]
