@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -16273,6 +16273,516 @@
    "title": "Software Engineer",
    "dates": [
     "2026-12-23"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/odoo-erp-developer-amara-capital-limited",
+   "company": "Amara Capital Limited",
+   "title": "Odoo ERP Developer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/bighand/jobs/customer-support-analyst",
+   "company": "BigHand",
+   "title": "Customer Support Analyst",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/bolder-apps/jobs/full-stack-web-developer",
+   "company": "Bolder Apps",
+   "title": "Full-Stack Web Developer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5389676-cybersecurity-research-development-intern",
+   "company": "BroskiesHub",
+   "title": "Cybersecurity Research & Development Intern",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/3610613-full-stack-developer",
+   "company": "CHAAMO",
+   "title": "Full Stack Developer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/internship-programme-department-of-finance-economic-planning-ict-and-revenue-county-government-of-nyandarua",
+   "company": "County Government of Nyandarua",
+   "title": "Internship Programme - Department of Finance, Economic Planning, ICT & Revenue",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-portuguese",
+   "company": "Deccan AI",
+   "title": "AI Safety Evaluator – Portuguese",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-spanish",
+   "company": "Deccan AI",
+   "title": "AI Safety Evaluator – Spanish (Remote)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/eco-mail/jobs/technical-operations-engineer-mid-level-aws",
+   "company": "Eco-Mail",
+   "title": "Technical Operations Engineer, Mid-Level (AWS)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-aerospace-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Aerospace (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-chemistry-and-materials-science-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Chemistry and Materials Science (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-electronic-design-automation-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Electronic Design Automation (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-embedded-systems-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Embedded Systems (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-graphics-media-and-signal-processing-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Graphics, Media and Signal Processing (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-robotics-and-manufacturing-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Robotics and Manufacturing (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-systems-compilers-and-runtimes-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Systems, Compilers and Runtimes (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-weather-and-climate-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Weather and Climate (AI Task Creation)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://job-boards.greenhouse.io/gitlab/jobs/8998998002",
+   "company": "GitLab",
+   "title": "Engineering & Product Enablement Partner",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/improvado/jobs/revops-engineer-8671527011",
+   "company": "Improvado",
+   "title": "RevOps Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/lxt/jobs/icelandic-speakers-needed-for-a-remote-ai-project",
+   "company": "LXT",
+   "title": "Icelandic Speakers Needed for a Remote AI Project",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377287-machine-learning-engineer-ai-matching",
+   "company": "Loxala",
+   "title": "Machine Learning Engineer (AI Matching)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/welding-and-automation-engineer-msvl-group",
+   "company": "MSVL Group",
+   "title": "Welding & Automation Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5372254-software-developer-net-or-typescript",
+   "company": "NIBA Consulting",
+   "title": "Software Developer, .NET or TypeScript",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/junior-technical-support-and-customer-care-personnel-oracom-group",
+   "company": "Oracom Group",
+   "title": "Junior Technical Support & Customer Care Personnel",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/technical-support-intern-oracom-group",
+   "company": "Oracom Group",
+   "title": "Technical Support Intern",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/digital-platforms-engineer-pacis-insurance",
+   "company": "PACIS Insurance",
+   "title": "Digital Platforms Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "feed"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/peerislands/jobs/data-engineer",
+   "company": "PeerIslands",
+   "title": "Data Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/peerboard/jobs/full-stack-developer",
+   "company": "Peerboard",
+   "title": "Full stack developer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/data-analyst-phoenix-capital",
+   "company": "Phoenix Capital",
+   "title": "Data Analyst",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/data-analyst-%E2%80%93-nairobi-at-yellow-pages-kenya-4506169973",
+   "company": "Phoenix Capital (via Yellow Pages Kenya)",
+   "title": "Data Analyst – Nairobi",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rws-group/jobs/ai-conversation-recording-contributor-icelandic",
+   "company": "RWS Group",
+   "title": "AI Conversation Recording Contributor -  Icelandic",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rws-group/jobs/ai-conversation-recording-contributor-kyrgyz",
+   "company": "RWS Group",
+   "title": "AI Conversation Recording Contributor -  Kyrgyz",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rws-group/jobs/ai-conversation-recording-contributor-lao-laos",
+   "company": "RWS Group",
+   "title": "AI Conversation Recording Contributor -  Lao (Laos)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5388908-senior-software-engineer-clone",
+   "company": "Reemoat",
+   "title": "Middle Software Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5388916-middle-software-engineer-clone",
+   "company": "Reemoat",
+   "title": "Software Engineer Intern",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/revercorp-nigeria-ltd/jobs/software-engineer-mobile",
+   "company": "Revercorp Nigeria Ltd",
+   "title": "Software Engineer (Mobile)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5389624-frontend-engineer",
+   "company": "SKT AI LABS",
+   "title": "Frontend Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/stefanini/jobs/backend-developer-7426358188",
+   "company": "Stefanini",
+   "title": "Backend Developer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377303-software-engineer-scoring-pipeline-and-platform",
+   "company": "TackleTEK",
+   "title": "Software Engineer – Scoring Pipeline and Platform",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5389210-forward-deployed-ai-engineer-intern-ai-agents-full-stack-automation",
+   "company": "Tecavy",
+   "title": "Forward Deployed AI Engineer Intern | AI Agents, Full Stack & Automation",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5385940-co-founder-software-engineer",
+   "company": "Texorigo",
+   "title": "Co-Founder & Software Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/operations-assistant-it-support-and-operations-world-university-service-of-canada",
+   "company": "World University Service of Canada (WUSC)",
+   "title": "Operations Assistant (IT Support & Operations)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/operations-assistant-it-support-operations-at-world-university-service-of-canada-wusc-eumc-4504690925",
+   "company": "World University Service of Canada (WUSC)",
+   "title": "Operations Assistant (IT Support & Operations)",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/xsolla/jobs/platform-engineer",
+   "company": "Xsolla",
+   "title": "Platform Engineer",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/yestonite-ltd/jobs/ai-content-creator",
+   "company": "Yestonite LTD",
+   "title": "AI Content Creator",
+   "dates": [
+    "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377344-founding-engineer",
+   "company": "dvrlpplus",
+   "title": "Founding Engineer",
+   "dates": [
+    "2026-12-25"
    ],
    "sections": [
     "dropped"
