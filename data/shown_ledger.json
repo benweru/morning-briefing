@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -16783,6 +16783,435 @@
    "title": "Founding Engineer",
    "dates": [
     "2026-12-25"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5404673-aspire10x-research-scientist-ai-machine-learning-pharma-healthcare",
+   "company": "ASPIRE10X",
+   "title": "ASPIRE10X Research Scientist – AI & Machine Learning (Pharma & Healthcare)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/applaudo/jobs/qa-functional-engineer",
+   "company": "Applaudo",
+   "title": "QA Functional Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/brazino777/jobs/part-time-qa-tester-8983581793",
+   "company": "Brazino777",
+   "title": "Part Time QA Tester",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/171838-alliances-field-engineer-2",
+   "company": "Canonical",
+   "title": "Alliances Field Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5379581-senior-full-stack-engineer-verve-for-advertisers-vfa-contract",
+   "company": "Captify",
+   "title": "Senior Full Stack Engineer - Verve for Advertisers (VFA) (contract)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobs.ashbyhq.com/centreforeffectivealtruism/db0c5c3e-6f8d-4e50-93f7-94b7365535db",
+   "company": "Centre for Effective Altruism",
+   "title": "Associate Program Officer, Transformative AI Fund",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/clera/jobs/founding-harness-engineer-1864797819",
+   "company": "Clera",
+   "title": "Founding Harness Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5431599-senior-ml-engineer-ai-training",
+   "company": "Company not named in posting",
+   "title": "Senior ML Engineer (AI Training)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5431607-senior-software-engineer-ai-training",
+   "company": "Company not named in posting",
+   "title": "Senior Software Engineer (AI Training)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/conduent/jobs/infrastructure-systems-engineer-ii",
+   "company": "Conduent",
+   "title": "Infrastructure Systems Engineer II",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/consultec-ti/jobs/process-analyst",
+   "company": "Consultec-TI",
+   "title": "Process Analyst",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-french",
+   "company": "Deccan AI",
+   "title": "AI Safety Evaluator – French",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-italian",
+   "company": "Deccan AI",
+   "title": "AI Safety Evaluator – Italian",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/everything/jobs/devops-engineer",
+   "company": "Everything",
+   "title": "DevOps Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-bioinformatics-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Bioinformatics (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-data-databases-and-storage-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Data, Databases and Storage (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-machine-learning-and-accelerators-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Machine Learning and Accelerators (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-medical-devices-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Medical Devices (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-navigation-and-positioning-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Navigation and Positioning (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-physics-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Physics (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/software-engineer-quantum-computing-ai-task-creation",
+   "company": "G2i Inc.",
+   "title": "Software Engineer, Quantum Computing (AI Task Creation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5389544-full-stack-ai-engineer",
+   "company": "OSA",
+   "title": "Full-Stack AI Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/pact-belize/jobs/development-of-data-quality-assurance-framework-and-protocols-for-pact-individu",
+   "company": "PACT Belize",
+   "title": "Development of Data Quality Assurance Framework and Protocols for PACT",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/postgresql-database-support-engineer-percona/",
+   "company": "Percona",
+   "title": "PostgreSQL Database Support Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/power-digital-marketing/jobs/reporting-analyst-consumer-services-6001411716",
+   "company": "Power Digital Marketing",
+   "title": "Reporting Analyst, Consumer Services",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5389040-backend-engineer",
+   "company": "Protocol Nine",
+   "title": "Backend engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rapiddev/jobs/sales-engineer",
+   "company": "RapidDev",
+   "title": "Sales Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5388897-senior-software-engineer",
+   "company": "Reemoat",
+   "title": "Senior Software Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/searadar/jobs/data-analyst",
+   "company": "SEARADAR",
+   "title": "Data analyst",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5431612-software-developer-ai-evaluation",
+   "company": "Scrini Ai",
+   "title": "Software Developer (AI Evaluation)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/seamless-assist/jobs/ai-fluent-operations-coordinator-8297684551",
+   "company": "Seamless Assist",
+   "title": "AI-Fluent Operations Coordinator",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/seamless-assist/jobs/ai-fluent-operations-coordinator-executive-assistant",
+   "company": "Seamless Assist",
+   "title": "AI-Fluent Operations Coordinator / Executive Assistant",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/seamless-assist/jobs/automation-ai-developer-1714352207",
+   "company": "Seamless Assist",
+   "title": "Automation & AI Developer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5412418-machine-learning-engineer",
+   "company": "ShopNavi",
+   "title": "Machine Learning Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530",
+   "company": "SkyCell AG",
+   "title": "Full Stack Software Engineer",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5389495-founding-full-stack-engineer-react-capacitor-aws",
+   "company": "Storehouse Vault",
+   "title": "Founding Full-Stack Engineer (React, Capacitor, AWS)",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/stylitics/jobs/client-support-specialist-ai-image-studio",
+   "company": "Stylitics",
+   "title": "Client Support Specialist, AI Image Studio",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobspresso.co/job/ai-researcher-tether/",
+   "company": "Tether",
+   "title": "AI Researcher",
+   "dates": [
+    "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5431586-sde-intern-full-stack",
+   "company": "Velosta",
+   "title": "SDE Intern (Full-Stack)",
+   "dates": [
+    "2026-12-28"
    ],
    "sections": [
     "dropped"
