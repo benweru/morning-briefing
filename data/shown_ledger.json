@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -17212,6 +17212,511 @@
    "title": "SDE Intern (Full-Stack)",
    "dates": [
     "2026-12-28"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/2942523-lca-engineer-for-good",
+   "company": "ACT Cooperative Corporation AS",
+   "title": "LCA Engineer for Good!",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-systems-administrator-atl-global-business",
+   "company": "ATL Global Business",
+   "title": "IT / Systems Administrator",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/associate-systems-administrator-adept-systems",
+   "company": "Adept Systems",
+   "title": "Associate Systems Administrator",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5434364-founding-full-stack-engineer-typescript-react-node-js",
+   "company": "BurlStack",
+   "title": "Founding Full-Stack Engineer (TypeScript / React / Node.js)",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/product-manager-ai-aiml-mlops-8m5k2n",
+   "company": "Canonical",
+   "title": "Product Manager - AI (AI/ML & MLOps)",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/security-software-engineer-canonical-c3e7249d",
+   "company": "Canonical",
+   "title": "Security Software Engineer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-data-infrastructure-kafka-canonical-f4c3fc18",
+   "company": "Canonical",
+   "title": "Software Engineer - Data Infrastructure - Kafka",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-data-infrastructure-opensearch-elasticsearch-canonical-20eaeeef",
+   "company": "Canonical",
+   "title": "Software Engineer - Data Infrastructure - OpenSearch/ ElasticSearch",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-l3-support-canonical-6fee9b14",
+   "company": "Canonical",
+   "title": "Software Engineer - L3 Support",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-openstack-canonical-a7932fc6",
+   "company": "Canonical",
+   "title": "Software Engineer - OpenStack",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-python-container-images-canonical-80df7b7e",
+   "company": "Canonical",
+   "title": "Software Engineer - Python - Container Images",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/software-engineer-secure-container-images-j6r5de",
+   "company": "Canonical",
+   "title": "Software Engineer - Secure Container Images",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-ceph-distributed-storage-canonical-93c25078",
+   "company": "Canonical",
+   "title": "Software Engineer, Ceph & Distributed Storage",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-cloud-sustaining-engineering-canonical-de53e4c2",
+   "company": "Canonical",
+   "title": "Software Engineer, Cloud - Sustaining Engineering",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-sustaining-engineering-canonical-1f8b2e90",
+   "company": "Canonical",
+   "title": "Software Engineer, Sustaining Engineering",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-support-engineer-canonical-6ed76cd1",
+   "company": "Canonical",
+   "title": "Software Support Engineer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.brightermonday.co.ke/listings/technical-product-marketing-manager-cybersecurity-x82wnn",
+   "company": "Canonical",
+   "title": "Technical Product Marketing Manager - Cybersecurity",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/telco-cloud-field-engineer-canonical-a783efd0",
+   "company": "Canonical",
+   "title": "Telco Cloud Field Engineer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/web-developer-canonical-82ad4e80",
+   "company": "Canonical",
+   "title": "Web Developer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/product-pricing-revenue-assurance-process-automation-analysts-at-cleave-global-e-services-4505549711",
+   "company": "Cleave global e services",
+   "title": "Product Pricing, Revenue Assurance & Process Automation Analysts",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-indonesian",
+   "company": "Deccan AI",
+   "title": "AI Safety Evaluator – Indonesian",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-japanese",
+   "company": "Deccan AI",
+   "title": "AI Safety Evaluator – Japanese",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5431971-mid-level-software-developer",
+   "company": "Ghost Ace",
+   "title": "Mid-level Software Developer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/hercules/jobs/technical-customer-support-engineer-emea-weekend-coverage-7078136095",
+   "company": "Hercules",
+   "title": "Technical Customer Support Engineer, EMEA (Weekend Coverage)",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/assistant-system-administrator-home-business-sacco-1",
+   "company": "Home Business Sacco",
+   "title": "Assistant System Administrator",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://jobwebkenya.com/jobs/assistant-system-administrator-home-business-sacco-2/",
+   "company": "Home Business Sacco",
+   "title": "Assistant System Administrator at Home Business Sacco",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/devops-systems-engineer-at-ifkafin-systems-4506811458",
+   "company": "Ifkafin Systems",
+   "title": "DevOps & Systems Engineer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/ai-transformation-officer-jubilee-insurance",
+   "company": "Jubilee Insurance",
+   "title": "AI Transformation Officer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/data-science-trainer-volunteer-at-kikwetu-foundation-4505304403",
+   "company": "Kikwetu Foundation",
+   "title": "Data science trainer Volunteer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/moneyhash/jobs/integrations-support-engineer-remote-emea",
+   "company": "MoneyHash",
+   "title": "Integrations Support Engineer [Remote | EMEA]",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5083927101",
+   "company": "Moniepoint",
+   "title": "Incident Response Analyst",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5435133-devops-sre-data-engineer",
+   "company": "Opalina Technologies",
+   "title": "DevOps / SRE / Data Engineer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/information-communication-technology-officer-ict-pcea-tumutumu-hospital-and-training-college",
+   "company": "PCEA Tumutumu Hospital and Training College",
+   "title": "Information Communication Technology Officer (ICT)",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/4538951-flutter-front-end-developer-mobile-app-and-website",
+   "company": "PeakTew",
+   "title": "Flutter Front End Developer - Mobile app and website",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/risk-insights-prevention-analyst-at-save-the-children-international-4506689115",
+   "company": "Save the Children International",
+   "title": "Risk Insights & Prevention Analyst",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/officer-network-security-sidian-bank",
+   "company": "Sidian Bank",
+   "title": "Officer – Network Security",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/soc-analyst-2-positions-sidian-bank",
+   "company": "Sidian Bank",
+   "title": "SOC Analyst (2 Positions)",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/product-pricing-revenue-assurance-and-process-automation-analysts-stratostaff",
+   "company": "Stratostaff",
+   "title": "Product Pricing, Revenue Assurance & Process Automation Analysts",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/junior-tech-officer-internship-position-taro-links",
+   "company": "TARO Links",
+   "title": "Junior Tech Officer (Internship Position)",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/business-intelligence-and-data-analytics-assistant-united-nations-environment-programme-unep",
+   "company": "United Nations Environment Programme (UNEP)",
+   "title": "Business Intelligence and Data Analytics Assistant",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card",
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5433337-1057-ai-engineer",
+   "company": "Venon Solutions",
+   "title": "#1057 - AI Engineer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5432004-full-stack-software-engineering-intern",
+   "company": "Voushify",
+   "title": "Full-Stack Software Engineering Intern",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/yestonite-ltd/jobs/backend-developer",
+   "company": "Yestonite LTD",
+   "title": "Backend Developer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/yestonite-ltd/jobs/frontend-developer",
+   "company": "Yestonite LTD",
+   "title": "Frontend Developer",
+   "dates": [
+    "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/yestonite-ltd/jobs/mobile-app-developer",
+   "company": "Yestonite LTD",
+   "title": "Mobile App Developer",
+   "dates": [
+    "2026-12-30"
    ],
    "sections": [
     "dropped"
