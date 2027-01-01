@@ -97,7 +97,7 @@
     {
       "name": "automation",
       "match": "automat(e|ion|ing)|workflows?",
-      "evidence": "Kwara (AI & Automation Engineer)"
+      "evidence": "Kwara (Full Stack, AI & Automation Intern)"
     },
     {
       "name": "fintech / payments",
@@ -132,7 +132,7 @@
     {
       "name": "full-stack",
       "match": "full[- ]?stack",
-      "evidence": "Kwara (Full Stack, AI & Automation Engineer)"
+      "evidence": "Kwara (Full Stack, AI & Automation Intern)"
     }
   ],
   "lacks": [

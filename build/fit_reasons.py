@@ -104,7 +104,7 @@ def requirements(jd):
                 out.append((s['name'], s.get('evidence') or s.get('note'), nice))
     return dict(have=have, lack=lack, years=years_asked(jd), degree=bool(DEGREE.search(jd or '')),
                 masters=bool(MASTERS.search(jd or '')) and not re.search(r"bachelor", jd or '', re.I),
-                diploma=bool(DIPLOMA.search(jd or '')) and not DEGREE.search(jd or ''), student=bool(STUDENT.search(jd or '')),
+                diploma=bool(DIPLOMA.search(jd or '')) and not DEGREE.search(jd or ''), student=bool(STUDENT.search(__import__('briefing_lib').strip_inclusive_student_text(jd or ''))),
                 no_prior=bool(NO_PRIOR.search(jd or '')), served=(SERVED_GRADE.search(jd or '') or [None])[0],
                 certs=sorted({c.upper() for c in (m.group(1) for m in CERTS.finditer(jd or ''))}))
 

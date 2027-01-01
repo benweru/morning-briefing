@@ -1109,11 +1109,22 @@ INELIGIBLE_TEXT = [
 ]
 
 
+# Wording that opens a role to graduates as well as students ("currently pursuing or recently completed",
+# "including candidates ... awaiting graduation") is removed before the student-only checks (added 2027-01-01).
+INCLUSIVE_STUDENT_TEXT = re.compile(r'(?:currently|presently) (?:enrolled|pursuing|studying)[^.;]{0,80}?\bor (?:have )?(?:recently|already) '
+                                    r'(?:completed|graduated|finished)|including (?:candidates|those|applicants|students)[^.;]{0,100}?awaiting graduation',
+                                    re.I)
+
+
+def strip_inclusive_student_text(text):
+    return INCLUSIVE_STUDENT_TEXT.sub(' ', text or '')
+
+
 def ineligible_reason(title, text=None):
     """Why Ben is not eligible, from the title and (if available) the posting text; None if nothing found."""
     if INELIGIBLE_TITLE.search(title or ''):
         return 'attachment or student-only programme (from the title)'
-    t = ' '.join((text or '').split())
+    t = strip_inclusive_student_text(' '.join((text or '').split()))
     for rx, why in INELIGIBLE_TEXT:
         if rx.search(t):
             return why
@@ -3435,7 +3446,7 @@ def requirement_facts(title, text, months=None):
             if 'experience' in ctx or 'relevant' in ctx or 'working' in ctx or 'professional' in ctx:
                 yrs.append(int(m.group(1)))
         months = min(yrs) * 12 if yrs and min(yrs) <= 15 else None
-    student = bool(STUDENT_TITLE.search(title or '') or (re.search(r'intern', title or '', re.I) and STUDENT_TEXT.search(text)))
+    student = bool(STUDENT_TITLE.search(title or '') or (re.search(r'intern', title or '', re.I) and STUDENT_TEXT.search(strip_inclusive_student_text(text))))
     return {'experience_months': months, 'student_only': student or None}
 
 

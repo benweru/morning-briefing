@@ -1,6 +1,6 @@
 {
  "about": "Every role shown in a published briefing (cards, Roles in Nairobi, From your feeds, dropped rows), with the dates it was shown. Read by briefing_lib.already_surfaced(); see RUNBOOK \"No repeats\".",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "roles": [
   {
    "url": "https://himalayas.app/companies/accelerant/jobs/ai-platform-engineer-global",
@@ -17717,6 +17717,253 @@
    "title": "Mobile App Developer",
    "dates": [
     "2026-12-30"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/it-intern-3rd-park-hospital",
+   "company": "3rd Park Hospital",
+   "title": "IT Intern",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5403850-project-ml-genai-winter-intern",
+   "company": "ASPIRE10X",
+   "title": "Project ML & GenAI – Winter Intern",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "card"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/information-technology-it-intern-alphatech-training-institute",
+   "company": "AlphaTech Training Institute",
+   "title": "Information Technology (IT) Intern",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/full-stack-developer-brider-group",
+   "company": "Brider Group",
+   "title": "Full Stack Developer",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/call-a-human/jobs/ai-engineer",
+   "company": "Call a Human",
+   "title": "AI Engineer",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/173561-cloud-field-engineer-2",
+   "company": "Canonical",
+   "title": "Cloud Field Engineer",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-app-stores-canonical-27ee7b17",
+   "company": "Canonical",
+   "title": "Software Engineer - App Stores",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-cloud-images-canonical-d9373b55",
+   "company": "Canonical",
+   "title": "Software Engineer - Cloud Images",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-digital-workplace-canonical-b108a4a9",
+   "company": "Canonical",
+   "title": "Software Engineer - Digital Workplace",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-edge-ai-canonical",
+   "company": "Canonical",
+   "title": "Software Engineer - Edge AI",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-engineer-solutions-engineering-canonical-43d5b770",
+   "company": "Canonical",
+   "title": "Software Engineer - Solutions Engineering",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/software-maintenance-engineer-canonical-9c07c2e9",
+   "company": "Canonical",
+   "title": "Software Maintenance Engineer",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.myjobmag.co.ke/job/information-technology-communications-authority-of-kenya-6",
+   "company": "Communications Authority of Kenya",
+   "title": "Information Technology - Attachment",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.fuzu.com/kenya/jobs/operations-assistant-it-support-operations-world-university-service-of-canada",
+   "company": "Company not named in posting",
+   "title": "Operations Assistant (IT Support & Operations) at World University Service of Canada | Fuzu",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "card",
+    "kenya",
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/devsu/jobs/application-support-engineer-gcp-media-platforms",
+   "company": "Devsu",
+   "title": "Application Support Engineer (GCP & Media Platforms)",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://jobicy.com/jobs/173461-software-engineer-ii-risk-engineering",
+   "company": "Flex",
+   "title": "Software Engineer II, Risk Engineering",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://wellfound.com/jobs/5377133-founding-mobile-ai-agent-engineer",
+   "company": "Lusor",
+   "title": "Founding Mobile AI Agent Engineer",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://remoteOK.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578",
+   "company": "Neuroscale AI",
+   "title": "Founding Software Engineer",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/junior-software-developer-%E2%80%93-tana-talent-pool-at-tana-4507365437",
+   "company": "Tana",
+   "title": "Junior Software Developer – Tana Talent Pool",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://www.linkedin.com/jobs/view/junior-technical-support-engineer-%E2%80%93-tana-talent-pool-at-tana-4507359876",
+   "company": "Tana",
+   "title": "Junior Technical Support Engineer – Tana Talent Pool",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped",
+    "kenya"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/utility-profit/jobs/full-stack-software-engineer-ai-automation",
+   "company": "Utility Profit",
+   "title": "Full Stack Software Engineer — AI & Automation",
+   "dates": [
+    "2027-01-01"
+   ],
+   "sections": [
+    "dropped"
+   ]
+  },
+  {
+   "url": "https://himalayas.app/companies/rekluti/jobs/qa-junior-republica-dominicana",
+   "company": "XKTalent Inc. - Rimutee",
+   "title": "QA JUNIOR - REPÚBLICA DOMINICANA",
+   "dates": [
+    "2027-01-01"
    ],
    "sections": [
     "dropped"
